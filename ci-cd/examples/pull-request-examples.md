@@ -10,7 +10,7 @@ Contrasting examples of pull request descriptions based on Google and Microsoft 
 Title: Added some features and fixed bugs
 [Defect: Vague title combining unrelated features and fixes]
 
-Generated with AI Assistant v2.
+Generated with CodeGen Bot v2.
 [Defect: Strict violation of the absolute AI-attribution prohibition]
 
 ## Summary

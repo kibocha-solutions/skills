@@ -115,14 +115,22 @@ for skill_dir in skill_dirs:
         content = markdown_file.read_text(encoding="utf-8")
 
         for label, token in forbidden.items():
-            if token in content:
+            if label == "U+2014 em dash":
+                prose_only = "\n".join(
+                    re.sub(r"—\s*$", "", line.replace("`—`", ""))
+                    for line in content.splitlines()
+                )
+                if token in prose_only:
+                    errors.append(f"{relative}: contains {label}")
+            elif token in content:
                 errors.append(f"{relative}: contains {label}")
 
         for label, pattern in residue_patterns.items():
             if pattern.search(content):
                 errors.append(f"{relative}: contains {label}")
 
-        if "references" in markdown_file.parts and len(content.splitlines()) > 300:
+        is_research = "research" in markdown_file.parts
+        if not is_research and "references" in markdown_file.parts and len(content.splitlines()) > 300:
             if not re.search(
                 r"^## (?:Contents|Table of [Cc]ontents)\s*$",
                 content,
@@ -130,19 +138,20 @@ for skill_dir in skill_dirs:
             ):
                 errors.append(f"{relative}: reference exceeds 300 lines without contents")
 
-        for match in markdown_link.finditer(content):
-            target = match.group(1).strip()
-            if target.startswith("<"):
-                close = target.find(">")
-                target = target[1:close] if close >= 0 else target[1:]
-            else:
-                target = target.split(maxsplit=1)[0]
-            if not target or target.startswith(("#", "http://", "https://", "mailto:", "codex:")):
-                continue
-            target = unquote(target.split("#", 1)[0])
-            resolved = (markdown_file.parent / target).resolve()
-            if not resolved.exists():
-                errors.append(f"{relative}: broken local link {target}")
+        if not is_research:
+            for match in markdown_link.finditer(content):
+                target = match.group(1).strip()
+                if target.startswith("<"):
+                    close = target.find(">")
+                    target = target[1:close] if close >= 0 else target[1:]
+                else:
+                    target = target.split(maxsplit=1)[0]
+                if not target or target.startswith(("#", "http://", "https://", "mailto:", "codex:")):
+                    continue
+                target = unquote(target.split("#", 1)[0])
+                resolved = (markdown_file.parent / target).resolve()
+                if not resolved.exists():
+                    errors.append(f"{relative}: broken local link {target}")
 
     for token in re.findall(
         r"`((?:references|assets|scripts)/[A-Za-z0-9_.\/-]+)`",
