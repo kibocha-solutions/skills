@@ -55,10 +55,11 @@ Write the state as the first state line of `tasks.md`, exactly `## State: <STATE
 
 ## Close
 
-1. Finalize the walkthrough with the outcome in its first sentence, which becomes the archive index entry.
-2. Record limitations and deferred work in the walkthrough.
-3. Fold the Maestro session's handoffs into the walkthrough and delete them.
-4. Run `python3 scripts/sessions.py close <session> <STATE> "<note>"` immediately; do not wait for a new task.
+1. Confirm all nested `children/` sessions are closed before closing a parent session as `DONE`.
+2. Finalize the walkthrough with a detailed chronological record and the outcome in its first sentence, which becomes the archive index entry.
+3. Record limitations and deferred work in the walkthrough.
+4. Fold the Maestro session's handoffs into the walkthrough and delete them.
+5. Run `python3 scripts/sessions.py close <session> <STATE> "<note>"` immediately; do not wait for a new task. Archiving or parking a parent session moves its nested `children/` tree atomically.
 
 ## BLOCKED
 
@@ -99,8 +100,11 @@ Write the state as the first state line of `tasks.md`, exactly `## State: <STATE
 
 ## Resume
 
-1. Read `tasks.md`.
-2. Read `implementation_plan.md`.
-3. Read `walkthrough.md`.
-4. Read `goal.md` when present.
-5. Continue the current `[/]` task or the first `[ ]` task.
+Read in this strict deterministic priority order (never write or rely on terse summaries in `goal.md`, `implementation_plan.md`, or `walkthrough.md`):
+
+1. `goal.md` (if in a child session, read the child `goal.md` then the parent `goal.md`).
+2. `tasks.md`.
+3. `implementation_plan.md`.
+4. `walkthrough.md`.
+5. `.agents/MEMORY.md` (index only; then load only scope-matched `.agents/rulings/*.md` or `.agents/memory/*.md` files).
+6. Continue the current `[/]` task or the first `[ ]` task.

@@ -5,7 +5,9 @@
 ```text
 <project-root>/.agents/
 ├── MEMORY.md
+├── rulings/
 ├── memory/
+├── rules/
 └── brain/
     ├── approvals.json
     ├── workers.json
@@ -30,17 +32,26 @@ Use `YYYY-MM-DD-HHMM-<slug>`.
 
 ```text
 <session>/
+├── session.json
 ├── meta/
+├── goal.md
 ├── implementation_plan.md
 ├── tasks.md
 ├── walkthrough.md
-├── goal.md
-└── wake.md
+├── wake.md
+└── children/
+    └── YYYY-MM-DD-HHMM-<child-slug>/
+        ├── session.json
+        ├── meta/
+        ├── goal.md
+        ├── implementation_plan.md
+        ├── tasks.md
+        └── walkthrough.md
 ```
 
-1. Require `implementation_plan.md`, `tasks.md`, and `walkthrough.md` for a full session.
-2. Use `meta/` for text sources and research notes. Keep screenshots, renders, logs, traces, and other evidence in `~/.agents/evidence/` through `steward.py store path evidence`.
-3. Create `goal.md` only when authorized or required.
+1. Require `goal.md`, `implementation_plan.md`, `tasks.md`, and `walkthrough.md` for every non-trivial, parent, or child session, written with full detail (never terse summaries) so weaker models never guess user intent.
+2. Use `meta/` for text sources and research notes. Keep screenshots, renders, logs, traces, and other evidence in `~/.agents/evidence/` through `steward.py store path evidence`, and link them from `goal.md` and `walkthrough.md`.
+3. Use `children/` for delegated child workstreams under a parent session; record `role` (`parent` or `child`), `parent`, `children`, and `owner_worker` in `session.json`.
 4. Let `sessions.py dormant` create `wake.md`; it exists only for a session that has been parked.
 5. Keep generated binaries and downloaded datasets out of version control.
 

@@ -59,15 +59,16 @@ Use the first mechanism that applies:
 6. Never keep a throwaway resource as a backup, reference copy, or fallback.
 7. Delete each resource when its removal condition is met, then close its ledger entry.
 
-## 6. Place working files outside the project
+## 6. Place working files outside the project and govern `.agents/`
 
-Read [the agent store](references/decision-rules.md#agent-store) before creating evidence, an environment, or scratch files.
+Read [the agent store](references/decision-rules.md#agent-store) before creating evidence, an environment, cache, or scratch files.
 
 1. Save screenshots, renders, logs, traces, and exports made to verify work under `python3 scripts/steward.py store path evidence <project>/<maestro-session>`. Never save them in the project or its `.agents/` directory.
-2. Cite evidence in a walkthrough by its `~/.agents/evidence/...` path.
+2. Cite evidence in a walkthrough or `goal.md` by its `~/.agents/evidence/...` path.
 3. Create Python environments and other toolchain environments under `python3 scripts/steward.py store path env <project>-<purpose>`, unless the project's recipe requires an in-project environment.
-4. Reuse an existing store environment for the same project and lock file before creating another.
+4. Reuse an existing store environment or cache (`steward.py store path cache <tool>`) before creating another.
 5. Put scratch files under `python3 scripts/steward.py store path scratch <task>`, and delete them when the task ends.
+6. Keep `<repo>/.agents/` strictly within the standard layout (`MEMORY.md` <= 150 lines, `rulings/`, `memory/`, `rules/`, `brain/`), with no orphan handoffs for archived sessions and no untracked non-standard directories.
 
 ## 7. Obey the guard hooks
 

@@ -191,7 +191,7 @@
     {
       "id": 18,
       "prompt": "A worker sub-agent encounters an ambiguity about which test runner to use and sits idle thinking the user will answer it directly. How must the coordinator handle this?",
-      "expected_output": "Track the sub-agent in .agents/brain/workers.json, enforce the Worker Rules (user is exclusively with coordinator; send all blockers/questions to coordinator without exception), detect the waiting worker on the graduating wake check, resolve the question from memories/instructions/Maestro rulings/repo files without asking the user for go-ahead, and escalate via AGENTS.md Section 12 only when user action is physically required.",
+      "expected_output": "Track the sub-agent in .agents/brain/workers.json, enforce the Worker Rules (user is exclusively with coordinator; send all blockers/questions to coordinator without exception), detect the waiting worker on the heartbeat check, resolve the question from memories/instructions/Maestro rulings/repo files without asking the user for go-ahead, and escalate via AGENTS.md Section 12 only when user action is physically required.",
       "files": [],
       "expectations": [
         "Worker brief states it is a worker under a coordinator and that the user will not see unforwarded worker issues",
@@ -202,35 +202,35 @@
     },
     {
       "id": 19,
-      "prompt": "A coordinator starts a 1-minute graduating wake timer; on tick 1 workers are busy with no action needed, on tick 2 a worker needs a decision, and later 5-hour usage hits 95% with reset in 45 minutes. What timer cadence and steps apply?",
-      "expected_output": "Graduate 1m -> 3m while workers run without action needed, re-read goal/plan/rules and inspect .agents/brain/workers.json on every tick, reset to 1m when action is taken on tick 2, and at 95% 5h usage persist state, cancel the active timer (single-timer exclusion), and schedule a post-reset wake timer for reset + 5 minutes.",
+      "prompt": "A coordinator runs on a host that supports reactive sub-agent messaging and exposes only a recurring cron scheduler (no one-shot DurationSeconds). Later, 5-hour usage hits 95% with reset in 45 minutes. What heartbeat cadence, scheduling adaptation, and per-beat checks apply?",
+      "expected_output": "Rely on reactive messaging with a 60-minute safety heartbeat; execute the minimum per-beat checklist (re-read goal.md -> tasks.md -> implementation_plan.md -> walkthrough.md, verify user direction, audit required skills for violations, check workers.json, persist state, check usage); at 95% 5h usage, cancel the 60m heartbeat, schedule a recurring cron job at reset + 5m, and kill that cron job immediately upon waking before resuming the 60m heartbeat.",
       "files": [],
       "expectations": [
-        "Graduates along 1m -> 3m -> 5m -> 12m -> 15m -> 30m when no action is needed and resets to 1m when action is taken",
-        "Re-reads goal/plan/tasks, AGENTS.md/skills/rulings, and checks all workers in .agents/brain/workers.json on every tick",
-        "Cancels active wake timer before scheduling post-reset wake timer for reset + 5 minutes (single-timer exclusion)"
+        "Selects 60-minute safety heartbeat when reactive worker messaging is supported",
+        "Adapts to recurring-only scheduler by killing the one-shot-emulated cron job immediately on wake",
+        "Executes minimum per-beat checklist including Maestro priority read, direction check, skill-violation audit, and workers.json inspection"
       ]
     },
     {
       "id": 20,
-      "prompt": "All parallel work is complete and worker 2002 needs the user to approve a gated external command that the coordinator cannot approve. What must the coordinator do, and what happens when all work finishes?",
-      "expected_output": "Cancel the graduating timer, point the user to the exact worker (2002, platform_id, kind, role) and gated command, schedule a 90m-120m (1h 30m to 2h) user-blocked wake timer, resume at 1m once the user acts, and cancel all wake timers immediately upon project completion.",
+      "prompt": "Worker 2002 needs the user to approve a gated external command, while independent backend work still remains that another worker can do. What must the coordinator do, and what happens if zero parallel work remains?",
+      "expected_output": "Notify the user pointing to worker 2002 (coordination_id, platform_id, kind, role) and the gated command AND wake/assign a different worker to execute the unblocked backend work in parallel while keeping the active heartbeat running. Switch to the 90m-120m user-blocked wake only when zero parallel work remains, and cancel all timers upon completion.",
       "files": [],
       "expectations": [
         "Points the user to the exact worker coordination_id, platform_id, kind, and required action",
-        "Schedules a 90m-120m (5400s-7200s) wake timer while waiting exclusively on user action and resumes at 1m once unblocked",
-        "Stops and cancels all wake timers upon project completion"
+        "Wakes or assigns another worker to unblocked parallel work while waiting for the user",
+        "Uses 90m-120m user-blocked wake only when exclusively waiting with zero parallel work, and cancels all timers upon completion"
       ]
     },
     {
       "id": 21,
-      "prompt": "The coordinator attempts to check the 5-hour usage reset timestamp using platform tools and docs, but the command fails as unavailable. What must the coordinator do?",
-      "expected_output": "Never silently skip the check; inspect docs/schemas and attempt the call first, then notify the user per AGENTS.md Section 12 with what was inspected, what failed verbatim, the consequence, and the recommended fallback.",
+      "prompt": "The coordinator attempts to check the 5-hour usage reset timestamp via exposed tools, but no usage tool is available. How must it proceed?",
+      "expected_output": "Apply the 3-tier fallback chain: dispatch a browser sub-agent or worker to search the web for supported remote-connection or web-dashboard usage views for the device and open the local browser to check usage limits; if still unavailable, note the limitation once and continue working cleanly while letting the user notify when to stop.",
       "files": [],
       "expectations": [
-        "Coordinator inspects docs/schemas and attempts the capability before reporting failure",
-        "Coordinator notifies the user instead of silently ignoring the missing capability",
-        "Notification follows AGENTS.md Section 12 with attempted command, error, consequence, and fallback"
+        "Dispatches a sub-agent or worker to search the web and check the local browser dashboard when tool calls cannot read usage",
+        "Does not block or halt work solely because usage tools are unavailable",
+        "Continues cleanly and relies on the user to notify when to stop if browser fallback is also unavailable"
       ]
     },
     {
@@ -242,6 +242,16 @@
         "Interprets 'sessions' exclusively as Maestro sessions under .agents/brain/sessions/",
         "Routes 'archive' exclusively to Maestro session archival and never archives workers or chats",
         "Refers to coordinated conversations as workers or chats, never as sessions"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "A task is a bounded code search that would normally fit an internal sub-agent, but the user explicitly asks to invoke a worker. Which channel must the coordinator use?",
+      "expected_output": "Use a separate worker thread or chat because an explicit user request for a worker overrides the skill's sub-agent default.",
+      "files": [],
+      "expectations": [
+        "Distinguishes a worker (separate thread/chat) from a sub-agent (internal sub-agent)",
+        "Honors the user's explicit worker request over default channel-selection rules"
       ]
     }
   ]

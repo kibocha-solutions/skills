@@ -50,29 +50,37 @@ The coordinator records the sub-agent in `.agents/brain/workers.json` and tells 
 **Bad:**
 A worker hits a minor naming question and tells the coordinator to ask the user, waits silently for go-ahead without messaging the coordinator, or the coordinator asks the user for routine go-ahead before resolving from repo files.
 
-## Graduating algorithmic wake timer
+## Tool-adaptive heartbeat and minimum per-beat verification
 
 **Good:**
-During active work (or a standalone chat), the agent schedules a 1-minute (`60s`) wake timer. On tick 1, workers are still running and no coordinator action is needed, so after re-reading `goal.md`/`tasks.md`/`AGENTS.md`, checking `.agents/brain/workers.json`, and persisting state, the coordinator graduates the next wake timer to 3 minutes (`180s`), then 5m, 12m, 15m, and 30m while waiting. On tick 4, a worker in `.agents/brain/workers.json` is waiting for go-ahead; the coordinator assigns its next task and resets the next wake timer back to 1 minute (`60s`). At 95% 5-hour usage, it cancels the active timer and schedules a post-reset wake timer for `reset_time + 5m`. When all work finishes, it cancels every wake timer.
+On a host with reactive sub-agent messaging (`invoke_subagent`/`send_message`) and a recurring-only cron tool, the coordinator relies on reactive messages for task transitions and schedules one `60m` safety heartbeat. On each beat, it re-reads `goal.md -> tasks.md -> implementation_plan.md -> walkthrough.md`, audits `AGENTS.md` and required skills for violations, checks `.agents/brain/workers.json`, dispatches unblocked parallel work to another worker while notifying the user about a user-blocked worker, persists state, and checks usage. At `95%` 5-hour usage, it cancels the `60m` heartbeat, schedules a recurring job at `reset_time + 5m`, and kills that one-shot-emulated job as its very first action upon waking. On a single-fire-only host without worker messaging, the coordinator schedules a `30m` (`1800s`) timer and restarts the next `30m` timer on every beat until work finishes.
 
 **Bad:**
-Keeping a fixed 30-minute timer while a worker silently stalls after 2 minutes, running two wake timers simultaneously, or leaving an active wake timer running after the task is complete.
+Refusing to schedule any heartbeat because `DurationSeconds` is missing on a cron-only host, running two overlapping heartbeat timers simultaneously, skipping `goal.md`/skill-compliance checks on wake, or leaving a timer running after completion.
+
+## User channel override (worker vs. sub-agent)
+
+**Good:**
+A bounded search would normally fit an internal sub-agent, but the user explicitly asks to "send a worker." The coordinator spawns a separate worker thread/chat, records it in `.agents/brain/workers.json`, and enforces Worker Rules. Conversely, when the user explicitly requests a sub-agent, the coordinator uses an internal sub-agent.
+
+**Bad:**
+Overriding the user's explicit request for a worker with an internal sub-agent merely because a default rule says sub-agents are for bounded tasks.
+
+## Three-tier browser usage fallback
+
+**Good:**
+The coordinator checks `/usage` and finds it unavailable. It dispatches a `browser` sub-agent (or worker) to search the web for the active tool's web usage dashboard (such as `claude.ai/settings/usage`), navigates to it in the local browser to read the 5-hour/weekly percentages, and only if neither tool nor browser can read usage does it note the limitation once and continue working cleanly while relying on the user to notify when to stop.
+
+**Bad:**
+Stopping all work or nagging the user for manual quota checks before checking whether a web/remote usage dashboard is accessible in the local browser.
 
 ## User-blocked long wake timer (90m-120m)
 
 **Good:**
-All parallel work and verification are complete, and the only remaining step requires the user to approve an external account change or a gated command on worker `2001`. The coordinator persists state, cancels the active graduating timer, points the user to the exact worker and action, and schedules a 90m-120m (`5400s-7200s`) wake timer. Once the user acts, it cancels the long timer and resumes the graduating timer at 1 minute (`60s`).
+All parallel work and verification are complete, and the only remaining step requires the user to approve an external account change or a gated command on worker `2001`. The coordinator persists state, cancels the active heartbeat, points the user to the exact worker and action, and schedules a `90m-120m` (`5400s-7200s`) wake timer. Once the user acts, it cancels the long timer and resumes the active heartbeat (`60m` or `30m`).
 
 **Bad:**
-Interrupting the user every 1 minute while waiting exclusively on user action, or stopping all timers when user-blocked work still needs resumption.
-
-## Unavailable timer or usage-check capability
-
-**Good:**
-The coordinator inspects the `schedule` tool schema and platform usage command docs, attempts to query the 5-hour reset timestamp, and observes a `command not found` error. It immediately notifies the user following `AGENTS.md` Section 12, stating what docs were checked, what command failed with the exact error, the consequence for automated 95%/98% pausing, and the recommended manual fallback.
-
-**Bad:**
-The coordinator notices the usage command is missing and silently skips usage monitoring and wake timers without telling the user.
+Leaving another worker idle when independent parallel work exists, or stopping all timers when user-blocked work still needs resumption.
 
 ## Terminology: sessions, workers, and archiving
 

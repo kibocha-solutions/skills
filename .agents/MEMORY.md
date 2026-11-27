@@ -1,13 +1,19 @@
 # Memory Index
 
-Durable, cross-agent knowledge about this repo. Any agent working here —
-regardless of tool — should sweep this file (and linked topic files below)
-before substantial work. See `maestro/references/memory-conventions.md` for
-what belongs here, what doesn't, and how to add an entry.
+Compact Tier-2 routing index (<= 150 lines). Read full Tier-3 files only when the active task matches their scope or trigger.
 
-- [Skills Repo Deployment Workflow](memory/skills-repo-deployment-workflow.md) — rsync mirror topology (not git clones); standard change → commit/amend → push → re-run bootstrap sequence
-- [Commit & Destructive-Action Discipline](memory/commit-and-destructive-action-discipline.md) — single-scope 72-word commit rule; enumerate-before-batch-action across repos
-- [Gemini Antigravity MCP Registration](memory/gemini-antigravity-mcp-registration.md) - verified config path and `graphify-mcp` setup across workstation hosts
-- [wrs dev gate](memory/wrs-dev-gate.md) — one local key in Bitwarden or 1Password, 21-day rotation with fresh sign-in, no TOTP (agreed 2026-09-23); do not re-add gate factors without asking
-- [Interface Design Ecosystem](memory/interface-design-ecosystem.md): two-tier three-skill architecture (interface-design, web-design, mobile-app-design) and multi-agent MCP onboarding
-- [AGENTS.md Limits & Cross-References](memory/agents-md-limits-and-cross-references.md): 2,500-word cap, preserved §§3-11 numbering (`§9.2`-`§9.14`), and usage threshold separation into `coordinator`
+## Active Rulings
+
+| ID | Scope | One-Line Ruling | File |
+| :--- | :--- | :--- | :--- |
+| `R-001` | `AGENTS.md`, `coordinator` | Keep `AGENTS.md` < 2,500 words, preserve §§3-11 numbering, route thresholds and `60m`/`30m` heartbeat to `coordinator` | [R-001](rulings/R-001-agents-md-limits.md) |
+| `R-002` | `ci-cd`, `git`, multi-repo | Use one predominant scope and <= 72-word prose body per durable commit; enumerate targets before batch multi-repo actions | [R-002](rulings/R-002-commit-and-destructive-discipline.md) |
+| `R-003` | `documentation`, `wrs` | Use one local key in Bitwarden/1Password with 21-day rotation and no TOTP for `wrs`; do not re-add factors without asking | [R-003](rulings/R-003-wrs-dev-gate.md) |
+
+## Project Memory
+
+| Topic | Trigger / When to Read | Verified | File |
+| :--- | :--- | :--- | :--- |
+| Deployment workflow | Publishing repo changes, sparse checkouts across `~/.<tool>/skills`, or `bootstrap` alignment | 2026-11-18 | [skills-repo-deployment-workflow](memory/skills-repo-deployment-workflow.md) |
+| Antigravity MCP setup | Inspecting or updating `graphify-mcp` paths across workstation hosts | 2026-11-18 | [gemini-antigravity-mcp-registration](memory/gemini-antigravity-mcp-registration.md) |
+| Interface design ecosystem | Working on `interface-design`, `web-design`, `mobile-app-design`, or MCP onboarding | 2026-11-18 | [interface-design-ecosystem](memory/interface-design-ecosystem.md) |

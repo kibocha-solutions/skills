@@ -1,13 +1,13 @@
 ---
 name: coordinator
-description: Coordinate delegated work across workers, visible chats, and narrowly scoped sub-agents. Use when the user requests a coordinator, coordinated multi-agent work, delegation across workers or chats, independent executor and auditor roles, team handoff, or management of a delegated project; before any agent starts a new worker, chat, or sub-agent; when applying the graduating wake timer for a coordinator or standalone chat; and when stopping, closing, or deleting workers, chats, or sub-agents an agent started.
+description: Coordinate delegated work across workers, visible chats, and narrowly scoped sub-agents. Use when the user requests a coordinator, coordinated multi-agent work, delegation across workers or chats, independent executor and auditor roles, team handoff, or management of a delegated project; before any agent starts a new worker, chat, or sub-agent; when applying the heartbeat and wake timer for a coordinator or standalone chat; and when stopping, closing, or deleting workers, chats, or sub-agents an agent started.
 ---
 
 # Coordinator
 
-A **chat** (or **worker**) is a separate conversation with its own lifecycle controlled by this skill; never call a chat or worker a "session". A **sub-agent** is a worker that runs inside the current chat and returns its result in the same turn. A **session** (or **Maestro session**) is exclusively a work-record folder under `.agents/brain/sessions/`, governed by `maestro/SKILL.md`. Treat every user reference to a "session" as a Maestro session, and treat every user request to "archive" as moving Maestro sessions to `.agents/brain/sessions/archive/`, never as archiving workers or chats. Stop, close, or delete completed workers and chats under Section 6.
+A **worker** (or **chat**) is a separate thread or conversation with its own independent lifecycle controlled by this skill; never call a worker or chat a "session". A **sub-agent** is an internal sub-agent that runs inside the current chat and returns its result to the parent. When the user explicitly requests or invokes a **worker** (separate thread/chat), that directive overrides any channel-selection default in this skill (even if the circumstance would normally warrant a sub-agent), and vice versa (when the user explicitly requests a **sub-agent**, sub-agent governs). A **session** (or **Maestro session**) is exclusively a work-record folder under `.agents/brain/sessions/`, governed by `maestro/SKILL.md`. Treat every user reference to a "session" as a Maestro session, and treat every user request to "archive" as moving Maestro sessions to `.agents/brain/sessions/archive/`, never as archiving workers or chats. Stop, close, or delete completed workers and chats under Section 6.
 
-Every agent applies [channel selection](references/delegation.md#channel-selection) before starting a worker, chat, or sub-agent, and applies [graduating wake timer controls](references/heartbeat-and-wake.md) for sustained work in either a coordinated team or a standalone chat.
+Every agent applies [channel selection](references/delegation.md#channel-selection) before starting a worker, chat, or sub-agent, and applies [heartbeat and wake timer controls](references/heartbeat-and-wake.md) for sustained work in either a coordinated team or a standalone chat.
 
 ## 1. Assume the mantle of the user
 
@@ -22,7 +22,7 @@ Every agent applies [channel selection](references/delegation.md#channel-selecti
 5. Escalate to the user ONLY when the answer cannot be found in those four sources and requires a user ruling (under `ask` or `false` mode), or when a physical user action is required (such as approving a gated command or supplying credentials) and the coordinator cannot approve it on the user's behalf.
 6. When a worker requires user action or command approval that the coordinator cannot grant, point the user directly to the exact worker (`coordination_id`, `platform_id`, `kind`, `role`) and the exact action needed.
 7. Keep one coordinator responsible for the entire team and user communication; delegate execution and independent inspection rather than performing either role as coordinator.
-8. Select a single-agent workflow when the request does not require a coordinator or delegated team, while still running the graduating wake timer in [heartbeat and wake](references/heartbeat-and-wake.md) if the task spans long-running or background work.
+8. Select a single-agent workflow when the request does not require a coordinator or delegated team, while still running the heartbeat and wake timer in [heartbeat and wake](references/heartbeat-and-wake.md) if the task spans long-running or background work.
 9. Respect platform and user limits on creating chats, invoking sub-agents, selecting models, and external actions; report an unavailable required capability without simulating independent review.
 
 ## 2. Form the team and track workers
@@ -52,22 +52,22 @@ Every agent applies [channel selection](references/delegation.md#channel-selecti
 8. Keep the coordinator as the sole user-facing contact; format every user escalation or status report as a complete, self-contained brief per `AGENTS.md` Section 12 (never as a summary).
 9. Dispatch authorized work directly when the platform permits it; report specific capability or authorization blockers instead of making the user operate a workaround.
 
-## 4. Control progress with the graduating wake timer
+## 4. Control progress with the heartbeat and wake timer
 
 1. Maintain `.agents/brain/workers.json`, resource leases, evidence, blockers, and decisions across all active chats and sub-agents.
 2. Treat the environment as a shared two-core system; schedule at most two heavy worker operations concurrently.
 3. Reuse authorized services and batch audits, compatible fixes, and verification around a coordinated refresh.
-4. Run the **graduating algorithmic wake timer** (`1m -> 3m -> 5m -> 12m -> 15m -> 30m`) per `references/heartbeat-and-wake.md` using prompts in `assets/heartbeat-prompts.md`, keeping at most ONE timer active at any moment:
-   - Start at `1` minute (`60s`). When no coordinator or standalone-chat action is needed and workers are progressing, graduate through `1m`, `3m`, `5m`, `12m`, `15m`, and `30m` (capped at `30m`).
-   - Reset immediately back to `1` minute (`60s`) whenever action is needed (dispatching, answering a worker, unblocking, reviewing, or handling completion), then graduate upward again.
-   - On every wake tick: (a) re-read `goal.md`, `implementation_plan.md`, and `tasks.md`; (b) re-read `AGENTS.md`, active skills, memories, `approval_mode`, and user rulings; (c) inspect every worker (`chat` and `subagent`) in `.agents/brain/workers.json`, unblock or assign work to any worker sitting idle or waiting for go-ahead even if it failed to forward its blocker; and (d) persist state and check usage limits.
-   - Switch to a `90m-120m` (`1h 30m` to `2h`) user-blocked wake timer ONLY when waiting exclusively on the user to act; once the user acts, cancel it and resume at `1` minute.
-   - Stop and cancel ALL wake timers immediately when all assigned work completes.
+4. Run a single tool-adaptive **heartbeat and wake timer** per `references/heartbeat-and-wake.md` using prompts in `assets/heartbeat-prompts.md`, keeping at most ONE logical heartbeat or wake timer active at any moment:
+   - **Tool-first discovery and adaptation**: Inspect the scheduling and task-management tools exposed in the active runtime and their limitations first, then work within them. If the scheduler only supports recurring jobs, run the heartbeat recursively and kill any recurring one-shot wake (such as post-reset) immediately upon waking. If the scheduler only supports single-fire timers that auto-kill after firing, the agent takes charge and restarts the next heartbeat on every beat while work remains.
+   - **Messaging-first (`60` minutes / 1 hour) vs. polling (`30` minutes)**: When the host supports reactive messaging or completion callbacks for thread or sub-agent workers, rely on messaging over frequent polling and fire a **60-minute** safety heartbeat to remind the agent of `goal.md`, verify skill compliance, check usage, and ensure nothing has stalled. When the host lacks reactive worker messaging/callbacks, fire a **30-minute** heartbeat.
+   - **Minimum verification checklist on every heartbeat and wake** (a wake timer is also a form of heartbeat): (a) kill an emulated recurring one-shot wake if applicable; (b) re-read the active Maestro session in priority order (`goal.md` -> `tasks.md` -> `implementation_plan.md` -> `walkthrough.md` -> latest handoff); (c) verify work is still moving in the direction the user requested; (d) re-read `AGENTS.md`, active `SKILL.md` files, `.agents/MEMORY.md` active rulings, `approval_mode`, and user rulings to confirm zero skill or rule violations since the last beat (remediating any violation before continuing); (e) inspect every worker (`chat` and `subagent`) in `.agents/brain/workers.json` and live state: assign idle workers if work remains, unblock stalled workers from repo authority, and if one worker is waiting on the user while other independent work remains, notify the user of the exact blocker AND wake/assign a different worker to handle unblocked parallel work; and (f) persist state and check usage limits.
+   - Switch to a `90m-120m` (`1h 30m` to `2h`) user-blocked wake timer ONLY when waiting exclusively on the user to act with zero parallel work remaining; once the user acts, cancel it and resume the active heartbeat (`60m` or `30m`).
+   - Stop and cancel ALL heartbeat and wake timers immediately when all assigned work completes.
 5. Require `DONE`, `PARTIAL`, or `BLOCKED` with evidence and remaining work; do not accept unsupported percentages as progress.
 6. After two unsuccessful repetitions of the same approach, stop and replan; never retry a permission denial.
 7. Interrupt or redirect stalled work when supported; preserve partial results and uncommitted changes.
-8. Monitor 5-hour and weekly usage windows across the team; when usage reaches `95%` of the 5-hour window (`5%` remaining) or `98%` of the weekly window (`2%` remaining), persist state, cancel the active timer, and schedule the post-reset wake timer per `references/heartbeat-and-wake.md`.
-9. Never silently skip a timer, wake, or usage check: inspect platform docs and tool schemas first, attempt the call, and notify the user per `AGENTS.md` Section 12 if it still fails.
+8. Monitor 5-hour and weekly usage windows across the team using the 3-tier fallback chain in `references/heartbeat-and-wake.md`: (a) check via exposed tools/CLI; (b) if unavailable via tool call, dispatch a sub-agent (such as `browser`) or worker to search the web for supported remote-connection or web-dashboard usage views for the device and open the local browser to check usage limits; (c) if still unavailable, continue cleanly without worrying and let the user notify when to stop. When observed usage reaches `95%` of the 5-hour window (`5%` remaining) or `98%` of the weekly window (`2%` remaining), persist state, cancel the active timer, and schedule the post-reset wake timer per `references/heartbeat-and-wake.md`.
+9. Never silently skip a timer or wake when a scheduling tool exists: inspect platform docs and tool schemas first, adapt to the tool's mode, and notify the user per `AGENTS.md` Section 12 only if no scheduling mechanism works.
 
 ## 5. Review and hand off
 
@@ -95,7 +95,7 @@ Before closing a coordinated project, confirm evidence exists for each item:
 - [ ] Team stayed within the coordinator-plus-two visible-chat limit and two-heavy-worker limit.
 - [ ] Executor and inspector roles assigned to separate agents for each deliverable.
 - [ ] Lighter model explicitly selected for bounded routine tasks when supported; stronger-model exceptions recorded.
-- [ ] Graduating wake timer (`1m -> 3m -> 5m -> 12m -> 15m -> 30m`) followed during active work and all wake timers cancelled upon completion.
+- [ ] Tool-adaptive heartbeat (`60m` with reactive worker messaging, `30m` otherwise) followed with minimum per-beat reverification, and all timers cancelled upon completion.
 - [ ] Usage windows monitored against `95%` 5-hour (`5%` remaining) and `98%` weekly (`2%` remaining) thresholds.
 - [ ] Completed task-created children deleted and IDs released only after confirmed deletion.
 - [ ] Acceptance criteria verified with concrete evidence; zero unsupported percentage claims.

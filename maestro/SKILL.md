@@ -33,24 +33,26 @@ Read [brain conventions](references/brain-conventions.md) before creating or mov
 
 ### Resume
 
-1. Read `tasks.md`.
-2. Read `implementation_plan.md` when present.
-3. Read `walkthrough.md`.
-4. Read `goal.md` when present.
-5. Continue the current `[/]` task or the first `[ ]` task.
-6. Do not re-plan completed work.
+Read session and context files in this strict priority order:
+
+1. `goal.md` (if in a child session, read the child `goal.md` then the parent `goal.md`).
+2. `tasks.md`.
+3. `implementation_plan.md`.
+4. `walkthrough.md`.
+5. `.agents/MEMORY.md` (index only; load only the specific linked `.agents/rulings/*.md` or `.agents/memory/*.md` files whose scope matches the active task).
+6. Continue the current `[/]` task or the first `[ ]` task without re-planning completed work.
 
 ### Create
 
-1. Create `.agents/brain/sessions/active/YYYY-MM-DD-HHMM-<slug>/`.
+1. Create `.agents/brain/sessions/active/YYYY-MM-DD-HHMM-<slug>/` (or `children/YYYY-MM-DD-HHMM-<slug>/` inside a parent session for a delegated workstream).
 2. Use local time and a two-to-five-word lowercase slug.
-3. Create `meta/`, `implementation_plan.md`, `tasks.md`, and `walkthrough.md`.
-4. Create `goal.md` only when the user requests a tracked goal or the governing runtime explicitly requires it.
-5. Put text sources and research notes in `meta/`. Put screenshots, renders, logs, and other evidence in the steward agent store.
+3. Create `meta/`, `session.json` (when using parent/child sessions), `goal.md`, `implementation_plan.md`, `tasks.md`, and `walkthrough.md`.
+4. Make `goal.md` mandatory for every non-trivial, parent, or child session; house the user's detailed instructions or tracked goal intent, problem definition, required skills, linked assets, and falsifiable success criteria.
+5. Put text sources and research notes in `meta/`. Put screenshots, renders, logs, and other evidence in `~/.agents/evidence/<project>/<session>/` (`steward.py store path evidence`).
 
-## 3. Write the plan
+## 3. Write the plan and maintain high-fidelity files
 
-Write `implementation_plan.md` before substantive edits.
+Write `goal.md` and `implementation_plan.md` before substantive edits. Never write `goal.md`, `implementation_plan.md`, or `walkthrough.md` as terse summaries; include full detailed instructions, clear problem definitions, proposed and approved solutions (with rejected alternatives), exact file/command targets, and linked evidence paths so even weaker credit-saving models never have to guess user intent.
 
 1. State the objective and final user-visible outcome.
 2. List numbered, falsifiable acceptance criteria.
@@ -58,7 +60,7 @@ Write `implementation_plan.md` before substantive edits.
 4. Mark each file `[NEW]`, `[MODIFY]`, `[MOVE]`, or `[DELETE]`.
 5. List blocking questions.
 6. List the verification method for every acceptance criterion.
-7. Decide missing questions from repository memories, instructions, user rulings, and docs/code first; stop for user input only when `approval_mode` is `false`, or when `approval_mode` is `ask` and a missing major or out-of-scope decision cannot be resolved from repository authority.
+7. Decide missing questions from repository memories, rulings, instructions, and docs/code first; stop for user input only when `approval_mode` is `false`, or when `approval_mode` is `ask` and a missing major or out-of-scope decision cannot be resolved from repository authority.
 8. List each temporary artifact the work will create and the step that removes it.
 
 ## 4. Write and maintain tasks
@@ -110,11 +112,12 @@ Read [session lifecycle](references/session-lifecycle.md).
 
 Read [memory conventions](references/memory-conventions.md).
 
-1. Identify facts, decisions, or user preferences that future work cannot recover cheaply from current artifacts.
-2. Update an existing topic before creating a new one.
-3. Keep behavioral rules in `AGENTS.md` or the relevant skill.
-4. Keep session state in the session folder.
-5. Keep secrets, private strategy, and client-confidential content out of memory.
+1. Identify user rulings and durable facts that future work cannot recover cheaply from current artifacts.
+2. Route user rulings to `.agents/rulings/R-NNN-<slug>.md`: when a ruling changes, rewrite the active ruling file in place with the new authoritative ruling and append one concise summarized row to its `## Change Log` table (delete completely retired ruling files) so agents never waste tokens reading superseded files.
+3. Route durable non-policy project facts to `.agents/memory/<topic>.md`, updating an existing topic before creating a new one.
+4. Keep `.agents/MEMORY.md` as a compact routing index (<= 150 lines) with `## Active Rulings` and `## Project Memory` tables.
+5. Keep universal rules in `AGENTS.md`, task procedures in skills, and session state in the session folder.
+6. Keep secrets, private strategy, and client-confidential content out of memory and rulings.
 
 ## 9. Close and archive
 
@@ -126,7 +129,7 @@ Read [session lifecycle](references/session-lifecycle.md#close).
    - `SUPERSEDED`: another Maestro session took over; name it in `walkthrough.md`.
    - `ABANDONED`: no change for 14 days, no open user request, and no deferral by the user; park deferred work under Section 10 instead.
 2. Fold the Maestro session's handoffs into `walkthrough.md`, then delete them.
-3. Run `python3 scripts/sessions.py close <session> <STATE> "<note>"` to set the state, move evidence to the agent store, archive the folder, and update `sessions/archive/INDEX.md`.
+3. Run `python3 scripts/sessions.py close <session> <STATE> "<note>"` to set the state, move evidence to the agent store, archive the folder (including nested `children/`), and update `sessions/archive/INDEX.md`. A parent session cannot be closed as `DONE` while any nested child session remains open.
 4. Apply user "archive" requests exclusively to Maestro sessions under `.agents/brain/sessions/`; route worker and chat cleanup (stop, close, delete) to `coordinator/SKILL.md`.
 5. Do not edit an archived Maestro session; reopen one by moving it back to `sessions/active/`.
 6. Run `python3 scripts/sessions.py prune --apply` after the archive is committed and holds more than 10 folders.

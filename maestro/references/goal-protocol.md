@@ -2,14 +2,30 @@
 
 ## Create `goal.md`
 
-Create `goal.md` only when the user requests a tracked goal or the governing runtime requires it.
+Create `goal.md` as a mandatory primary file for every non-trivial session, parent session, and child session. Write it in full detail (never as a terse summary) so any worker, including weaker credit-saving models, can execute without guessing user intent:
 
+```markdown
+# Goal: <Clear Outcome Title>
+
+## 1. User Intent and Verbatim Instructions
+<Full user instructions or tracked goal intent. If this is a child session, include the scoped assignment and link the parent `../goal.md`.>
+
+## 2. Problem Definition
+<Clear statement of what is broken, missing, or requested, and why.>
+
+## 3. Non-Negotiable Constraints and Required Skills
+- Required skills: <skill names/paths>
+- Repository approval_mode: <ask | true | false>
+- Explicit prohibitions and scope boundaries: <list>
+
+## 4. Reference Assets and Evidence
+- <Description>: `<~/.agents/evidence/<project>/<session>/<file>>`
+
+## 5. Falsifiable Success Criteria
+- [ ] SC-1: <Exact observable result> | Verification: `<exact command or visual check>`
+
+## 6. Thresholds
 ```yaml
-objective: "<user-visible outcome>"
-success_criteria:
-  - id: SC-1
-    description: "<falsifiable result>"
-    verification: "<exact check>"
 thresholds:
   progress:
     stall_turns: 4
@@ -18,12 +34,13 @@ thresholds:
   scope:
     max_added_tasks_pct: 30
 ```
+```
 
 ## Check progress
 
 1. Count continuations since the last task became `[x]`.
 2. Compare the count with `stall_turns`.
-3. Re-read the plan and active task when the threshold is reached.
+3. Re-read `goal.md`, `implementation_plan.md`, and the active task when the threshold is reached.
 4. Split the stalled task into smaller tasks.
 5. Record the split in `tasks.md` and `walkthrough.md`.
 6. Continue with the first new task.

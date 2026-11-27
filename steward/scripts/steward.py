@@ -11,7 +11,7 @@ Usage:
   steward.py ledger add <kind> <target> <removal condition>
   steward.py ledger close <target> [--kept <approval>]
   steward.py ledger list [--all]
-  steward.py store path <evidence|env|scratch> <name>   Create and print a store path.
+  steward.py store path <evidence|env|scratch|cache> <name>   Create and print a store path.
   steward.py store list                                  List store entries with ages.
   steward.py store prune [--apply]                       Remove expired entries (dry run by default).
   steward.py device                                      Rewrite the Facts section of ~/.agents/device.md.
@@ -42,8 +42,9 @@ LEDGER = AGENTS_HOME / "steward" / "ledger.tsv"
 APPROVALS = AGENTS_HOME / "steward" / "approvals.tsv"
 APPROVAL_MODES = ("ask", "true", "false")
 APPROVAL_FIELDS = ("updated", "root", "mode", "note")
-STORE_KINDS = {"evidence": 90, "env": 30, "scratch": 2}  # retention in days since last use
-STORE_DIRS = {"evidence": "evidence", "env": "envs", "scratch": "scratch"}
+STORE_KINDS = {"evidence": 90, "env": 30, "scratch": 2, "cache": 30}  # retention in days since last use
+STORE_DIRS = {"evidence": "evidence", "env": "envs", "scratch": "scratch", "cache": "cache"}
+ALLOWED_DOT_AGENTS = {"MEMORY.md", "rulings", "memory", "rules", "brain"}
 EVIDENCE_EXT = re.compile(
     r"\.(png|jpe?g|webp|gif|bmp|mp4|webm|mov|pdf|zip|tar|gz|zst|xz|7z|har|trace|log)$", re.I
 )
@@ -519,6 +520,29 @@ def findings(cwd: str) -> list[str]:
             found.append(f"{len(evidence)} evidence files inside .agents/; move them to "
                          f"'steward.py store path evidence <project>/<session>': {', '.join(evidence[:10])}")
     project = project_root(cwd)
+    dot_agents = Path(project) / ".agents"
+    if dot_agents.is_dir():
+        memory_index = dot_agents / "MEMORY.md"
+        if memory_index.is_file():
+            line_count = len(memory_index.read_text(encoding="utf-8", errors="replace").splitlines())
+            if line_count > 150:
+                found.append(f".agents/MEMORY.md has {line_count} lines (limit is 150)")
+        handoffs_dir = dot_agents / "brain" / "handoffs"
+        archive_dir = dot_agents / "brain" / "sessions" / "archive"
+        if handoffs_dir.is_dir() and archive_dir.is_dir():
+            archived_names = {p.name for p in archive_dir.iterdir() if p.is_dir()}
+            orphans = [p.name for p in sorted(handoffs_dir.glob("*.md")) if p.stem in archived_names]
+            if orphans:
+                found.append(f"{len(orphans)} orphan handoff(s) for archived sessions: {', '.join(orphans[:10])}")
+        if root:
+            untracked_top = {
+                Path(p).parts[1]
+                for p in lines(run(["git", "ls-files", "--others", "--exclude-standard", "--", ".agents"], cwd=root))
+                if len(Path(p).parts) >= 2
+            }
+            non_standard = sorted(name for name in untracked_top if name not in ALLOWED_DOT_AGENTS)
+            if non_standard:
+                found.append(f"untracked non-standard .agents/ entries: {', '.join(non_standard)}")
     open_rows = [r for r in read_ledger() if r["status"] == "open" and r["root"] == project and target_exists(r)]
     for row in open_rows:
         found.append(f"open ledger entry {row['kind']} {row['target']} (remove when: {row['condition']})")

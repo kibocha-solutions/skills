@@ -4,15 +4,16 @@
 
 Every agent applies these rules, with or without a coordinated team:
 
-1. Do the work in the current chat by default.
-2. Use a sub-agent for a bounded search, read, test, check, or routine edit whose result the current turn needs. Give it a complete brief and a lighter model.
-3. Start a new chat only for independent work that outlives the current turn, needs the user's steering, or ends in its own branch, pull request, or repository change.
-4. Never start a chat for part of the current task. Never start a sub-agent for a single command.
-5. Keep at most two started chats running at once. Count a coordinated team's chats against the same limit.
-6. Close each sub-agent when its result returns. Stop, close, or delete each started worker chat when its work is reported or merged (never archive workers or chats), and report any that cannot be closed or deleted.
-7. In a coordinated team, let executors and inspectors request children through the coordinator, which approves within platform permissions, the chat limit, and shared usage limits.
-8. Share the usage budget and the two-heavy-worker limit across the whole team, including nested agents, and record every active worker in the coordinator ledger.
-9. Honor lower platform concurrency limits and do not represent a sub-agent as a visible chat.
+1. **Worker vs. sub-agent and user override**: A **worker** (or **chat**) is a separate thread or conversation; a **sub-agent** is an internal sub-agent running inside the current chat. When the user explicitly invokes or requests a **worker**, worker governs even if defaults below would suggest a sub-agent, and vice versa (when the user explicitly requests a **sub-agent**, sub-agent governs).
+2. Do the work in the current chat by default when no delegation is needed.
+3. Use a sub-agent for a bounded search, read, test, check, or routine edit whose result the current turn needs. Give it a complete brief and a lighter model.
+4. Start a new worker chat only for independent work that outlives the current turn, needs the user's steering, or ends in its own branch, pull request, or repository change (unless the user explicitly requested a worker).
+5. Never start a chat for part of the current task when no user override applies. Never start a sub-agent for a single command.
+6. Keep at most two started chats running at once. Count a coordinated team's chats against the same limit.
+7. Close each sub-agent when its result returns. Stop, close, or delete each started worker chat when its work is reported or merged (never archive workers or chats), and report any that cannot be closed or deleted.
+8. In a coordinated team, let executors and inspectors request children through the coordinator, which approves within platform permissions, the chat limit, and shared usage limits.
+9. Share the usage budget and the two-heavy-worker limit across the whole team, including nested agents, and record every active worker in the coordinator ledger.
+10. Honor lower platform concurrency limits and do not represent a sub-agent as a visible chat.
 
 ## Model and budget
 
@@ -43,7 +44,7 @@ Every agent applies these rules, with or without a coordinated team:
 
 ## Wake timer and persistence checklist
 
-1. Confirm at startup whether one-shot wake scheduling, usage-window checks, and messaging work; if any fails after inspecting docs/schemas and attempting it, report the failure to the user per `AGENTS.md` Section 12.
-2. Run the graduating algorithmic wake timer (`1m -> 3m -> 5m -> 12m -> 15m -> 30m`, resetting to `1m` whenever action is needed) during active work (`references/heartbeat-and-wake.md`), or a `90m-120m` (`1h 30m` to `2h`) user-blocked timer if waiting exclusively on user action.
-3. Enforce strict single-timer exclusion: cancel any existing timer before scheduling the next timer, and cancel all timers when work completes.
-4. At a usage threshold in `SKILL.md` Section 4, persist state, cancel the active timer, and schedule a post-reset wake timer per `references/heartbeat-and-wake.md`.
+1. Inspect exposed scheduling, task-management, messaging, and usage tools at startup and adapt to the host's scheduler mode (`references/heartbeat-and-wake.md` Section 2); report scheduling as unavailable per `AGENTS.md` Section 12 only if no scheduling mechanism works.
+2. Run a single fixed heartbeat (`60m` when the host supports reactive worker messaging/callbacks, `30m` otherwise) during active work, or a `90m-120m` (`1h 30m` to `2h`) user-blocked timer only when waiting exclusively on user action with zero parallel work remaining.
+3. Enforce logical single-timer exclusion: cancel any existing heartbeat or wake timer before scheduling the next timer, kill any recurring one-shot emulation immediately on wake, re-arm single-fire heartbeats on every beat while work remains, and cancel all timers when work completes.
+4. Use the 3-tier usage fallback (`references/heartbeat-and-wake.md` Section 7: tool/CLI -> sub-agent/worker web search + local browser dashboard -> graceful continuation letting user notify). At a `95%` 5-hour or `98%` weekly threshold, persist state, cancel the active timer, and schedule a post-reset wake timer.

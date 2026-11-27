@@ -226,24 +226,42 @@ def status() -> int:
         flag = "  <- stale" if idle > STALE_DAYS and read_state(folder) not in CLOSED_STATES else ""
         flag = "  <- closed, archive it" if read_state(folder) in CLOSED_STATES else flag
         print(f"{read_state(folder):<11} {idle:>4}d {size_mb(folder):>6.1f}  {folder.name}{flag}")
+        for child in sorted((folder / "children").glob("*/")) if (folder / "children").is_dir() else []:
+            c_idle = (TODAY - last_change(child)).days
+            print(f"{read_state(child):<11} {c_idle:>4}d {size_mb(child):>6.1f}    └─ {child.name}")
     dormant = sorted((brain() / "sessions" / "dormant").glob("*/"))
     for folder in dormant:
         verdict = wake_verdict(folder)[0]
         print(f"{DORMANT:<11} {'':>5} {size_mb(folder):>6.1f}  {folder.name}  ({verdict})")
+        for child in sorted((folder / "children").glob("*/")) if (folder / "children").is_dir() else []:
+            print(f"{read_state(child):<11} {'':>5} {size_mb(child):>6.1f}    └─ {child.name}")
     mode, _ = read_approval_mode()
     print(f"active: {len(active)}  dormant: {len(dormant)}  archived: {len(archived)}  approval_mode: {mode}")
     return 0
 
 
 def close(args: list[str]) -> int:
-    if len(args) < 2 or args[1].upper() not in CLOSED_STATES:
-        print(f"usage: sessions.py close <session> <{'|'.join(CLOSED_STATES)}> [note]", file=sys.stderr)
+    force = "--force" in args
+    pos = [a for a in args if a != "--force"]
+    if len(pos) < 2 or pos[1].upper() not in CLOSED_STATES:
+        print(f"usage: sessions.py close <session> <{'|'.join(CLOSED_STATES)}> [note] [--force]", file=sys.stderr)
         return 1
-    folder = brain() / "sessions" / "active" / args[0].rstrip("/").split("/")[-1]
+    folder = brain() / "sessions" / "active" / pos[0].rstrip("/").split("/")[-1]
     if not folder.is_dir():
         print(f"no active session named {folder.name}", file=sys.stderr)
         return 1
-    write_state(folder, args[1].upper(), " ".join(args[2:]))
+    target_state = pos[1].upper()
+    if target_state == "DONE" and not force and (folder / "children").is_dir():
+        open_children = [
+            f"{c.name} ({read_state(c)})"
+            for c in sorted((folder / "children").glob("*/"))
+            if read_state(c) in OPEN_STATES
+        ]
+        if open_children:
+            print(f"cannot close parent {folder.name} as DONE with open children: {', '.join(open_children)}",
+                  file=sys.stderr)
+            return 1
+    write_state(folder, target_state, " ".join(pos[2:]))
     archive_session(folder)
     index()
     return 0

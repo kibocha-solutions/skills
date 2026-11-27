@@ -1,96 +1,96 @@
-# Graduating Wake Timer and Persistence Procedure
+# Heartbeat, Wake Timer, and Usage Monitoring Procedure
 
 ## Contents
 
-1. Startup capability inventory and reset-time lookup
-2. Strict single-timer exclusion invariant
-3. Graduating algorithmic wake timer (1m -> 3m -> 5m -> 12m -> 15m -> 30m)
-4. User-blocked long wake timer (90m-120m)
-5. Post-reset wake timer (95% 5-hour / 98% weekly)
-6. Exact persistence mechanism
-7. Unavailable capability reporting
+1. Startup tool discovery and capability inventory
+2. Logical single-timer exclusion and tool adaptation
+3. Minimum verification checklist (every heartbeat and wake)
+4. Active-work heartbeat (`60m` messaging-first vs. `30m` polling)
+5. User-blocked long wake timer (`90m-120m`)
+6. Post-reset wake timer (`95%` 5-hour / `98%` weekly)
+7. Three-tier usage-limit fallback chain
+8. Exact persistence mechanism and unavailable capability reporting
 
-## 1. Startup capability inventory and reset-time lookup
+## 1. Startup tool discovery and capability inventory
 
 At the start of a chat, before dispatching sustained work:
 
-1. Inspect platform tool schemas, documentation, and local commands for:
-   - One-shot wake timer scheduling (`schedule` with `DurationSeconds` or platform equivalent).
-   - Task management (`manage_task` `list` and `kill`) to cancel superseded or completed timers.
-   - Usage-window status and next reset time (e.g., platform usage command, status endpoint, or metadata).
-   - Inter-agent messaging (`send_message`, `manage_subagents`, `swarm`, or platform equivalent).
-   - Persistent state storage (`.agents/brain/sessions/active/`, `.agents/brain/workers.json`, `.agents/brain/approvals.json`, and `.agents/brain/handoffs/`).
-2. Attempt to read the current 5-hour and weekly usage percentages and their exact next reset timestamps.
-3. If any required capability (timer, wake, usage check, or messaging) fails or is missing after inspecting documentation and attempting it, report the failure to the user per Section 7 instead of silently skipping it.
+1. Inspect the scheduling, task-management, messaging, and usage-check tools exposed in the active runtime (schemas, parameters, recurrence vs. single-fire behavior, auto-kill rules, and cancel/kill commands).
+2. Determine whether the host supports:
+   - **Reactive worker messaging/callbacks** (`send_message`, `invoke_subagent`, `swarm`, or thread callbacks where workers push responses back to the parent).
+   - **Recurring schedules** (cron or interval jobs that repeat until killed), **single-fire timers** (one-shot timers that fire once and auto-kill), or **both**.
+3. Attempt to read the current 5-hour and weekly usage percentages and their next reset timestamps using Section 7.
+4. Only report scheduling as unavailable (per Section 8) if *no* scheduling mechanism works after inspecting exposed tools and attempting to adapt.
 
-## 2. Strict single-timer exclusion invariant
+## 2. Logical single-timer exclusion and tool adaptation
 
-At most ONE wake or monitoring timer may be active for a coordinator or standalone chat at any moment:
+At most ONE logical heartbeat or wake timer may be active for a coordinator or standalone chat at any moment. Adapt to the host's exposed scheduling tool rather than refusing to schedule when a specific parameter (such as `DurationSeconds`) is absent:
 
-1. Before scheduling any new timer (`Graduating Wake`, `User-Blocked Wake`, or `Post-Reset Wake`), list active tasks (`manage_task` `list`) and cancel every existing wake or heartbeat timer (`manage_task` `kill`).
-2. When all task work finishes, cancel every active timer immediately so no scheduled wake fires after completion.
+| Host Scheduler Capability | Active Heartbeat (`60m` or `30m`) | One-Shot Wake (Post-Reset / User-Blocked) | Single-Timer Exclusion |
+| :--- | :--- | :--- | :--- |
+| **Recurring-only** (cron or repeating schedule only) | Create one recurring schedule (`60m` messaging-first or `30m` polling); cancel it on completion or mode switch. | Create a recurring schedule targeting `next_reset_time + 5m` (or user-blocked interval) and **kill that schedule as the very first action upon waking** so it fires once. | List active schedules/tasks and kill any prior heartbeat/wake before creating the new one. |
+| **Single-fire-only** (fires once and auto-kills) | Schedule one single-fire timer (`3600s` or `1800s`); **the agent takes charge and restarts the next single-fire timer on every beat** while work remains. | Schedule one single-fire timer for `next_reset_time + 5m` (or user-blocked interval); it auto-kills on trigger. | List active tasks and kill any prior heartbeat/wake before arming the next timer; do not re-arm on completion. |
+| **Hybrid** (supports both recurring and single-fire) | Use a recurring schedule (or single-fire re-armed on each beat) at `60m` or `30m`. | Use single-fire `DurationSeconds`. | Cancel all prior heartbeat/wake timers before scheduling, and cancel all on completion. |
 
-## 3. Graduating algorithmic wake timer (1m -> 3m -> 5m -> 12m -> 15m -> 30m)
+## 3. Minimum verification checklist (every heartbeat and wake)
 
-Both coordinators and standalone chats (working independently without a coordinator) use the graduating sequence `[1, 3, 5, 12, 15, 30]` minutes (`60`, `180`, `300`, `720`, `900`, `1800` seconds) via one-shot `schedule(DurationSeconds=...)` using the prompt template in `assets/heartbeat-prompts.md`:
+A wake timer is also a form of heartbeat. On **every** heartbeat tick, user-blocked wake, and post-reset wake, execute these mandatory steps in order:
 
-1. **Initial timer**: Schedule the first wake at **1 minute (`60` seconds)** (`step = 0`).
-2. **On every wake tick, execute these mandatory steps in order**:
-   1. Re-read `goal.md`, `implementation_plan.md`, and `tasks.md` to refresh exact objectives, acceptance criteria, and pending tasks.
-   2. Re-read `AGENTS.md`, active `SKILL.md` files, `.agents/MEMORY.md`, `.agents/brain/approvals.json`, and user rulings to keep all rules and constraints active in context.
-   3. Inspect every worker (`chat` and `subagent`) recorded in `.agents/brain/workers.json` (plus `manage_subagents` `list` / `swarm` `status` / `manage_task` `list`):
-      - Detect any worker that is sitting idle, stalled, or waiting for go-ahead/response even if it opted not to forward a blocker.
-      - Resolve questions from memories, instructions, user rulings, and repo docs/code, or assign the next bounded task immediately so work never stalls until completion.
-   4. Persist updated state per Section 6 (`.agents/brain/workers.json`, Maestro session, and `.agents/brain/handoffs/`).
-   5. Check 5-hour and weekly usage limits: if usage reaches `>= 95%` (5-hour) or `>= 98%` (weekly), execute the Post-Reset Wake Timer handoff in Section 5.
-3. **Choose the next timer interval**:
-   - **Action was needed** (dispatched work, answered/unblocked a worker, reviewed deliverables, reassigned a stalled worker, or took a standalone-chat step): reset the sequence back to **1 minute (`60` seconds)** (`step = 0`).
-   - **No action was needed** and workers (or background tasks) are still actively running: advance one step along `[1, 3, 5, 12, 15, 30]` minutes (staying at `30` minutes once reached).
-   - **Blocked exclusively on user action**: switch to Section 4 (`90m-120m`).
-   - **All work complete**: cancel all timers and do not schedule another.
+1. **Kill emulated recurring one-shot schedule (if applicable)**: If this wake was scheduled recursively to emulate a one-shot wake, cancel that schedule immediately.
+2. **Clean Maestro resumption (Priority Read Order)**: Re-read the active Maestro session files in order: `goal.md` (and parent `goal.md` if in a child session) -> `tasks.md` -> `implementation_plan.md` -> `walkthrough.md` -> latest handoff under `.agents/brain/handoffs/`.
+3. **Direction alignment check**: Verify that active work and recent worker outputs are still moving strictly toward the user's requested outcome in `goal.md`; correct any drift immediately.
+4. **Required-skills and rules compliance audit**: Re-read `AGENTS.md`, `.agents/MEMORY.md` (plus any scope-matched `.agents/rulings/*.md`), `approval_mode`, user rulings, and every required `SKILL.md`. Confirm that **no required skill or rule has been violated** since the last beat; if any violation occurred, stop and remediate substantively before continuing.
+5. **Coordinator worker orchestration** (when acting as coordinator): Inspect every worker (`chat` and `subagent`) in `.agents/brain/workers.json` and live platform state (`manage_subagents`, `swarm`, `manage_task`):
+   - **Idle worker + remaining work**: Schedule/assign its next bounded task immediately.
+   - **Stalled or silent worker**: Resolve its question or blocker from repository authority (`.agents/MEMORY.md`, `.agents/rulings/`, instructions, Maestro rulings, docs/code) and unblock or redirect it.
+   - **Worker waiting on user + other independent work exists**: Notify the user of the exact blocker (`coordination_id`, `platform_id`, `kind`, `role`, exact action needed) AND **wake or assign a different worker** to handle unblocked parallel tasks while waiting for the user's instruction.
+   - **Completed worker**: Route deliverables to an independent inspector, record evidence, and stop/close/delete completed children once verified.
+6. **Persist state**: Update `.agents/brain/workers.json`, `tasks.md`, `walkthrough.md`, and `.agents/brain/handoffs/` (if handing off or pausing) per Section 6.
+7. **Check usage limits and update timer**: Run Section 7; then cancel all timers if all work is complete, switch to Section 5 or Section 6 if blocked/at threshold, or ensure the active heartbeat remains armed (re-arming if single-fire).
 
-## 4. User-blocked long wake timer (90m-120m)
+## 4. Active-work heartbeat (`60m` messaging-first vs. `30m` polling)
 
-Use the long wake timer ONLY when waiting exclusively on the user to act (such as approving a gated command or supplying credentials) and no parallel, verification, or preparation work can proceed:
+1. **Messaging-first mode (`60` minutes / `3600` seconds)**: Default whenever the host supports reactive messaging or completion callbacks for thread/sub-agent workers. Rely on reactive worker messages for normal task transitions; use the 1-hour heartbeat purely as a safety net to remind the agent of `goal.md`, verify skill compliance, check usage, and catch silent stalls.
+2. **Polling mode (`30` minutes / `1800` seconds)**: Use when the host lacks reactive worker messaging/callbacks or when monitoring background work without automatic completion callbacks.
+3. On completion of all assigned work, cancel all active heartbeat/wake timers immediately.
 
-1. Cancel any active graduating timer.
-2. Persist state per Section 6, naming the exact worker (`coordination_id`, `platform_id`, `kind`, `role`) if applicable and the exact user action requested.
-3. Schedule a one-shot wake timer between **90 and 120 minutes** (`DurationSeconds`: `5400` to `7200`, i.e., `1h 30m` to `2h`) using the user-blocked template in `assets/heartbeat-prompts.md`.
-4. On trigger, if still waiting exclusively on the user with no new user action, re-schedule another `5400-7200` second timer and end the turn cleanly without nagging.
-5. As soon as the user acts or responds, cancel the long wake timer and resume the graduating algorithmic wake timer at **1 minute (`60` seconds)**.
+## 5. User-blocked long wake timer (`90m-120m`)
 
-## 5. Post-reset wake timer (95% 5-hour / 98% weekly)
+Use the long wake timer ONLY when waiting exclusively on the user to act (such as approving a gated command or supplying credentials) and **zero** parallel, verification, or preparation work can be assigned to another worker:
 
-When team or coordinator usage reaches **95% of the 5-hour window** (`5%` remaining) or **98% of the weekly window** (`2%` remaining):
+1. Cancel any active heartbeat timer.
+2. Persist state per Section 8, naming the exact worker (`coordination_id`, `platform_id`, `kind`, `role`) if applicable and the exact user action requested.
+3. Schedule a wake timer between **90 and 120 minutes** (`5400` to `7200` seconds, or equivalent cron time) using the user-blocked template in `assets/heartbeat-prompts.md` (adapting per Section 2 if recurring-only).
+4. On trigger, run Section 3. If still waiting exclusively on the user with no new user action, re-schedule/maintain the `90m-120m` wake and end the turn cleanly without nagging.
+5. As soon as the user acts or responds, cancel the long wake timer and resume the active heartbeat (`60m` or `30m`).
+
+## 6. Post-reset wake timer (`95%` 5-hour / `98%` weekly)
+
+When observed team or coordinator usage reaches **95% of the 5-hour window** (`5%` remaining) or **98% of the weekly window** (`2%` remaining):
 
 1. Stop dispatching new work and pause active workers cleanly, preserving partial results.
-2. Persist all state immediately using Section 6.
-3. Cancel any active graduating or user-blocked timer (`manage_task` `kill`).
-4. Compute `DurationSeconds` until `next_reset_time + 5 minutes` (`300` seconds buffer after the governing window resets).
-5. Schedule the one-shot Post-Reset Wake Timer (`schedule` with `DurationSeconds` and the wake prompt from `assets/heartbeat-prompts.md`).
+2. Persist all state immediately using Section 8.
+3. Cancel any active heartbeat or user-blocked timer.
+4. Compute target wake time `next_reset_time + 5 minutes` (`300` seconds buffer after the governing window resets).
+5. Schedule the Post-Reset Wake Timer using the prompt in `assets/heartbeat-prompts.md` (adapting per Section 2: single-fire `DurationSeconds` if supported, or recurring schedule killed immediately on wake if recurring-only).
 6. Compact context if the platform supports compaction, and report the controlled pause and wake timestamp to the user.
-7. When the Post-Reset Wake Timer fires:
-   - Read `AGENTS.md`, `coordinator/SKILL.md`, the active Maestro session files, `.agents/brain/workers.json`, `.agents/brain/approvals.json`, and the latest handoff file in full.
-   - Resume the graduating algorithmic wake timer at **1 minute (`60` seconds)** and continue from the recorded Next Action.
+7. When the Post-Reset Wake Timer fires, execute Section 3 (killing the recurring schedule first if emulated), resume the active heartbeat (`60m` or `30m`), and continue from the recorded Next Action.
 
-## 6. Exact persistence mechanism
+## 7. Three-tier usage-limit fallback chain
 
-Persist durable state at every phase boundary, on every wake timer tick, before switching to a user-blocked or post-reset wake timer, and whenever compaction is near:
+Check usage limits at startup and on every heartbeat/wake using this order:
+
+1. **Tier 1 (Exposed Tool / CLI / Metadata)**: Query platform usage tools, CLI commands (such as `/usage`), or exposed metadata.
+2. **Tier 2 (Sub-Agent / Worker Web Search + Local Browser Dashboard)**: If usage cannot be determined via tool call:
+   - Dispatch a sub-agent (such as `browser`) or worker to search the web and check whether remote connection or a web usage dashboard is supported for the active agent/device (for example, `claude.ai/settings/usage`, `platform.openai.com/account/usage`, or Google AI Studio / Cloud Console).
+   - Open the local browser and navigate to that dashboard to inspect current usage limits and reset timestamps.
+3. **Tier 3 (Graceful Continuation)**: If neither Tier 1 nor Tier 2 can access usage limits, do not worry or block on usage polling. Note the limitation once to the user, continue working cleanly, and rely on the user to notify when to stop.
+
+## 8. Exact persistence mechanism and unavailable capability reporting
+
+Persist durable state at every phase boundary, on every heartbeat/wake tick, before switching to a user-blocked or post-reset wake timer, and whenever compaction is near:
 
 1. Update `.agents/brain/workers.json` with current `coordination_id`, `platform_id`, `kind`, `role`, `parent_id`, `model`, `state`, `assignment`, `last_checked_at`, and `deletion_confirmed` for every worker.
-2. Update the active Maestro session under `.agents/brain/sessions/active/<session-slug>/`:
-   - `tasks.md`: mark completed items `[x]`, in-progress items `[/]`, and pending items `[ ]`.
-   - `walkthrough.md`: record verified evidence, command outputs, changed files, decisions made, and open blockers.
-3. Write or update a handoff note at `.agents/brain/handoffs/YYYY-MM-DD-HHMM-<slug>.md` containing:
-   - **Objective**, **Current task**, **Completed work**, **Changed files**, **Verification**, **Blockers**, **Next action**, and **Usage and timer state** (last observed 5h/weekly percentages, next reset time, active timer type, and current graduation step `1m`/`3m`/`5m`/`12m`/`15m`/`30m` or `90m-120m`).
-
-## 7. Unavailable capability reporting
-
-Never silently skip a required capability check, wake timer, or usage-limit check:
-
-1. Inspect the relevant platform documentation, CLI commands, and tool schemas first, and attempt the call.
-2. If the capability is unavailable, unsupported, or errors out, notify the user in chat following `AGENTS.md` Section 12:
-   - State which capability failed (usage check, wake timer, or worker inspection).
-   - State the exact documentation/schemas inspected and the exact command or tool call attempted, along with the verbatim error or absence observed.
-   - Explain the consequence (for example, inability to detect the 95%/98% threshold automatically or inability to auto-resume).
-   - Recommend the fallback and wait or proceed as directed.
+2. Update the active Maestro session (`tasks.md` and `walkthrough.md`).
+3. Write or update a handoff note at `.agents/brain/handoffs/YYYY-MM-DD-HHMM-<slug>.md` containing **Objective**, **Current task**, **Completed work**, **Changed files**, **Verification**, **Blockers**, **Next action**, and **Usage and timer state** (last observed 5h/weekly percentages or Tier 3 fallback status, next reset time, active timer type, interval `60m`/`30m`/`90m-120m`, scheduling mode `recurring`/`single-fire`, and timer task ID).
+4. Never silently skip a heartbeat or wake when a scheduling tool exists: inspect docs/schemas, adapt per Section 2, and notify the user per `AGENTS.md` Section 12 only if no scheduling mechanism works.

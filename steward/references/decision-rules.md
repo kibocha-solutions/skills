@@ -63,8 +63,18 @@ The agent store is `~/.agents/` on the user's home drive. It holds everything ag
 | `~/.agents/evidence/<project>/<maestro-session>/` | Screenshots, renders, logs, traces, verification exports | 90 days |
 | `~/.agents/envs/<project>-<purpose>/` | Python virtual environments and other toolchain environments | 30 days |
 | `~/.agents/scratch/<task>/` | Temporary working files | 2 days |
+| `~/.agents/cache/<tool>/` | Reusable shared tool and build caches | 30 days |
 
 `steward.py store path` creates the directory and marks it used. `steward.py store prune` lists expired entries; `--apply` removes them. The monthly cleanup job runs `store prune --apply`.
+
+## Repository `.agents/` hygiene
+
+`steward.py check` also audits `<repo>/.agents/` for:
+
+1. Binary/media/log evidence stored inside `.agents/` instead of `~/.agents/evidence/<project>/<session>/`.
+2. `<repo>/.agents/MEMORY.md` exceeding 150 lines.
+3. Orphan handoffs in `<repo>/.agents/brain/handoffs/` whose matching session is already in `sessions/archive/`.
+4. Untracked top-level entries inside `<repo>/.agents/` outside `MEMORY.md`, `rulings`, `memory`, `rules`, and `brain`.
 
 | Toolchain | Placement |
 | :--- | :--- |

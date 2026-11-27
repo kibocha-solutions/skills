@@ -1,61 +1,83 @@
-# Memory Conventions
+# Memory and Rulings Conventions
 
 ## Placement
 
 ```text
 <project-root>/.agents/
-├── MEMORY.md
-└── memory/
-    └── <topic>.md
+├── MEMORY.md               # Tier 2 compact routing index (<= 150 lines)
+├── rulings/                # Tier 3 authoritative user rulings
+│   └── R-NNN-<slug>.md
+├── memory/                 # Tier 3 atomic durable project facts
+│   └── <topic>.md
+└── rules/                  # Tier 1 static KV-cache-safe repo guardrails (<= 50 lines each)
+    └── <rule>.md
 ```
 
 ## Admission test
 
-Save a fact only when all conditions pass:
+Save a ruling or memory fact only when all conditions pass:
 
-1. The fact will matter beyond the current session.
-2. The fact is not already explicit in current code, documentation, `AGENTS.md`, or a skill.
-3. The fact would require meaningful work or user correction to recover.
-4. The fact is stable enough to remain useful.
-5. The fact contains no secret, internal URL, private strategy, or client-confidential content.
+1. The fact or ruling will matter beyond the current session.
+2. It is not already explicit in current code, documentation, `AGENTS.md`, or a skill.
+3. It would require meaningful work or user correction to recover.
+4. It is stable enough to remain useful.
+5. It contains no secret, internal URL, private strategy, or client-confidential content.
 
-## Topic file
+## Ruling file (`rulings/R-NNN-<slug>.md`)
+
+```markdown
+---
+id: R-001
+title: <short imperative title>
+scope: <domain or path scope>
+status: active
+decided_at: YYYY-MM-DD
+source_session: <maestro-session-slug or chat-ref>
+---
+
+## Ruling
+
+<Exact, unambiguous user decision or constraint in full.>
+
+## Change Log
+
+| Date | Previous Position | New Position | Reason |
+| :--- | :--- | :--- | :--- |
+| YYYY-MM-DD | Initial ruling | <Current rule summary> | <Brief reason> |
+```
+
+## Supersession and stale-ruling hygiene
+
+1. **Rewrite in place**: When the user changes a ruling on a later day, rewrite the ruling body in place inside the active `R-NNN-*.md` file with the new authoritative rule.
+2. **Summarize only the change log**: Append one concise summarized row to the `## Change Log` table inside that ruling file (`Date | Previous Position | New Position | Reason`). Never leave separate superseded ruling files on disk (Git history preserves old text), so agents do not get curious and waste tokens reading obsolete files.
+3. **Retire obsolete rulings**: If a ruling is completely retired with no replacement, delete its `R-NNN-*.md` file and remove its row from `MEMORY.md`.
+
+## Topic file (`memory/<topic>.md`)
 
 ```markdown
 ---
 name: <kebab-case-topic>
 description: <one-line routing description>
 type: user | feedback | project | reference
+verified_at: YYYY-MM-DD
 ---
 
 <durable fact, decision, preference, or reference>
 ```
 
-1. Match `name` to the filename.
-2. Keep one topic per file.
-3. Lead with the durable fact.
-4. Record its source or verification date when freshness matters.
-5. Link related topics by relative Markdown link.
+1. Match `name` to the filename and keep one topic per file.
+2. Lead with the durable fact and link related topics by relative Markdown link.
 
-## Memory index
+## Unified memory index (`MEMORY.md`)
 
-1. Keep `.agents/MEMORY.md` as a concise list of topic links.
-2. Give each link a routing phrase.
-3. Remove stale or superseded entries.
-4. Do not duplicate the topic body in the index.
+1. Keep `.agents/MEMORY.md` strictly **<= 150 lines** as a compact routing index with two tables:
+   - `## Active Rulings`: `| ID | Scope | One-Line Ruling | File |`
+   - `## Project Memory`: `| Topic | Trigger / When to Read | Verified | File |`
+2. Do not duplicate full ruling or topic bodies in `MEMORY.md`.
+3. Update `MEMORY.md` immediately whenever a ruling is rewritten, retired, or a topic changes.
 
-## Update procedure
+## Write governance and KV-cache hygiene
 
-1. Read the index and matching topic before writing.
-2. Update an existing topic when it covers the same fact.
-3. Correct or remove stale facts.
-4. Create a new topic only when no existing topic fits.
-5. Verify the final index link and topic file.
-
-## Exclusions
-
-1. Keep universal rules in `AGENTS.md`.
-2. Keep task procedures in skills.
-3. Keep current execution state in active sessions.
-4. Keep short transfer context in handoffs.
-5. Do not use memory as a second policy authority.
+1. In a coordinated team, only the coordinator writes to `.agents/rulings/`, `.agents/memory/`, and `.agents/MEMORY.md`; workers propose updates in their completion reports.
+2. Never put dynamic timestamps, session IDs, or mutable counters into `AGENTS.md` or `.agents/rules/*.md` (keep the Tier 1 prefix static for KV-cache hits).
+3. At session close, run a consolidation pass over `walkthrough.md` and `handoffs/` to promote durable rulings/facts and prune stale entries.
