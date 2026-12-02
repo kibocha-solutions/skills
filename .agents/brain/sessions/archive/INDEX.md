@@ -2,6 +2,7 @@
 
 | Session | State | Last change | Outcome |
 | :--- | :--- | :--- | :--- |
+| 2026-12-02-2055-usage-mcp-and-skills | DONE | 2026-12-02 | Verified `mcp==2.3.0` in `/home/vaelric/.agents/envs/skills-usage-mcp` (Python 3.14.7). |
 | 2026-11-27-1540-agents-maestro-coordinator-overhaul | DONE | 2026-11-27 | Harmonized `.agents` storage and rulings/memory, added Maestro parent/child sessions and mandatory `goal.md`, and update |
 | 2026-11-20-1139-align-agents-graduating-wake | DONE | 2026-11-20 | Aligned `AGENTS.md` Sections 10.1 and 13.1 through 13.3 and `.agents/memory/agents-md-limits-and-cross-references.md` wi |
 | 2026-11-19-1015-clarify-maestro-coordinator-terminology | DONE | 2026-11-19 | Clarified `maestro` and `coordinator` terminology so `session` and `archive` apply exclusively to Maestro sessions under |

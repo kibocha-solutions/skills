@@ -78,12 +78,15 @@ When observed team or coordinator usage reaches **95% of the 5-hour window** (`5
 
 ## 7. Three-tier usage-limit fallback chain
 
-Check usage limits at startup and on every heartbeat/wake using this order:
+Check usage limits (subscription 5-hour/weekly windows and API dollar spend when on pay-as-you-go billing) at startup and on every heartbeat/wake using this order:
 
-1. **Tier 1 (Exposed Tool / CLI / Metadata)**: Query platform usage tools, CLI commands (such as `/usage`), or exposed metadata.
+1. **Tier 1 (Native Host Tool / CLI / `usage-mcp`)**:
+   - Query native platform usage tools or CLI commands first when the host exposes them (for example, Claude Code `/usage` and `/cost`, or Codex CLI `/status` and `/usage`).
+   - Install and query the universal `usage-mcp` server ([usage-mcp guide](usage-mcp-guide.md)) **if and only if** the active host (such as Gemini or Antigravity) does not natively expose the required usage or API dollar-spend tool. Use `usage_get_status` for plan snapshots and live API dollar spend/balances (Anthropic, OpenAI, DeepSeek, OpenRouter), and `usage_record_spend` for pay-as-you-go models without a live billing API (Gemini, Jev, custom models).
+   - If no universal tool fits the environment, build a custom MCP server from scratch per [usage-mcp guide](usage-mcp-guide.md#5-building-from-scratch-and-publishing-with-user-consent) and publish or register it only with explicit user consent.
 2. **Tier 2 (Sub-Agent / Worker Web Search + Local Browser Dashboard)**: If usage cannot be determined via tool call:
    - Dispatch a sub-agent (such as `browser`) or worker to search the web and check whether remote connection or a web usage dashboard is supported for the active agent/device (for example, `claude.ai/settings/usage`, `platform.openai.com/account/usage`, or Google AI Studio / Cloud Console).
-   - Open the local browser and navigate to that dashboard to inspect current usage limits and reset timestamps.
+   - Open the local browser and navigate to that dashboard to inspect current usage limits and reset timestamps, and record observed plan windows via `usage_set_plan_window` when `usage-mcp` is active.
 3. **Tier 3 (Graceful Continuation)**: If neither Tier 1 nor Tier 2 can access usage limits, do not worry or block on usage polling. Note the limitation once to the user, continue working cleanly, and rely on the user to notify when to stop.
 
 ## 8. Exact persistence mechanism and unavailable capability reporting
