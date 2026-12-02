@@ -131,12 +131,15 @@ def test_openrouter_auth_key_adapter(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert request.url.path == "/api/v1/auth/key"
-        return httpx.Response(200, json={"data": {"usage": 4.25, "limit": 20.0}})
+        return httpx.Response(
+            200, json={"data": {"usage": 4.25, "limit": 20.0, "limit_reset": "monthly"}}
+        )
 
     service = _make_service(tmp_path, httpx.MockTransport(handler))
     results = asyncio.run(service.get_status(UsageGetStatusInput(provider="openrouter")))
     assert results[0].spend_usd == pytest.approx(4.25)
     assert results[0].balance_usd == pytest.approx(15.75)
+    assert results[0].limit_reset == "monthly"
 
 
 def test_openai_and_anthropic_admin_adapters(

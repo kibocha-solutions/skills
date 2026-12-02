@@ -389,6 +389,8 @@ class OpenRouterUsageAdapter(UsageAdapter):
             limit_raw = data.get("limit")
             limit_val = float(limit_raw) if limit_raw is not None else None
             balance_val = max(0.0, limit_val - usage) if limit_val is not None else None
+            limit_reset_raw = data.get("limit_reset")
+            limit_reset = str(limit_reset_raw) if limit_reset_raw is not None else None
             return ProviderUsageResult(
                 provider=self.provider_id,
                 configured=True,
@@ -396,6 +398,7 @@ class OpenRouterUsageAdapter(UsageAdapter):
                 spend_usd=round(usage, 6),
                 balance_usd=round(balance_val, 6) if balance_val is not None else None,
                 limit_usd=round(limit_val, 6) if limit_val is not None else None,
+                limit_reset=limit_reset,
                 window=window,
                 note="Live OpenRouter key usage.",
             )

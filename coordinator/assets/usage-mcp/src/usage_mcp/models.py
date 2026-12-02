@@ -182,6 +182,7 @@ class ProviderUsageResult(BaseModel):
     input_tokens: int | None = None
     output_tokens: int | None = None
     plan_window: PlanWindowSnapshot | None = None
+    limit_reset: str | None = None
     window: UsageWindow
     note: str | None = None
     error: str | None = None
