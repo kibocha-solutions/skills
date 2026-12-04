@@ -63,8 +63,9 @@ Use the first mechanism that applies:
 
 Read [the agent store](references/decision-rules.md#agent-store) before creating evidence, an environment, cache, or scratch files.
 
-1. Save screenshots, renders, logs, traces, and exports made to verify work under `python3 scripts/steward.py store path evidence <project>/<maestro-session>`. Never save them in the project or its `.agents/` directory.
-2. Cite evidence in a walkthrough or `goal.md` by its `~/.agents/evidence/...` path.
+1. Keep screenshots, page renders, and verification evidence for active and dormant Maestro sessions inside the session folder itself (`<repo>/.agents/brain/sessions/active/<session>/evidence/` or `dormant/<session>/evidence/`) so they are carried into Git; never delete or relocate screenshots from active or dormant Maestro sessions.
+2. Save non-session screenshots, renders, logs, traces, and exports under `python3 scripts/steward.py store path evidence <project>/<task>`. Never place stray non-session evidence binaries in the project or `.agents/`.
+3. Cite session evidence by its session-relative path (`evidence/<file>`) and non-session evidence by its `~/.agents/evidence/...` path.
 3. Create Python environments and other toolchain environments under `python3 scripts/steward.py store path env <project>-<purpose>`, unless the project's recipe requires an in-project environment.
 4. Reuse an existing store environment or cache (`steward.py store path cache <tool>`) before creating another.
 5. Put scratch files under `python3 scripts/steward.py store path scratch <task>`, and delete them when the task ends.
@@ -100,6 +101,6 @@ Inspect [examples](examples/good-vs-bad-stewardship.md) for contrasting actions.
 - [ ] No backup, duplicate, or dated copy left inside a Git worktree.
 - [ ] Every backup outside version control recorded, then deleted or kept with approval.
 - [ ] Every throwaway resource deleted and its ledger entry closed.
-- [ ] Evidence, environments, and scratch files kept in the agent store, never in the project or `.agents/`.
+- [ ] Active and dormant Maestro session screenshots kept inside `<session>/evidence/` in Git and never deleted; non-session evidence, environments, and scratch files kept in the agent store.
 - [ ] `steward.py check` reports no findings.
 - [ ] Final report lists created, deleted, and approved-kept items.

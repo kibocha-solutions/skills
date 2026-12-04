@@ -71,13 +71,12 @@ Write the state as the first state line of `tasks.md`, exactly `## State: <STATE
 
 ## Archive and retention
 
-1. `sessions.py close` and `sessions.py stale --apply` move evidence to `~/.agents/evidence/<project>/<session>/`, move the folder to `sessions/archive/`, and rewrite `sessions/archive/INDEX.md`.
-2. Keep the 10 newest archived folders on disk.
-3. In a Git repository, `sessions.py prune --apply` removes older committed archive folders and records a restore command for each in `INDEX.md`; Git history keeps the content.
-4. Outside Git, `sessions.py prune --apply` bundles older folders into one `YYYY-Qn.tar.gz` per quarter.
-5. Delete a quarterly bundle older than 12 months only with the user's approval.
-6. Do not edit an archived Maestro session.
-7. Archiving applies exclusively to Maestro sessions under `.agents/brain/sessions/`; never archive chats or workers (manage worker and chat stop, close, and deletion through `coordinator/SKILL.md`).
+1. `sessions.py close` and `sessions.py stale --apply` move the closed session folder to `sessions/archive/` and rewrite `sessions/archive/INDEX.md`.
+2. Active and dormant sessions keep their screenshots and evidence inside `<session>/evidence/` in Git; never delete screenshots from active or dormant sessions.
+3. Archived sessions are retained on disk for 14 days. After 14 days, `sessions.py prune --apply` compresses them by summarizing them in prose (not zipping) into `sessions/archive/summary/` and removes all screenshots and individual >14-day folders.
+4. `sessions/archive/summary/` holds at most 3 summary folders; when a fourth summary is needed, the oldest summaries are merged so at most 3 summary folders remain.
+5. Do not edit an archived Maestro session.
+6. Archiving applies exclusively to Maestro sessions under `.agents/brain/sessions/`; never archive chats or workers (manage worker and chat stop, close, and deletion through `coordinator/SKILL.md`).
 
 ## Dormant
 

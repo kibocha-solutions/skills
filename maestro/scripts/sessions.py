@@ -9,7 +9,7 @@ Usage (run from anywhere inside the project):
   sessions.py close <session> <STATE> [note]  Set a closed state and archive the session.
   sessions.py stale [--apply]                 Close sessions idle past the limit as ABANDONED.
   sessions.py index                           Rewrite sessions/archive/INDEX.md.
-  sessions.py prune [--keep N] [--apply]      Thin the archive (dry run by default).
+  sessions.py prune [--days N] [--apply]      Compress archived sessions older than N days (default 14) into archive/summary/.
   sessions.py dormant <session> <reason> [--wake <condition>]...
                                               Park an active session under sessions/dormant/.
   sessions.py wake-check                      Evaluate the wake conditions of every dormant session.
@@ -31,7 +31,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tarfile
 from pathlib import Path
 
 OPEN_STATES = ("PLANNING", "EXECUTING", "VERIFYING", "BLOCKED")
@@ -41,7 +40,8 @@ APPROVAL_MODES = ("ask", "true", "false")
 APPROVALS_TSV = Path.home() / ".agents" / "steward" / "approvals.tsv"
 APPROVAL_FIELDS = ("updated", "root", "mode", "note")
 STALE_DAYS = 14
-KEEP_ARCHIVED = 10
+ARCHIVE_RETENTION_DAYS = 14
+MAX_ARCHIVE_SUMMARIES = 3
 STATE_LINE = re.compile(r"^\W*state\W*[:=]\s*(.+?)\s*(-->)?\s*$", re.I | re.M)
 EVIDENCE_EXT = re.compile(
     r"\.(png|jpe?g|webp|gif|bmp|svg|mp4|webm|mov|pdf|zip|tar|gz|zst|xz|7z|har|trace|log)$", re.I
@@ -184,42 +184,16 @@ def move(src: Path, dst: Path) -> None:
     shutil.move(str(src), str(dst))
 
 
-def move_evidence(folder: Path) -> int:
-    project = project_root().name
-    dest_root = Path.home() / ".agents" / "evidence" / project / folder.name
-    moved = 0
-    for path in sorted(folder.rglob("*")):
-        if not path.is_file() or path.name == "EVIDENCE.md":
-            continue
-        large_binary = path.stat().st_size > 1048576 and not TEXT_SOURCE.search(path.name)
-        if EVIDENCE_EXT.search(path.name) or large_binary:
-            target = dest_root / path.relative_to(folder)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            tracked = in_git(path)
-            shutil.move(str(path), str(target))
-            if tracked:
-                git(["rm", "--cached", "-q", str(path)], folder)
-            moved += 1
-    if moved:
-        (dest_root / ".last-used").touch()
-        note = folder / "meta" / "EVIDENCE.md"
-        note.parent.mkdir(parents=True, exist_ok=True)
-        note.write_text(f"Evidence moved to ~/.agents/evidence/{project}/{folder.name}/ on {TODAY}.\n",
-                        encoding="utf-8")
-    return moved
-
-
 def archive_session(folder: Path) -> Path:
-    moved = move_evidence(folder)
     target = brain() / "sessions" / "archive" / folder.name
     move(folder, target)
-    print(f"archived {folder.name} ({moved} evidence files moved to the agent store)")
+    print(f"archived {folder.name}")
     return target
 
 
 def status() -> int:
     active = sorted((brain() / "sessions" / "active").glob("*/"))
-    archived = list((brain() / "sessions" / "archive").glob("*/"))
+    archived = [f for f in (brain() / "sessions" / "archive").glob("*/") if f.name != "summary"]
     print(f"{'State':<11} {'Idle':>5} {'MB':>6}  Session")
     for folder in active:
         idle = (TODAY - last_change(folder)).days
@@ -302,6 +276,8 @@ def index() -> int:
     archive.mkdir(parents=True, exist_ok=True)
     rows = []
     for folder in archive.glob("*/"):
+        if folder.name == "summary":
+            continue
         walkthrough = folder / "walkthrough.md"
         outcome = "none recorded"
         if walkthrough.exists():
@@ -323,44 +299,99 @@ def index() -> int:
     return 0
 
 
+def _first_prose_block(path: Path, max_lines: int = 8) -> str:
+    """Extract concise non-heading prose lines from a markdown file."""
+    if not path.is_file():
+        return ""
+    kept = []
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or line.startswith("```"):
+            continue
+        kept.append(line)
+        if len(kept) >= max_lines:
+            break
+    return "\n".join(kept)
+
+
+def _summarize_session(folder: Path) -> str:
+    """Build a screenshot-free prose summary section for an expired archived session."""
+    state = read_state(folder)
+    changed = last_change(folder)
+    goal_excerpt = _first_prose_block(folder / "goal.md", max_lines=6) or "No goal recorded."
+    walkthrough_excerpt = _first_prose_block(folder / "walkthrough.md", max_lines=8) or "No walkthrough recorded."
+    return (
+        f"## {folder.name}\n\n"
+        f"- State: `{state}`\n"
+        f"- Last change: `{changed}`\n\n"
+        f"### Goal Summary\n\n{goal_excerpt}\n\n"
+        f"### Outcome Summary\n\n{walkthrough_excerpt}\n"
+    )
+
+
+def _remove_archived_folder(folder: Path, root: Path) -> None:
+    """Remove an archived session folder and its evidence from disk and Git if tracked."""
+    if in_git(folder / "tasks.md") or git(["ls-files", "--", str(folder)], root).stdout.strip():
+        git(["rm", "-r", "-f", "-q", str(folder)], root)
+    if folder.exists():
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def _enforce_summary_limit(summary_root: Path, root: Path) -> None:
+    """Ensure archive/summary/ holds at most MAX_ARCHIVE_SUMMARIES folders by merging oldest."""
+    folders = sorted([f for f in summary_root.glob("*/") if f.is_dir()], key=lambda f: f.name)
+    if len(folders) <= MAX_ARCHIVE_SUMMARIES:
+        return
+    excess = folders[:-MAX_ARCHIVE_SUMMARIES]
+    target = folders[-MAX_ARCHIVE_SUMMARIES]
+    target_md = target / "summary.md"
+    merged_parts = [target_md.read_text(encoding="utf-8", errors="replace").rstrip()] if target_md.is_file() else []
+    for old in excess:
+        old_md = old / "summary.md"
+        if old_md.is_file():
+            merged_parts.append(old_md.read_text(encoding="utf-8", errors="replace").rstrip())
+        _remove_archived_folder(old, root)
+    target_md.write_text("\n\n---\n\n".join(p for p in merged_parts if p) + "\n", encoding="utf-8")
+
+
 def prune(args: list[str]) -> int:
     apply = "--apply" in args
-    keep = int(args[args.index("--keep") + 1]) if "--keep" in args else KEEP_ARCHIVED
+    days = int(args[args.index("--days") + 1]) if "--days" in args else ARCHIVE_RETENTION_DAYS
     archive = brain() / "sessions" / "archive"
-    folders = sorted(archive.glob("*/"), key=lambda f: f.name, reverse=True)[keep:]
     root = project_root()
-    clean_git = git(["status", "--porcelain", "--", str(archive)], root)
-    for folder in folders:
-        tracked = in_git(folder / "tasks.md")
-        if tracked and clean_git.returncode == 0 and not clean_git.stdout.strip():
-            commit = git(["log", "-1", "--format=%h", "--", str(folder)], root).stdout.strip()
-            print(f"{'retire' if apply else 'would retire'} {folder.name} (restorable from commit {commit})")
-            if apply:
-                with (archive / "INDEX.md").open("a", encoding="utf-8") as fh:
-                    fh.write(f"| {folder.name} | retired | {last_change(folder)} | restore: git checkout {commit} -- {folder.relative_to(root)} |\n")
-                git(["rm", "-r", "-q", str(folder)], root)
-        elif tracked:
-            print(f"skip {folder.name}: commit the archive before pruning")
-        else:
-            quarter = f"{last_change(folder).year}-Q{(last_change(folder).month - 1) // 3 + 1}"
-            bundle = archive / f"{quarter}.tar.gz"
-            print(f"{'bundle' if apply else 'would bundle'} {folder.name} into {bundle.name}")
-            if apply:
-                tmp = archive / f".{quarter}.tmp"
-                shutil.rmtree(tmp, ignore_errors=True)
-                tmp.mkdir()
-                if bundle.exists():
-                    with tarfile.open(bundle, "r:gz") as tar:
-                        tar.extractall(tmp, filter="data")
-                shutil.move(str(folder), str(tmp / folder.name))
-                partial = archive / f".{quarter}.tar.gz.partial"
-                with tarfile.open(partial, "w:gz") as tar:
-                    for child in sorted(tmp.iterdir()):
-                        tar.add(child, arcname=child.name)
-                partial.replace(bundle)
-                shutil.rmtree(tmp)
-    if apply:
-        index()
+    expired = [
+        f for f in sorted(archive.glob("*/"), key=lambda p: p.name)
+        if f.is_dir() and f.name != "summary" and (TODAY - last_change(f)).days > days
+    ]
+    if not expired:
+        print(f"no archived sessions older than {days} days")
+        return 0
+    for folder in expired:
+        age = (TODAY - last_change(folder)).days
+        print(f"{'compress' if apply else 'would compress'} {folder.name} (age {age}d > {days}d)")
+    if not apply:
+        return 0
+
+    summary_root = archive / "summary"
+    summary_root.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d-%H%M")
+    dest = summary_root / f"{stamp}-summary"
+    suffix = 2
+    while dest.exists():
+        dest = summary_root / f"{stamp}-summary-{suffix}"
+        suffix += 1
+    dest.mkdir(parents=True, exist_ok=True)
+
+    sections = [f"# Compressed Archive Summary ({TODAY})\n\n"
+                f"Summarized {len(expired)} archived session(s) older than {days} days (screenshots removed).\n"]
+    for folder in expired:
+        sections.append(_summarize_session(folder))
+    (dest / "summary.md").write_text("\n".join(sections), encoding="utf-8")
+
+    for folder in expired:
+        _remove_archived_folder(folder, root)
+    _enforce_summary_limit(summary_root, root)
+    index()
     return 0
 
 

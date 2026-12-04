@@ -46,13 +46,13 @@ Read session and context files in this strict priority order:
 
 1. Create `.agents/brain/sessions/active/YYYY-MM-DD-HHMM-<slug>/` (or `children/YYYY-MM-DD-HHMM-<slug>/` inside a parent session for a delegated workstream).
 2. Use local time and a two-to-five-word lowercase slug.
-3. Create `meta/`, `session.json` (when using parent/child sessions), `goal.md`, `implementation_plan.md`, `tasks.md`, and `walkthrough.md`.
-4. Make `goal.md` mandatory for every non-trivial, parent, or child session; house the user's detailed instructions or tracked goal intent, problem definition, required skills, linked assets, and falsifiable success criteria.
-5. Put text sources and research notes in `meta/`. Put screenshots, renders, logs, and other evidence in `~/.agents/evidence/<project>/<session>/` (`steward.py store path evidence`).
+3. Create `meta/`, `evidence/`, `session.json` (when using parent/child sessions), `goal.md`, `implementation_plan.md`, `tasks.md`, and `walkthrough.md`.
+4. Make `goal.md` mandatory for every non-trivial, parent, or child session; house the user's full will, explanation, and context as close to the user's request as possible while meeting grammatical and quality standards, together with problem definition, required skills, linked evidence, and falsifiable success criteria.
+5. Put text sources and research notes in `meta/`. Put screenshots, page renders, and verification evidence for active and dormant sessions inside `<session>/evidence/` so they remain in Git and are never deleted.
 
 ## 3. Write the plan and maintain high-fidelity files
 
-Write `goal.md` and `implementation_plan.md` before substantive edits. Never write `goal.md`, `implementation_plan.md`, or `walkthrough.md` as terse summaries; include full detailed instructions, clear problem definitions, proposed and approved solutions (with rejected alternatives), exact file/command targets, and linked evidence paths so even weaker credit-saving models never have to guess user intent.
+Write `goal.md` and `implementation_plan.md` before substantive edits. Never write `goal.md`, `implementation_plan.md`, `tasks.md`, or `walkthrough.md` as terse summaries or personal to-do lists; write every session as a self-contained document that any agent, including a weak model or one with zero prior context, can read and execute relying solely on that session (or child session). Thoroughly document the problem and embed primary evidence directly so future agents never have to hunt for it: UI issues with screenshots in `evidence/`, code issues with code snippets, document content issues with text excerpts, and document alignment or appearance issues with page screenshots in `evidence/`. Include the full plan, what the right results look like, how to confirm them, and checkable tasks.
 
 1. State the objective and final user-visible outcome.
 2. List numbered, falsifiable acceptance criteria.
@@ -129,10 +129,10 @@ Read [session lifecycle](references/session-lifecycle.md#close).
    - `SUPERSEDED`: another Maestro session took over; name it in `walkthrough.md`.
    - `ABANDONED`: no change for 14 days, no open user request, and no deferral by the user; park deferred work under Section 10 instead.
 2. Fold the Maestro session's handoffs into `walkthrough.md`, then delete them.
-3. Run `python3 scripts/sessions.py close <session> <STATE> "<note>"` to set the state, move evidence to the agent store, archive the folder (including nested `children/`), and update `sessions/archive/INDEX.md`. A parent session cannot be closed as `DONE` while any nested child session remains open.
+3. Run `python3 scripts/sessions.py close <session> <STATE> "<note>"` to set the state, archive the folder (including nested `children/`) to `sessions/archive/`, and update `sessions/archive/INDEX.md`. A parent session cannot be closed as `DONE` while any nested child session remains open.
 4. Apply user "archive" requests exclusively to Maestro sessions under `.agents/brain/sessions/`; route worker and chat cleanup (stop, close, delete) to `coordinator/SKILL.md`.
 5. Do not edit an archived Maestro session; reopen one by moving it back to `sessions/active/`.
-6. Run `python3 scripts/sessions.py prune --apply` after the archive is committed and holds more than 10 folders.
+6. Run `python3 scripts/sessions.py prune --apply` to compress archived sessions older than 14 days by summarizing them in prose (not zipping) into `sessions/archive/summary/` (at most 3 summary folders) with all screenshots removed.
 7. Report each closure to the user in one line.
 
 ## 10. Park and wake dormant sessions

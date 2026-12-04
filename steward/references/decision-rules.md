@@ -71,7 +71,7 @@ The agent store is `~/.agents/` on the user's home drive. It holds everything ag
 
 `steward.py check` also audits `<repo>/.agents/` for:
 
-1. Binary/media/log evidence stored inside `.agents/` instead of `~/.agents/evidence/<project>/<session>/`.
+1. Binary/media/log evidence stored inside `.agents/` outside active and dormant Maestro sessions (`.agents/brain/sessions/active/` and `.agents/brain/sessions/dormant/`). Active and dormant Maestro session screenshots are intentionally kept inside `<session>/evidence/` in Git and are never deleted or relocated by Steward.
 2. `<repo>/.agents/MEMORY.md` exceeding 150 lines.
 3. Orphan handoffs in `<repo>/.agents/brain/handoffs/` whose matching session is already in `sessions/archive/`.
 4. Untracked top-level entries inside `<repo>/.agents/` outside `MEMORY.md`, `rulings`, `memory`, `rules`, and `brain`.

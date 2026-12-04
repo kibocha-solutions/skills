@@ -2,16 +2,16 @@
 
 ## Create `goal.md`
 
-Create `goal.md` as a mandatory primary file for every non-trivial session, parent session, and child session. Write it in full detail (never as a terse summary) so any worker, including weaker credit-saving models, can execute without guessing user intent:
+Create `goal.md` as a mandatory primary file for every non-trivial session, parent session, and child session. Capture the full will of the user, their explanation, and their context as closely as possible while meeting grammatical and quality standards. Write it as a self-contained, zero-context document (never a terse summary or personal to-do list) so any agent, including a weak model with no prior context, can read, comprehend, and execute solely from the session. Embed or link primary evidence directly inside the session (`evidence/` for UI or document-appearance screenshots, code snippets for code issues, text excerpts for document issues):
 
 ```markdown
 # Goal: <Clear Outcome Title>
 
 ## 1. User Intent and Verbatim Instructions
-<Full user instructions or tracked goal intent. If this is a child session, include the scoped assignment and link the parent `../goal.md`.>
+<Full user will, explanation, context, and verbatim instructions. You may expand, clarify, or contextualize while staying as close to the user's request as possible and meeting grammar and quality standards. If this is a child session, include the scoped assignment and link the parent `../goal.md`.>
 
-## 2. Problem Definition
-<Clear statement of what is broken, missing, or requested, and why.>
+## 2. Problem Definition and Primary Evidence
+<Thorough statement of what is broken, missing, or requested, and why, with embedded evidence so future agents do not have to hunt for it: code snippets, document text excerpts, or links to UI/page screenshots in `evidence/`.>
 
 ## 3. Non-Negotiable Constraints and Required Skills
 - Required skills: <skill names/paths>
@@ -19,10 +19,10 @@ Create `goal.md` as a mandatory primary file for every non-trivial session, pare
 - Explicit prohibitions and scope boundaries: <list>
 
 ## 4. Reference Assets and Evidence
-- <Description>: `<~/.agents/evidence/<project>/<session>/<file>>`
+- <Description>: `evidence/<file>` (kept inside the session folder in Git for active and dormant sessions)
 
-## 5. Falsifiable Success Criteria
-- [ ] SC-1: <Exact observable result> | Verification: `<exact command or visual check>`
+## 5. Expected Results and Falsifiable Success Criteria
+- [ ] SC-1: <What the right result looks like and exact observable outcome> | Verification: `<exact command or visual check>`
 
 ## 6. Thresholds
 ```yaml

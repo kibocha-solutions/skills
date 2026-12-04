@@ -423,6 +423,14 @@ def _clean_containers(eng: str, cleaned: list[str]) -> None:
             cleaned.append(f"removed {len(abandoned)} abandoned build container(s)")
 
 
+def _is_protected_session_evidence(rel: str) -> bool:
+    """Return True for evidence inside active or dormant Maestro sessions (kept in Git)."""
+    return (
+        rel.startswith(".agents/brain/sessions/active/")
+        or rel.startswith(".agents/brain/sessions/dormant/")
+    )
+
+
 def auto_clean(cwd: str, mode: str, fix_all: bool = False) -> list[str]:
     """Auto-clean safe leftovers permitted by the project's approval mode or --fix."""
     if mode == "false" and not fix_all:
@@ -449,7 +457,7 @@ def auto_clean(cwd: str, mode: str, fix_all: bool = False) -> list[str]:
             for rel in untracked:
                 if is_backup_name(rel) and remove_target(Path(root) / rel):
                     cleaned.append(f"removed backup copy {rel}")
-                elif rel.startswith(".agents/") and EVIDENCE_EXT.search(rel):
+                elif rel.startswith(".agents/") and EVIDENCE_EXT.search(rel) and not _is_protected_session_evidence(rel):
                     dest_root = store_root("evidence") / Path(root).name / "steward-auto"
                     dest = dest_root / Path(rel).relative_to(".agents")
                     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -515,7 +523,7 @@ def findings(cwd: str) -> list[str]:
         if backups:
             found.append(f"{len(backups)} untracked backup copies in the worktree: {', '.join(backups[:10])}")
         evidence = [p for p in lines(untracked)
-                    if p.startswith(".agents/") and EVIDENCE_EXT.search(p)]
+                    if p.startswith(".agents/") and EVIDENCE_EXT.search(p) and not _is_protected_session_evidence(p)]
         if evidence:
             found.append(f"{len(evidence)} evidence files inside .agents/; move them to "
                          f"'steward.py store path evidence <project>/<session>': {', '.join(evidence[:10])}")
