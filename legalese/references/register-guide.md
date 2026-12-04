@@ -1,6 +1,13 @@
 # Authority Register Guide
 
-Instrument class selects the modal verb (per the global rules, section 9.2) and register tier selects diction and structure, so a Standard-tier legislative clause uses `shall`.
+Instrument class selects the modal verb (per the global rules, section 9.2) and register tier selects diction and structure, so a Standard-tier legislative clause uses `shall`. Legal instruments are both flairy (carrying the rhetorical cadence of their register) and functional (legally operative and unambiguous). Never guess cadence: read this guide, `examples/goldilocks-spectrum.md`, and `references/historical-sources.md`, and search the web when needed to verify expected cadence.
+
+## Threshold and default rules
+
+1. Determine first whether the task is drafting a new document or updating an existing document.
+2. When the user specifies a register threshold, that threshold governs. Rewrite offending below-threshold text in full to reach the threshold rather than excusing it as user text or applying minor cosmetic fixes.
+3. When an existing document already meets or exceeds the requested threshold, match the document's higher register rather than dropping down.
+4. Default floors when no explicit threshold overrides them: constitutions use Archaic; contracts start at Sovereign.
 
 ## Register table
 
@@ -111,7 +118,7 @@ Structure:
 
 ## Archaic
 
-Use only when requested.
+Use for constitutions and when the user requests historical reconstruction.
 
 Permitted vocabulary includes:
 

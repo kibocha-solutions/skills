@@ -34,7 +34,10 @@ description: Write, revise, or edit prose for a natural, distinctive voice and s
 8. Preserve distinctive phrasing and intentional repetition when they serve the work.
 9. In fiction, use ambiguity, nonlinear structure, subplots, dialogue, or direct emotion only when the story benefits; do not insert them mechanically.
 10. Keep facts, dates, names, numbers, caveats, and citations faithful to the source.
-11. Do not promise detector evasion or infer authorship from stylistic features.
+11. Separate deliverables (anything the user can copy, download, save, or distribute) from chat: forcibly trim all user chat explanations, strategic rationale, and future plans out of deliverables.
+12. Never embed chat-style warnings, missing-document notices, compliance-gap admissions (e.g., "should not be relied on", "we do not meet all requirements"), or user-blaming statements ("because the user asked us to") inside a deliverable; raise all concerns in chat.
+13. Never offer unrequested information or insert sensitive particulars (identification numbers, certificates, contacts, auditors, financial details) merely because you hold them; obtain explicit user consent before inserting any sensitive item even when requested.
+14. Do not promise detector evasion or infer authorship from stylistic features.
 
 ## 4. Verify and deliver
 
@@ -48,6 +51,7 @@ Before delivering revised prose, confirm evidence exists for each item:
 
 - [ ] Source text, brief, and target audience read manually in full from start to finish.
 - [ ] Author's meaning, facts, dates, citations, and locked wording preserved.
+- [ ] User chat context, strategic rationale, embedded warnings, compliance admissions, and unconsented sensitive data trimmed from deliverables and raised only in chat.
 - [ ] Redundant interpretation, filler, and stock transitions removed without distorting voice.
 - [ ] Zero AI attribution and no U+2014 em dashes in normal prose.
 - [ ] Final text read as the intended reader.

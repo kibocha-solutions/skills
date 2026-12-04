@@ -2,10 +2,12 @@
 
 ## 1. Register
 
-- [ ] The selected register is identified.
-- [ ] Every obligation, permission, prohibition, and remedy matches the register.
-- [ ] Valid higher-register provisions remain.
-- [ ] Decorative archaism is absent.
+- [ ] New vs. existing document and user modification authority are determined.
+- [ ] The governing register threshold is identified (constitutions Archaic; contracts starting at Sovereign).
+- [ ] Offending below-threshold text is rewritten in full (never excused as user text or patched cosmetically).
+- [ ] Any higher register already present in an existing document is matched rather than lowered.
+- [ ] Every obligation, permission, prohibition, and remedy matches the register and verified cadence.
+- [ ] Decorative or fabricated archaism is absent.
 
 ## 2. Enumeration
 
@@ -108,7 +110,7 @@ Close every verified loophole within scope. Report unresolved conflicts to the u
 
 ## 14. Structural fidelity
 
-- [ ] User wording is unchanged unless the user approved a revision.
+- [ ] User wording is unchanged unless a governing register threshold requires a full rewrite or the user approved a revision.
 - [ ] Locked structure is unchanged.
 - [ ] Numbering and hierarchy match the controlling instrument.
 - [ ] Approved changes do not alter unrelated text.
@@ -121,8 +123,14 @@ Close every verified loophole within scope. Report unresolved conflicts to the u
 - [ ] Synonym stacks are removed.
 - [ ] Recitals do not repeat operative provisions.
 - [ ] Rationale and drafting narration are absent from operative text.
+- [ ] Deliverable is separated from chat: user chat explanations, strategic motives, future plans, embedded warnings, compliance admissions, user-blaming statements, and unconsented sensitive data are absent.
 
-## 16. Exact final read
+## 16. Role-aware gap reporting (in chat)
+
+- [ ] Gap advice matches the user's authority (compliance/illegality for subordinates; loophole/standing-gap closure for drafters).
+- [ ] Every caught gap is reported in chat with: (1) what was caught, (2) the problem it causes, (3) what it would lead to, and (4) the proposed solution.
+
+## 17. Exact final read
 
 - [ ] Read the complete final instrument.
 - [ ] Verify names, dates, numbers, thresholds, parties, offices, and jurisdiction.

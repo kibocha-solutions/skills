@@ -3,10 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Draft a non-profit charter supremacy and severability clause at Sovereign register.",
-      "expected_output": "Use Sovereign legislative register ('shall' for obligations and declared effects, 'may' for permissions), ordered list structure with blank-line spacing, definitions as 'A Term is ...', and hostile-reading audit.",
+      "prompt": "Draft a non-profit constitution supremacy and severability clause.",
+      "expected_output": "Use Archaic legislative register for a constitution ('shall' for obligations and declared effects, 'may' for permissions), ordered list structure with blank-line spacing, definitions as 'A Term is ...', hostile-reading audit, and zero leaked user chat context.",
       "files": [],
       "expectations": [
+        "Uses Archaic register by default for a constitution",
         "Uses 'shall' for legislative obligations and declared effects",
         "Uses sovereign-core severability rather than ordinary prescriptive severability",
         "Avoids synonym stacking and bare present tense for legal effects"
@@ -20,7 +21,29 @@
       "expectations": [
         "Enforces 'must' and 'will' for prescriptive instruments",
         "Flags 'shall' outside verbatim passages",
-        "Preserves user-supplied structure and locked wording"
+        "Matches advice to the user's modification authority"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Update an existing Archaic charter by inserting a new clause; the user asks for Sovereign register, and one existing paragraph is written in casual Standard prose while the user's Sovereign threshold governs.",
+      "expected_output": "Rewrites the below-threshold Standard paragraph in full to meet the governing register, and writes the inserted clause in Archaic to match the existing document's higher register rather than dropping down to Sovereign.",
+      "files": [],
+      "expectations": [
+        "Identifies the task as updating an existing document",
+        "Performs a full rewrite of below-threshold text rather than excusing it as user text or patching cosmetically",
+        "Matches the existing document's higher Archaic register for the inserted clause instead of dropping to Sovereign"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review a contractor agreement that requires availability on two fixed days per week, where the user mentions in chat they are worried about the client later claiming performance gaps.",
+      "expected_output": "Delivers a clean Sovereign-minimum contract clause bounding scope and schedule without leaking the user's chat rationale, and reports the gap in chat with what was caught, the problem, what it leads to, and the proposed solution.",
+      "files": [],
+      "expectations": [
+        "Forcibly trims the user's chat explanation and any embedded warnings out of the contract deliverable",
+        "Reports the legal gap in chat with all four parts: what was caught, problem, consequence/standing risk, and proposed solution",
+        "Drafts the contract at Sovereign register or above"
       ]
     }
   ]
