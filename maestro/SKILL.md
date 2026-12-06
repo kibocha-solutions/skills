@@ -41,6 +41,7 @@ Read session and context files in this strict priority order:
 4. `walkthrough.md`.
 5. `.agents/MEMORY.md` (index only; load only the specific linked `.agents/rulings/*.md` or `.agents/memory/*.md` files whose scope matches the active task).
 6. Continue the current `[/]` task or the first `[ ]` task without re-planning completed work.
+7. **Mandatory evidence reliance:** Parent and child agents must actively inspect, view, and rely on every embedded image, annotated expected-result illustration, code snippet, and excerpt in `goal.md`, `implementation_plan.md`, and `evidence/`; never ignore or skim them.
 
 ### Create
 
@@ -52,16 +53,18 @@ Read session and context files in this strict priority order:
 
 ## 3. Write the plan and maintain high-fidelity files
 
-Write `goal.md` and `implementation_plan.md` before substantive edits. Never write `goal.md`, `implementation_plan.md`, `tasks.md`, or `walkthrough.md` as terse summaries or personal to-do lists; write every session as a self-contained document that any agent, including a weak model or one with zero prior context, can read and execute relying solely on that session (or child session). Thoroughly document the problem and embed primary evidence directly so future agents never have to hunt for it: UI issues with screenshots in `evidence/`, code issues with code snippets, document content issues with text excerpts, and document alignment or appearance issues with page screenshots in `evidence/`. Include the full plan, what the right results look like, how to confirm them, and checkable tasks.
+Write `goal.md` and `implementation_plan.md` before substantive edits. **Unconditional prohibition on summaries:** Never write `goal.md`, `implementation_plan.md`, `tasks.md`, or `walkthrough.md` as terse summaries or personal to-do lists. This prohibition is never balanced against conciseness, token-saving, or other instructions; on any conflict or inconsistency, the prohibition on summaries in Maestro sessions and chat prevails. Apply `AGENTS.md` §12.1 scaled minimum response depth in chat (`>= 150` words for single-part technical reports; `>= 600` words or `>= 100` words per part for complex/multi-part requests, comprehension checks, or multi-minute work; no floor for trivial greetings). Write every session as a self-contained document that any agent, including a weak model or one with zero prior context, can read and execute relying solely on that session (or child session).
 
-1. State the objective and final user-visible outcome.
-2. List numbered, falsifiable acceptance criteria.
-3. List proposed changes by component and file.
-4. Mark each file `[NEW]`, `[MODIFY]`, `[MOVE]`, or `[DELETE]`.
-5. List blocking questions.
-6. List the verification method for every acceptance criterion.
-7. Decide missing questions from repository memories, rulings, instructions, and docs/code first; stop for user input only when `approval_mode` is `false`, or when `approval_mode` is `ask` and a missing major or out-of-scope decision cannot be resolved from repository authority.
-8. List each temporary artifact the work will create and the step that removes it.
+1. **Illustrated comprehension and expected results:** When a request is complex, has moving parts, or asks for confirmation of comprehension, explain in detail in chat while including illustrations (such as annotated UI screenshots showing the expected result). Once the user approves (with or without corrections), store the approved annotated illustration in `<session>/evidence/` so executing and auditing agents can verify output against that exact standard. Inspect [illustrated reporting and batch execution](examples/illustrated-reporting-and-batch-execution.md) for annotated UI screenshot examples.
+2. **Primary evidence by problem type and snippet threshold:** Thoroughly document the problem and embed primary evidence directly so future agents never have to hunt for it: UI issues with screenshots in `evidence/`, code issues with code snippets, document content issues with text excerpts, and document alignment or appearance issues with page screenshots in `evidence/`. Apply the **snippet threshold**: include snippets and annotated screenshots for UI, layout, frontend components, targeted code fixes, and key structural parts (such as heading titles of a long document) where visual/code specificity prevents the user from repeating themselves; do NOT paste full-body snippets when doing so would write the deliverable itself (e.g., a 10-page essay), providing detailed plans and structural outlines instead.
+3. State the objective, final user-visible outcome, what the right results look like, and how to confirm them.
+4. List numbered, falsifiable acceptance criteria.
+5. List proposed changes by component and file.
+6. Mark each file `[NEW]`, `[MODIFY]`, `[MOVE]`, or `[DELETE]`.
+7. List blocking questions.
+8. List the verification method for every acceptance criterion.
+9. Decide missing questions from repository memories, rulings, instructions, and docs/code first; stop for user input only when `approval_mode` is `false`, or when `approval_mode` is `ask` and a missing major or out-of-scope decision cannot be resolved from repository authority.
+10. List each temporary artifact the work will create and the step that removes it.
 
 ## 4. Write and maintain tasks
 
@@ -77,13 +80,12 @@ Write `goal.md` and `implementation_plan.md` before substantive edits. Never wri
 
 ## 5. Execute
 
-1. Work through tasks in order.
-2. Preserve unrelated worktree changes.
-3. Apply the skills triggered by each task.
-4. Record material deviations in `walkthrough.md`.
-5. Record commands and verification results needed for resumption.
-6. Update `walkthrough.md` after each completed phase.
-7. Create a handoff before changing tasks or chats when reconstruction would otherwise be required.
+1. **Problem Specification Gate (multi-child work):** Before executing a parent session with multiple children (e.g., 30 changes), confirm that every child's problem, evidence, expected-result illustration, and intended approach are specified in Maestro (unless the change is minimal or actively being discussed/planned). If not, stop and specify the problems first.
+2. **Batch-Implement-Then-Batch-Verify (all deliverables):** Separate each session's `tasks.md` into `## Implementation` tasks and `## Audit and Verification` tasks (e.g., backend tests, DB tests, visual browser checks, document render checks). During execution, implement all settled children in parallel/batch without deviating to run per-child backend tests, DB tests, unrelated bug fixes, or per-child visual verification. Check off `[x]` implementation tasks only and skip audit/verification tasks during the implementation pass.
+3. **Consolidated Verification & Targeted Fixes:** Once all children's implementation tasks are `[x]`, run the applicable verification/audit checks in batch across all deliverables (comparing against approved expected-result illustrations in `evidence/`), and apply targeted fixes only where gaps remain.
+4. Preserve unrelated worktree changes and apply the skills triggered by each task.
+5. Record material deviations, commands, and verification results in `walkthrough.md` after each completed phase.
+6. Create a handoff before changing tasks or chats when reconstruction would otherwise be required.
 
 ## 6. Monitor thresholds
 

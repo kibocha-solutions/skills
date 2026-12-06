@@ -38,19 +38,17 @@ Write the state as the first state line of `tasks.md`, exactly `## State: <STATE
 
 ## EXECUTING
 
-1. Mark one task `[/]`.
-2. Complete and verify that task.
-3. Mark it `[x]`.
-4. Update the walkthrough.
-5. Repeat until no required task remains.
-6. Set the state to `VERIFYING`.
+1. **Problem Specification Gate:** For multi-child work, confirm every child's problem, evidence, and expected-result illustration are specified before starting implementation (unless minimal or still in discussion).
+2. **Batch Implementation Pass:** Separate `tasks.md` into `## Implementation` and `## Audit and Verification`. Across all settled children, execute fixes in parallel/batch, marking `[x]` on implementation tasks only and skipping per-child test/visual-check loops.
+3. Update `walkthrough.md` after the implementation batch completes.
+4. Set the state to `VERIFYING`.
 
 ## VERIFYING
 
-1. Test each acceptance criterion against the final artifact.
-2. Add failed criteria to `tasks.md` under `## Added`.
-3. Return to `EXECUTING` when any criterion fails.
-4. Record passing evidence.
+1. Run the applicable verification/audit checks in batch across all implemented deliverables (backend tests, DB tests, visual browser checks against approved `evidence/` illustrations, document renders, etc.).
+2. Add failed criteria or gaps to `tasks.md` under `## Added` and apply targeted fixes.
+3. Return to `EXECUTING` only for targeted fixes when any criterion fails.
+4. Record passing evidence and check off `## Audit and Verification` tasks.
 5. Set the state to `DONE` when all criteria pass.
 
 ## Close

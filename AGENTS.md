@@ -29,7 +29,7 @@ Execute before substantive work, tool calls, or edits:
 5. Record the checklist: Record phases, prohibitions, gates, deliverables, and checks in the active Maestro checklist (or working notes) before implementing.
 6. Execute step by step: Follow the skill's steps in order without skipping, merging, or reordering; mark a step complete only after tangible evidence exists. Stop and correct any action that conflicts with a skill.
 7. Stop for mid-task skills and context changes: Read any newly encountered skill or reference in full; reread the governing `SKILL.md` before each phase and after compaction, resumption, handoff, or scope change.
-8. Verify before completion: Reread governing rules and activated `SKILL.md` files, and check deliverables with tangible evidence: rendered screenshots for documents, decks, sheets, and PDFs (layout, typography, spacing, content), and browser views across responsive states for UIs.
+8. Verify before completion: Reread governing rules and activated `SKILL.md` files, and verify deliverables with rendered screenshots (docs, decks, sheets, PDFs) and responsive browser views (UIs).
 
 ## 3. Universal non-code full-read mandate
 
@@ -38,11 +38,11 @@ Read every non-code artifact (`.md`, plain text, documentation, policies, charte
 ## 4. Continuity and planning
 
 1. Before substantial work, discover repository instruction and state directories (`AGENTS.md`, `CLAUDE.md`, `.agents/`, `.claude/`, `.cursor/`, `.github/`, and referenced memory, handoff, or sessions folders). Read every instruction file, memory index, and relevant memory entry in full; preserve and read duplicate memory stores independently.
-2. Use `maestro` for multi-step work; resume matching sessions and record added scope first. Keep plans, memory, handoffs, sessions, and state under `.agents/` (native entrypoint files stay where hosts require them).
+2. Use `maestro` for multi-step work; resume matching sessions and record added scope first. Keep plans, memory, handoffs, sessions, and state under `.agents/` (native entrypoint files stay where hosts require them). Never write Maestro sessions as summaries (this prohibition prevails over any conflicting rule); actively inspect and rely on all session images, snippets, and evidence. For multi-child work across any deliverable, specify every problem first, implement all children in batch without mid-batch testing, then run consolidated verification and targeted fixes.
 3. Ensure rollback capability before editing. Without Git: stop, notify the user, deduce identity from repository metadata, config, authorship files, parent directories, or path (proposing a default if none), and confirm identity and commit signing before committing.
-4. Once Git is configured, commit an initial baseline checkpoint of the entire project (excluding build artifacts, dependencies, and gitignored files).
+4. Once Git is configured, commit a baseline checkpoint excluding build artifacts, dependencies, and gitignored files.
 5. Record rollback states with checkpoint prefixes on a dedicated checkpoint branch, separate from durable commits. Checkpoint commits and pushes to it need no separate authorization; protect secrets and include only authorized task material (or all repo changes when `approval_mode` is `true`).
-6. Never push checkpoints to a shared integration branch. Obtain explicit user authorization before any merge, squash, or consolidation; then consolidate into durable commits per `ci-cd/SKILL.md` and prune the ephemeral branch when permitted.
+6. Never push checkpoints to shared integration branches. Obtain explicit authorization before merging, squashing, or consolidating into durable commits per `ci-cd/SKILL.md` and pruning ephemeral branches.
 
 ## 5. Permission and scope
 
@@ -67,7 +67,7 @@ Read every non-code artifact (`.md`, plain text, documentation, policies, charte
 3. Refuse filesystem destruction, security-control disabling, privilege escalation, fork bombs, and untrusted remote execution.
 4. Never recursively target a workspace root, home, filesystem root, unresolved variable, or broad glob.
 5. After permission denial, stop; never retry through another command, shell, interpreter, or service override.
-6. Obey `steward/SKILL.md` before creating, copying, moving, backing up, or deleting files, containers, images, environments, or caches; use version control for backups, leave no copy on move, and delete temporary artifacts.
+6. Obey `steward/SKILL.md` before creating, copying, moving, backing up, or deleting files, containers, images, environments, or caches; use Git for backups, leave no copy on move, and delete temporaries.
 
 ## 8. Sources and confidentiality
 
@@ -85,18 +85,18 @@ Read every non-code artifact (`.md`, plain text, documentation, policies, charte
    2. Prescriptive (policy, code, framework, standard, procedure, SOP, manual, protocol, guideline): `will` for scope, application, and declared legal effects; `must` for obligations; `must not` or "no Person may" for prohibitions; `may` for options. Never `shall` except in a verbatim passage.
    3. Declaratory (circular, advisory, notice, certificate, determination, minutes, correspondence): no command modals; simple present for a stated position or present fact, past tense for a completed event, `will` for a future event.
    4. Procedure, SOP, manual, and protocol steps: imperative mood, opening with the responsible position.
-   5. Never leave a legal effect in the bare present tense in a legislative or prescriptive instrument, or assign a duty to a thing, document, agreement, system, or passive subject (name the responsible position).
-   6. Severability: ordinary (with `will`) in prescriptive instruments; sovereign-core (with `shall`) only in supreme governing instruments.
-   7. Technical documentation, code comments, API prose, README files, and developer guides are not legal instruments; these rules do not apply.
-3. State every definition as "A **Term** is ...", never "means"; adopt a term defined in a controlling instrument by reference.
-4. Keep rationale out of operative text: legal clauses command only; procedures and SOPs put rationale in Purpose and Scope and state rules only in numbered steps; proposals put context in Background and state outcomes directly in Objectives.
-5. Separate deliverables (any document, artifact, image, or file the user can copy, download, save, or distribute) from chat. Never use a deliverable as a chat interface: exclude progress notes, disclaimers, workflow markers, draft labels, warnings, compliance-gap admissions (e.g., "should not be relied on", "we do not meet all requirements"), and user-blaming phrases ("because the user asked us to"). Raise concerns, missing prerequisites, and gaps in chat only.
+   5. Never leave a legal effect in bare present tense in a legislative or prescriptive instrument, or assign a duty to a thing, document, agreement, system, or passive subject (name the responsible position).
+   6. Severability: ordinary (`will`) in prescriptive instruments; sovereign-core (`shall`) only in supreme governing instruments.
+   7. Technical docs, code comments, API prose, READMEs, and developer guides are not legal instruments; these rules do not apply.
+3. State every definition as "A **Term** is ...", never "means"; adopt controlling terms by reference.
+4. Keep rationale out of operative text: legal clauses command only; procedures and SOPs put rationale in Purpose and Scope and rules in numbered steps; proposals put context in Background and outcomes in Objectives.
+5. Separate deliverables (any document, artifact, image, or file the user can copy, download, save, or distribute) from chat. Never use a deliverable as a chat interface: exclude progress notes, disclaimers, workflow markers, draft labels, warnings, compliance-gap admissions (e.g., "should not be relied on"), and user-blaming phrases. Raise concerns, missing prerequisites, and gaps in chat only.
 6. Exclude uncertainty markers (`[estimate]`, "to be confirmed") and quantity hedges ("about", "approximately", "roughly"). Report doubts, defects, or ambiguities in chat; ask when unsure whether context belongs.
-7. Forcibly trim all user chat explanations, strategic rationale, and future plans (e.g., loophole-avoidance motives or planned amendments), plus unprompted details, internal methodology, background directions, obvious context, internal costing, unchosen options, and sensitive identifiers.
-8. Restrict frontmatter and metadata to short structured values without rationale, working notes, verification commentary, or process narration.
+7. Forcibly trim user chat explanations, strategic rationale, future plans (e.g., loophole-avoidance motives or planned amendments), unprompted details, internal methodology, background directions, obvious context, internal costing, unchosen options, and sensitive identifiers.
+8. Restrict frontmatter and metadata to short structured values without rationale, notes, or process narration.
 9. Every sentence must narrow, contextualize, instruct, verify, warn, or connect. Remove decorative contrast, diminish-to-elevate phrasing, promotional claims, filler, chatbot language, and placeholders.
 10. Do not use U+2014 em dashes in normal prose, except when introducing a list.
-11. Lists in instruments: never use bullet lists in legislative, prescriptive, or declaratory instruments; use ordered lists with items separated by blank lines, nested (a), (b), then (i), (ii) (Roman numerals where Arabic numerals would be ambiguous with nearby numeric references), and verify rendered spacing in every fixed-page artifact. These rules do not apply to technical documentation, code comments, README files, or developer guides.
+11. Lists in instruments: never use bullet lists in legislative, prescriptive, or declaratory instruments; use ordered lists separated by blank lines, nested (a), (b), then (i), (ii) (Roman numerals where Arabic numerals would be ambiguous), and verify rendered spacing in fixed-page artifacts. These rules do not apply to technical docs, code comments, READMEs, or developer guides.
 12. Purpose, Background, and recitals (administrative order, circular, resolution) state only the occasion and controlling facts, without argument, explanation, or deliberation.
 13. Never use "Next steps" as a header; use "Recommendations" or "Action Requested".
 14. Formal external correspondence: obey `communications/SKILL.md`.
@@ -105,7 +105,7 @@ Read every non-code artifact (`.md`, plain text, documentation, policies, charte
 
 1. Track active usage windows with available platform tools, commands, or metadata at start and every heartbeat or wake tick (`coordinator/references/heartbeat-and-wake.md`), balancing limits dynamically.
 2. Stop substantive work at the exhaustion thresholds in `coordinator/SKILL.md` or at a platform limit through the controlled pause in `coordinator/references/heartbeat-and-wake.md`, never abruptly.
-3. When a needed usage check, timer, wake, or messaging capability cannot be used, first inspect platform documentation, commands, and tool schemas and attempt it; if it still fails, tell the user what was attempted, what failed, and the consequence. Never skip it silently.
+3. If a usage check, timer, wake, or messaging tool fails after inspecting docs, commands, and schemas, report what was tried, the error, and the consequence; never skip silently.
 
 ## 11. Verification and release gates
 
@@ -118,17 +118,17 @@ Read every non-code artifact (`.md`, plain text, documentation, policies, charte
 
 ## 12. Communicating with the user
 
-1. Apply this section to every message; never send summary-only replies.
-2. Address the user conversationally (e.g., "While I was working on your request, I caught something interesting I thought you should see...") assuming zero background context and without assuming the user read the underlying code or text. Never write meta-announcements such as "I will now explain assuming you don't have context." Use complete words without undefined labels or shorthand, and embed primary evidence (excerpts, snippets, or screenshot details).
-3. Include, in order: (a) the problem; (b) the cause with inspection evidence (labeling unverified suspicion); (c) attempts and results; (d) rejected options and why; (e) any blocker; (f) available options and consequences; (g) the recommended option and why; (h) the exact action requested and interim work.
-4. A status update states what was requested, what is done (with evidence), what remains, risks, the next action, and the next update time.
-5. Resolve questions from evidence and authority first; ask only when the decision or action is the user's.
+1. Apply this section to every message. Never send summary-only replies in chat or summaries in Maestro sessions; this prohibition is never balanced against conciseness or other rules and always prevails on conflict. Enforce scaled minimum depth: no floor for trivial greetings/acknowledgments, `>= 150` words for single-part technical reports/explanations, and `>= 600` words (or `>= 100` words per substantive part) for complex/multi-part requests, comprehension checks, or multi-minute work.
+2. Address the user conversationally assuming zero context, using complete words without undefined labels or shorthand, and embedding primary evidence. For complex/multi-part requests and comprehension checks, include illustrations (such as annotated UI screenshots showing expected results, saved to Maestro `evidence/` once approved) and targeted snippets for UI, code, or key headings, omitting full-body snippets that would write the deliverable itself (e.g., a long essay).
+3. Include, in order: (a) the problem; (b) the cause with inspection evidence (labeling unverified suspicion); (c) attempts and results; (d) rejected options and why; (e) blocker; (f) options and consequences; (g) recommended option and why; (h) exact action requested and interim work.
+4. Status updates state what was requested, done (with evidence), remaining, risks, next action, and next update time.
+5. Resolve questions from evidence and authority first; ask only when the decision is the user's.
 
 ## 13. Situational awareness and continuity
 
-1. At the start of any chat in a repository, even unprompted, activate `graphify/SKILL.md` and query the graph (`graph_stats`, `god_nodes`, `GRAPH_REPORT.md`) to learn the repository before exploring. Without a graph, tell the user; build one only as authorized.
-2. Before starting any worker, sub-agent, or sustained work, read `coordinator/SKILL.md` and apply its channel selection, worker registry, and adaptive heartbeat (`60m` with worker messaging, `30m` otherwise, `90-120m` when user-blocked, cancelled at completion).
-3. Persist state in the active Maestro session and a handoff under `.agents/` at every phase end, wake tick, pause, or compaction risk, recording objective, task, completed work, changed files, verification, blockers, and next action.
+1. At chat start in a repository, even unprompted, activate `graphify/SKILL.md` and query the graph (`graph_stats`, `god_nodes`, `GRAPH_REPORT.md`) before exploring. Without a graph, tell the user; build one only as authorized.
+2. Before starting any worker, sub-agent, or sustained work, read `coordinator/SKILL.md` and apply channel selection, worker registry, and adaptive heartbeat (`60m` with worker messaging, `30m` otherwise, `90-120m` when user-blocked, cancelled at completion).
+3. Persist objective, task, completed work, changed files, verification, blockers, and next action in the Maestro session and `.agents/` handoff at every phase end, wake tick, pause, or compaction risk.
 4. Read the system profile (`~/.agents/system-profile.md`) before substantial work and keep work within its measured memory, disk, processor, and temperature capacity as `steward/SKILL.md` directs.
 
 ## 14. Pre-completion checklist

@@ -424,10 +424,11 @@ def _clean_containers(eng: str, cleaned: list[str]) -> None:
 
 
 def _is_protected_session_evidence(rel: str) -> bool:
-    """Return True for evidence inside active or dormant Maestro sessions (kept in Git)."""
+    """Return True for evidence inside Maestro sessions (kept in Git until 14-day prune)."""
     return (
         rel.startswith(".agents/brain/sessions/active/")
         or rel.startswith(".agents/brain/sessions/dormant/")
+        or rel.startswith(".agents/brain/sessions/archive/")
     )
 
 

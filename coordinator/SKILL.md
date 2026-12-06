@@ -39,7 +39,9 @@ Every agent applies [channel selection](references/delegation.md#channel-selecti
 
 ## 3. Delegate bounded work and enforce worker rules
 
-1. Define finite deliverables, exclusions, dependencies, owners, and acceptance evidence before dispatch.
+1. **Problem Specification Gate & Evidence Reliance:** Before dispatching multi-child execution (e.g., 30 changes), verify every child's problem, evidence, expected-result illustration, and intended approach are specified in Maestro (stop and specify first if missing, unless minimal or still in discussion). Command every worker to actively inspect and rely on all session images, annotated illustrations, and snippets; never ignore or skim them.
+2. **Batch-Implement-Then-Batch-Verify (All Deliverables):** Instruct executors to implement all settled children in parallel/batch, checking off `[x]` only `## Implementation` tasks and skipping mid-batch backend tests, DB tests, unrelated bug fixes, or per-child visual verification. Once all children's implementation tasks are `[x]`, dispatch inspectors for consolidated verification across all deliverables (against approved `evidence/` illustrations) and route only targeted fixes for remaining gaps.
+3. Define finite deliverables, exclusions, dependencies, owners, and acceptance evidence before dispatch.
 2. Read at least one scenario relevant to the work in [model selection examples](examples/model-selection.md) before choosing a model or dispatching work; apply its principles to other scenarios.
 3. Use [assignment and result contracts](references/contracts.md) and [coordination examples](examples/coordination.md) for each assignment and instruct each worker to read at least one relevant example before acting.
 4. Explicitly select a lighter available model for every routine, well-defined child task when model selection is supported and permitted; do not inherit the coordinator's model by default, and record the reason when a stronger model is required.
@@ -49,7 +51,7 @@ Every agent applies [channel selection](references/delegation.md#channel-selecti
    - Command the worker to send ALL blockers, questions, concerns, decisions, and completion reports exclusively to its parent/coordinator WITHOUT EXCEPTION.
    - Forbid the worker from waiting silently for user go-ahead or contacting the user directly, and require it to pass the exact same Worker Rules to any child worker it spawns.
 7. Do not let a worker expand scope or create resources without coordinator authorization (and user approval when required by `approval_mode`).
-8. Keep the coordinator as the sole user-facing contact; format every user escalation or status report as a complete, self-contained brief per `AGENTS.md` Section 12 (never as a summary).
+8. Keep the coordinator as the sole user-facing contact; format every user escalation or status report as a complete, self-contained brief per `AGENTS.md` Section 12 (never as a 2-4 line summary; this prohibition is never balanced against other rules and always prevails), enforcing `>= 150` words for single-part technical reports and `>= 600` words (or `>= 100` words per part) for complex/multi-part requests or multi-minute work, including annotated expected-result illustrations for complex/multi-part UI or layout requests. Require workers to send full evidence-backed completion reports to the coordinator rather than terse 2-line `DONE` recaps.
 9. Dispatch authorized work directly when the platform permits it; report specific capability or authorization blockers instead of making the user operate a workaround.
 
 ## 4. Control progress with the heartbeat and wake timer

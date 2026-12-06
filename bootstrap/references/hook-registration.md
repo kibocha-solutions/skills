@@ -109,11 +109,11 @@ Merge the following into `hooks`:
 
 ### Feature Flag and MCP Server in `~/.codex/config.toml`
 
-Ensure `[features]` has `codex_hooks = true` and `[mcp_servers.graphify]` is registered:
+Ensure `[features]` has `hooks = true` (`codex_hooks` is deprecated) and `[mcp_servers.graphify]` is registered:
 
 ```toml
 [features]
-codex_hooks = true
+hooks = true
 
 [mcp_servers.graphify]
 command = "graphify-mcp"
