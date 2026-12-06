@@ -110,7 +110,7 @@ Read governing instructions (`AGENTS.md`, `SKILL.md`, `references/`, `.agents/ME
 ## 11. Verification and release gates
 
 1. Verify facts against primary sources before writing (report unresolved facts in chat) and read the exact final artifact from start to finish.
-2. Run every programmatic, manual, rendered, visual, and artifact check; reject dead space, clipping, overlap, or broken page flow.
+2. Run every programmatic, manual, rendered, visual, and artifact check; reject dead space, clipping, overlap, or broken page flow. Resize any narrow/non-desktop browser default (e.g., `580x485`) to a standard laptop/desktop landscape viewport (`1280x720`, `1366x768`, `1440x900`, `1920x1080`) and capture default proofs at that scale; switch only to test responsiveness.
 3. Verify material calculations independently.
 4. Regenerate derived outputs after the final source change; never hand-patch compiled deliverables.
 5. Execute: source freeze -> rebuild -> pre-assembly controls -> assemble -> post-assembly controls -> render -> visual inspection -> SHA-256 hash -> validation report.
@@ -129,15 +129,15 @@ Read governing instructions (`AGENTS.md`, `SKILL.md`, `references/`, `.agents/ME
 1. At chat start in a repository, even unprompted, activate `graphify/SKILL.md` and query the graph (`graph_stats`, `god_nodes`, `GRAPH_REPORT.md`) before exploring. Without a graph, tell the user; build one only as authorized.
 2. Before starting any worker, sub-agent, or sustained work, read `coordinator/SKILL.md` and apply channel selection, worker registry, and adaptive heartbeat (`60m` with worker messaging, `30m` otherwise, `90-120m` when user-blocked, cancelled at completion).
 3. Persist objective, task, completed work, changed files, verification, blockers, and next action in the Maestro session and `.agents/` handoff at every phase end, wake tick, pause, or compaction risk.
-4. Read the system profile (`~/.agents/system-profile.md`) before substantial work and keep work within its measured memory, disk, processor, and temperature capacity as `steward/SKILL.md` directs.
+4. Read `~/.agents/system-profile.md` before substantial work and stay within its measured memory, disk, CPU, and thermal capacity per `steward/SKILL.md`.
 
 ## 14. Pre-completion checklist
 
-Before reporting completion, re-consult the governing instruction file and skills and confirm evidence for each:
+Before completion, re-consult governing rules and skills and confirm evidence:
 
-- [ ] Governing instruction file obeyed without shortcuts or unapproved alternatives.
-- [ ] Applicable `SKILL.md`, `references/`, and `examples/` read in full from disk and reread before completion; all modified non-code files read in full.
+- [ ] Governing rules obeyed without shortcuts or unapproved alternatives.
+- [ ] Applicable `SKILL.md`, `references/`, and `examples/` read in full and reread before completion; modified non-code files read in full.
 - [ ] Deliverables separated from chat: no AI attribution, user chat context, unconsented sensitive data, embedded warnings, compliance admissions, progress notes, uncertainty markers, hedging, draft labels, repository paths, session filenames, or handoff references.
 - [ ] Visual and manual verification evidenced; derived outputs regenerated from clean sources.
-- [ ] Usage thresholds monitored; unavailable capabilities reported; every user message self-contained (Section 12); state persisted (Section 13).
+- [ ] Usage thresholds monitored; unavailable capabilities reported; messages self-contained (Section 12); state persisted (Section 13).
 - [ ] Steward check clean: no leftover temporary artifact, duplicate, backup copy, or throwaway resource.

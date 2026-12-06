@@ -807,7 +807,22 @@ def read_device() -> tuple[list[dict], str]:
     return rows, defaults.group(1).strip() if defaults else ""
 
 
+def _ensure_browser_viewport_default(defaults: str) -> str:
+    """Ensure the device Defaults table records the desktop browser viewport rule."""
+    row = ("| Browser viewport | Standard laptop/desktop landscape viewport by default (`1280x720`, `1366x768`, `1440x900`, or `1920x1080`); "
+           "always resize away from narrow/odd defaults (e.g., `580x485`) and capture default proofs at desktop scale; switch only to test responsiveness. |")
+    clean = defaults.strip()
+    if not clean:
+        return "\n".join(["| Default | Value |", "| :--- | :--- |", row])
+    if "Browser viewport" in clean:
+        return clean
+    if "| :---" in clean:
+        return clean + "\n" + row
+    return clean + "\n\n| Default | Value |\n| :--- | :--- |\n" + row
+
+
 def write_device(rows: list[dict], defaults: str) -> None:
+    defaults_block = _ensure_browser_viewport_default(defaults)
     out = ["# Device record", "",
            "Stable facts about this device and the shared agent tools installed on it. "
            "`steward.py device` and `steward.py tool` rewrite the Facts and Tools sections. "
@@ -818,7 +833,7 @@ def write_device(rows: list[dict], defaults: str) -> None:
     out += ["", "## Tools", "", "| Tool | Version | Source | Installed | Checked |",
             "| :--- | :--- | :--- | :--- | :--- |"]
     out += ["| " + " | ".join(r[f] for f in TOOL_FIELDS) + " |" for r in sorted(rows, key=lambda r: r["tool"])]
-    out += ["", "## Defaults", "", defaults or "No defaults recorded.", ""]
+    out += ["", "## Defaults", "", defaults_block, ""]
     DEVICE.parent.mkdir(parents=True, exist_ok=True)
     DEVICE.write_text("\n".join(out), encoding="utf-8")
 

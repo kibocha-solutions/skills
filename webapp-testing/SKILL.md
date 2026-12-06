@@ -29,7 +29,7 @@ For two servers from separate directories, pass repeated `--server`, `--port`, a
 1. Read [Playwright test architecture](references/playwright-test-architecture.md) for locator hierarchy, stability patterns, and server-runner details.
 2. Inspect [element discovery](examples/element_discovery.py), [console logging](examples/console_logging.py), and [static HTML automation](examples/static_html_automation.py) when concrete Playwright script patterns are needed.
 3. Create a temporary Playwright script, or add a project test when the user requested a durable test.
-4. Use a fresh browser context with an explicit viewport for each isolated scenario, and close contexts and browsers in `finally` blocks.
+4. Use a fresh browser context resized to a standard laptop/desktop landscape viewport (`1280x720`, `1366x768`, `1440x900`, or `1920x1080`) by default (even if the browser/app defaults to a narrow or odd size such as `580x485`) and capture default screenshots/proofs at that scale; switch viewports only to test responsiveness, and close contexts and browsers in `finally` blocks.
 5. Capture console errors, page errors, failed requests, and response failures before navigation.
 6. Navigate with `page.goto(..., wait_until="domcontentloaded")` and wait for a deterministic application-ready condition; use time-based waits only when testing time-dependent behavior.
 7. Inspect the rendered DOM and take a baseline screenshot.
