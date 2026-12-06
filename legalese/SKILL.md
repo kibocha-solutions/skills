@@ -38,7 +38,7 @@ Read [the register guide](references/register-guide.md).
 
 ## 3. Control the sources
 
-1. Read every controlling source in full before drafting.
+1. Read every controlling source per `AGENTS.md` §3 before drafting (in full for `<= 250` lines or whole-document tasks; or outline + Definitions/Scope + relevant articles with cross-referenced dependencies up to 3 levels deep for `> 250`-line targeted edits).
 2. Verify current law when legal validity or compliance depends on it.
 3. Use primary legal sources before commentary.
 4. Understand that legal instruments are both flairy (carrying the rhetorical cadence of their register) and functional (legally operative and unambiguous).

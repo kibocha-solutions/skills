@@ -27,7 +27,7 @@ description: Draft, review, rewrite, and validate documentation, README files, g
 
 ## 2. Gather sources
 
-1. Read the existing artifact from start to finish.
+1. Read the existing artifact per `AGENTS.md` §3 (in full for `<= 250` lines or whole-document tasks; or outline + Definitions/Scope + relevant sections with cross-referenced dependencies up to 3 levels deep for `> 250`-line targeted edits).
 2. Read every supplied source required by the requested scope.
 3. Gather the current code, schema, configuration, tests, durable
    documentation, and external authorities that control the content.
