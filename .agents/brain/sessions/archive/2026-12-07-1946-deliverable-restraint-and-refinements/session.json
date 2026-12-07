@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "role": "parent",
+  "parent": null,
+  "children": [
+    "2026-12-07-1946-bracket-test-and-info-restraint",
+    "2026-12-07-1957-section-precision-and-cleaving-gate",
+    "2026-12-07-2004-legal-name-over-acronym",
+    "2026-12-07-2017-deliverable-tense-enforcement",
+    "2026-12-07-2046-chapeau-and-emdash-rules",
+    "2026-12-07-2126-hurricane-brainstorming-and-web-research"
+  ],
+  "owner_worker": "coordinator"
+}

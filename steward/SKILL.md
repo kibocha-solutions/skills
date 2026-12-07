@@ -39,6 +39,7 @@ Use the first mechanism that applies:
 3. Outside version control, for a system or configuration file edited in place, keep exactly one backup copy and record it with `python3 scripts/steward.py ledger add backup <path> "<removal condition>"`.
 4. Never keep a second backup of the same target.
 5. Delete each backup once its removal condition is met, then run `python3 scripts/steward.py ledger close <path>`.
+6. When cleaving rule-violating text out of a deliverable (`human-writer/SKILL.md` §3.15), notify the user in chat first, keep one recoverable backup (Git checkpoint or `steward.py ledger add backup`), seek approval, and delete the backup once granted and cleaved.
 
 ## 4. Copy, move, rename, and remove
 

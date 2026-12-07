@@ -4,8 +4,10 @@
 
 1. Read the donor instructions, call, template, and evaluation criteria in full.
 2. Identify the applicant voice, audience, required sections, limits, and evidence rules.
-3. Use first-person plural and forward-looking language.
-4. Write narrative sections as paragraphs and tables.
+3. Use first-person plural and prospective/forward-looking tense (`will`, `plan to`, `intend to`, `seeks to`, never `will seek to` or bare present reporting tense such as `"the project creates..."`) for proposed activities, and past tense for completed prior phases.
+4. Use the organization's full legal name without parenthetical acronyms in form fields unless a separate `Acronym` field exists or the instructions expressly ask for `Legal name (including acronym)`. In narrative prose, introduce the short form once at the first logical place (`Kestrel Community Initiative (KCI)`), then use `KCI` or `Kestrel Community Initiative` interchangeably without repeating both together.
+5. Apply the 5-Question Section Precision Gate and default recoil on information sharing: never restate the donor's own limits/rules back to them (`"In compliance with the 30% overhead limit..."`), never echo details from already-uploaded certificates or audit reports unless unambiguously and expressly requested, and never volunteer self-sabotaging admissions.
+6. Write narrative sections as paragraphs and tables.
 5. Keep single-phrase bullet and numbered lists out of proposal narrative.
 6. Put need and context in Background or Needs.
 7. Put outcomes in Objectives, Approach, Solution, Results, or the donor's named section.

@@ -40,8 +40,10 @@ Read [the register guide](references/register-guide.md).
 
 1. Read every controlling source per `AGENTS.md` §3 before drafting (in full for `<= 250` lines or whole-document tasks; or outline + Definitions/Scope + relevant articles with cross-referenced dependencies up to 3 levels deep for `> 250`-line targeted edits).
 2. Verify current law when legal validity or compliance depends on it.
-3. Use primary legal sources before commentary.
-4. Understand that legal instruments are both flairy (carrying the rhetorical cadence of their register) and functional (legally operative and unambiguous).
+3. Introduce each party or short name once at the first logical place using `hereinafter` (e.g., `The Kestrel Community Initiative (hereinafter "KCI")` or `hereinafter "the Client"`), and state every definition using `is` (`A **Person** is...`, `A **court of competent jurisdiction** is...`), never `means`.
+4. Enforce tense and modal register: use `shall`/`shall not`/`may` (legislative) or `will`/`must`/`must not`/`may` (prescriptive) for operative obligations, prohibitions, and permissions; never use bare present reporting tense for operative rules (e.g., `"The Form collects..."`). Reserve simple present strictly for stating an existing physical or logical state of law (`"The requirements of article 9, as written, are not mandatory"`) or a present performative judicial order (`"The court hereby orders..."`).
+5. Replace mechanical `"the following"` and `"as follows"` chapeaux with integrated syntactic chapeaux (for example, `"The Form may collect"` or `"A person may enforce article 9 where"` followed by a U+2014 em dash). U+2014 em dashes are permitted when introducing a list/chapeau per `AGENTS.md` §9.10.
+6. Understand that legal instruments are both flairy (carrying the rhetorical cadence of their register) and functional (legally operative and unambiguous).
 5. Never guess register cadence; read [the register guide](references/register-guide.md), [register examples](examples/goldilocks-spectrum.md), and [historical sources](references/historical-sources.md), and search the web when needed to verify expected cadence and primary sources.
 6. Do not copy source language beyond the user's authorization or applicable quotation limits.
 7. Record the source for each proposition that depends on external law.

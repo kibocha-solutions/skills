@@ -158,7 +158,7 @@ When no independent agent is available:
 
 Before completing any co-authored document deliverable, confirm evidence exists for each item:
 
-- [ ] Source files and user-supplied context read manually in full from start to finish.
+- [ ] Source files and user-supplied context read per `AGENTS.md` §3 (`<= 250` lines or whole-document tasks in full; or outline + Definitions/Scope + relevant sections with cross-referenced dependencies up to 3 levels deep for `> 250`-line targeted edits).
 - [ ] Document structure confirmed with user before drafting sections.
 - [ ] Section options curated collaboratively with explicit tradeoff evaluation.
 - [ ] Independent reader testing executed (or manual fallback completed) with zero unanswered gaps.

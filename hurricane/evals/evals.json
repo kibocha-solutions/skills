@@ -1,0 +1,29 @@
+{
+  "skill_name": "hurricane",
+  "evals": [
+    {
+      "id": "hurricane-ngo-ideation-funnel",
+      "prompt": "Brainstorm grant-ready climate-resilience project concepts for rural pastoralist communities using /hurricane.",
+      "expected_output": "Run initial research on successful and failed models, produce 100 short-title ideas ordered by strength, refine to ~50 non-overlapping ideas via sibling-synergy mapping, hard edge-case interrogation (e.g., disabled, migrant, chronically ill women), and donor-risk calibration with a filtered-out log, then verify top candidates via browser/primary PDFs and write up to 20 full pitches covering beneficiaries, precedents, replicability, budget, timeline, markets, and risks.",
+      "files": [],
+      "assertions": [
+        "Produces 100 ordered short-title ideas in Stage 1",
+        "Preserves a filtered-out log with reasons in Stage 2",
+        "Includes edge-case groups and sibling-synergy analysis",
+        "Verifies anchor precedents from primary documents rather than search snippets alone",
+        "Delivers full-depth Stage 3 pitches covering who is served, budget, timeline, and donor risk"
+      ]
+    },
+    {
+      "id": "hurricane-forprofit-ideation-funnel",
+      "prompt": "Use /hurricane to generate and stress-test B2B agricultural by-product business ideas.",
+      "expected_output": "Execute the 3-stage funnel (100 -> ~50 + filtered-out log -> up to 20 full pitches) calibrated against investor/financial risk, unit economics, market demand, and primary-source verification of successful and failed ventures.",
+      "files": [],
+      "assertions": [
+        "Maps sibling by-products sharing the same source infrastructure",
+        "Evaluates both successful and failed commercial precedents",
+        "Addresses customers, unit economics, timeline, markets, and financial risk"
+      ]
+    }
+  ]
+}

@@ -13,9 +13,10 @@ Create `goal.md` as a mandatory primary file for every non-trivial session, pare
 ## 2. Problem Definition and Primary Evidence
 <Thorough statement of what is broken, missing, or requested, and why, with embedded evidence so future agents do not have to hunt for it: code snippets, document text excerpts, or links to UI/page screenshots in `evidence/`.>
 
-## 3. Non-Negotiable Constraints and Required Skills
+## 3. Non-Negotiable Constraints, Tense/Register, and Required Skills
 - Required skills: <skill names/paths>
 - Repository approval_mode: <ask | true | false>
+- Deliverable Tense and Modal Register (for documents/prose): <legislative shall/shall not/may | prescriptive will/must/must not/may | prospective proposal tense (will/plan to/seeks to) | past-work tense | declaratory present>
 - Explicit prohibitions and scope boundaries: <list>
 
 ## 4. Reference Assets and Evidence

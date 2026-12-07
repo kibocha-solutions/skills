@@ -116,10 +116,11 @@ description: Draft, review, rewrite, and validate documentation, README files, g
 
 ## 5. Enforce deliverable boundaries
 
-1. Apply `AGENTS.md` Sections 9.5 to 9.7 to every deliverable: no progress markers, workflow notes, sample labels, hedging, uncertainty markers, unprompted details, or sensitive identifiers.
-2. Inspect existing repository documents for prerequisite instruments before drafting; if one is missing, stop and ask the user in chat.
-3. Withhold financial amounts beyond those requested and compliance-status detail unless an authoritative form field requires them or the user explicitly directs disclosure.
-4. Treat a funder's eligibility statement as a condition to satisfy, not as a request for an identifier or certificate.
+1. Apply `AGENTS.md` Sections 9.5 to 9.7 and `human-writer/SKILL.md` §§3.11–3.16 to every deliverable: no progress markers, workflow notes, sample labels, hedging, uncertainty markers, unprompted details, donor-rule restatements, attachment-echoing boasts, or sensitive identifiers.
+2. Apply the **5-Question Section Precision Gate**: for each section, verify what information is required, whether you hold it, whether sharing it is safe (express user approval or unambiguous express form request, with sensitive items confirmed for scam risk), whether it is the most direct response without unrelated padding, and whether removing padding leaves the response objectively strong and clear.
+3. Inspect existing repository documents for prerequisite instruments before drafting; if one is missing, stop and ask the user in chat.
+4. Withhold financial amounts beyond those requested and compliance-status detail unless an authoritative form field requires them unambiguously and expressly or the user explicitly directs disclosure.
+5. Treat a funder's eligibility statement as a condition to satisfy, not as a request for an identifier or certificate.
 
 ## 6. Draft in Markdown
 
@@ -140,7 +141,7 @@ description: Draft, review, rewrite, and validate documentation, README files, g
 3. Check every citation and link.
 4. Check names, dates, identifiers, figures, units, commands, fields, states,
    and cross-references.
-5. Check register, tense, mood, and voice.
+5. Check register, tense, mood, and voice: confirm the deliverable uses the `Deliverable Tense and Modal Register` recorded in Maestro (prospective tense for proposals, past tense for completed phases, `AGENTS.md` §9.2 modals for operative rules, and integrated chapeaux with em dashes instead of mechanical `"the following"` / `"as follows"`).
 6. Check that each section owns its rules and definitions.
 7. Check that metadata contains structured values only.
 8. Check that the deliverable contains no progress notes, self-disclaimers,
