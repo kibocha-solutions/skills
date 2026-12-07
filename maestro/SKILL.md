@@ -80,12 +80,13 @@ Write `goal.md` and `implementation_plan.md` before substantive edits. **Uncondi
 
 ## 5. Execute
 
-1. **Problem Specification Gate (multi-child work):** Before executing a parent session with multiple children (e.g., 30 changes), confirm that every child's problem, evidence, expected-result illustration, and intended approach are specified in Maestro (unless the change is minimal or actively being discussed/planned). If not, stop and specify the problems first.
-2. **Batch-Implement-Then-Batch-Verify (all deliverables):** Separate each session's `tasks.md` into `## Implementation` tasks and `## Audit and Verification` tasks (e.g., backend tests, DB tests, visual browser checks, document render checks). During execution, implement all settled children in parallel/batch without deviating to run per-child backend tests, DB tests, unrelated bug fixes, or per-child visual verification. Check off `[x]` implementation tasks only and skip audit/verification tasks during the implementation pass.
-3. **Consolidated Verification & Targeted Fixes:** Once all children's implementation tasks are `[x]`, run the applicable verification/audit checks in batch across all deliverables (comparing against approved expected-result illustrations in `evidence/`), and apply targeted fixes only where gaps remain.
-4. Preserve unrelated worktree changes and apply the skills triggered by each task.
-5. Record material deviations, commands, and verification results in `walkthrough.md` after each completed phase.
-6. Create a handoff before changing tasks or chats when reconstruction would otherwise be required.
+1. **Problem Specification & Settled-Child Gate (multi-child work):** Before executing a parent session with multiple children (e.g., 30 changes), confirm that every child's problem, "before" evidence, annotated "after" expected-result illustration, and intended approach are specified in Maestro (unless the change is minimal or actively being discussed/planned). As the user confirms alignment on each child, mark that child **settled and ready for implementation** in its `tasks.md` (`## State: PLANNING (settled)` or `session.json`). Once all children are settled, request permission before starting the implementation batch when `approval_mode` is `ask` or `false`.
+2. **Mid-Execution Change Pause:** If the user requests a new change, update, or scope addition while execution is underway, pause execution immediately, plan and confirm that change (with before/after evidence) in a new Maestro child session, mark it settled upon user confirmation, and request permission to resume.
+3. **Batch-Implement-Then-Batch-Verify (all deliverables):** Separate each session's `tasks.md` into `## Implementation` tasks and `## Audit and Verification` tasks (e.g., backend tests, DB tests, visual browser checks, document render checks). During execution, implement all settled children in parallel/batch without deviating to run per-child backend tests, DB tests, unrelated bug fixes, or per-child visual verification. Check off `[x]` implementation tasks only and skip audit/verification tasks during the implementation pass.
+4. **Consolidated Verification & Targeted Fixes:** Once all children's implementation tasks are `[x]`, run the applicable verification/audit checks in batch across all deliverables (comparing against approved expected-result illustrations in `evidence/`), and apply targeted fixes only where gaps remain.
+5. Preserve unrelated worktree changes and apply the skills triggered by each task.
+6. Record material deviations, commands, and verification results in `walkthrough.md` after each completed phase.
+7. Create a handoff before changing tasks or chats when reconstruction would otherwise be required.
 
 ## 6. Monitor thresholds
 

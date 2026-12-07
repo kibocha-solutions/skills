@@ -38,10 +38,11 @@ Write the state as the first state line of `tasks.md`, exactly `## State: <STATE
 
 ## EXECUTING
 
-1. **Problem Specification Gate:** For multi-child work, confirm every child's problem, evidence, and expected-result illustration are specified before starting implementation (unless minimal or still in discussion).
-2. **Batch Implementation Pass:** Separate `tasks.md` into `## Implementation` and `## Audit and Verification`. Across all settled children, execute fixes in parallel/batch, marking `[x]` on implementation tasks only and skipping per-child test/visual-check loops.
-3. Update `walkthrough.md` after the implementation batch completes.
-4. Set the state to `VERIFYING`.
+1. **Problem Specification & Settled-Child Gate:** For multi-child work, confirm every child's problem, "before" evidence, and annotated "after" illustration are specified and marked settled upon user confirmation before starting implementation (unless minimal or still in discussion). Under `ask` or `false` mode, request permission once all children are settled.
+2. **Mid-Execution Change Pause:** If the user requests a new change or update mid-execution, pause immediately, plan and confirm it in a new Maestro child session, and request permission to resume.
+3. **Batch Implementation Pass:** Separate `tasks.md` into `## Implementation` and `## Audit and Verification`. Across all settled children, execute fixes in parallel/batch, marking `[x]` on implementation tasks only and skipping per-child test/visual-check loops.
+4. Update `walkthrough.md` after the implementation batch completes.
+5. Set the state to `VERIFYING`.
 
 ## VERIFYING
 
