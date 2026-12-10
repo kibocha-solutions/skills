@@ -24,7 +24,7 @@ Each agent host has a dedicated enforcement script in `bootstrap/scripts/` that 
 | Codex CLI / Desktop | `~/.codex/AGENTS.md` + repo `AGENTS.md` | `enforce-codex-rules.sh` | `SessionStart` (`startup\|resume`) | `{"systemMessage":"...","suppressOutput":false}` |
 | GitHub Copilot CLI | `~/.copilot/copilot-instructions.md` + repo `AGENTS.md` | `enforce-copilot-rules.sh` | `sessionStart` | `{"systemMessage":"...","suppressOutput":false}` |
 
-Every enforcement script prints the single directive defined in `bootstrap/scripts/directive.sh`, wrapped in its host's output format. Edit the directive there only. It commands the agent to:
+Every enforcement script prints the single directive defined in `bootstrap/scripts/directive.sh`, wrapped in its host's output format. The Antigravity script injects it only when `invocationNum` is `0` or absent and prints `{}` for later model calls in the same turn. Edit the directive there only. It commands the agent to:
 1. **Treat compliance as the task**: obey the governing instruction file and every skill in full; output that breaks a rule is a failed task.
 2. **Treat no rule as optional**: `must`, `must not`, `always`, and `never` rules admit no exception; condition-bound rules bind equally and permit departure only when their own condition holds.
 3. **Consult the user on alternatives**: stop and obtain explicit approval before deviating.
