@@ -30,7 +30,7 @@ Register `/home/<USER>/.local/bin/graphify-mcp` (or `uv run --with "graphifyy[mc
 
 | Host | Config Path | Key / Format |
 |---|---|---|
-| Google Antigravity | `~/.gemini/antigravity/mcp_config.json` | `"mcpServers": { "graphify": { "command": "/home/<USER>/.local/bin/graphify-mcp", "args": [] } }` |
+| Google Antigravity | `~/.gemini/config/mcp_config.json` | `"mcpServers": { "graphify": { "command": "/home/<USER>/.local/bin/graphify-mcp", "args": [] } }` |
 | Claude Code | `~/.claude.json` | `"mcpServers": { "graphify": { "command": "/home/<USER>/.local/bin/graphify-mcp", "args": [] } }` |
 | Codex CLI / Desktop | `~/.codex/config.toml` | `[mcp_servers.graphify]` with `command = "/home/<USER>/.local/bin/graphify-mcp"`, `args = []` |
 | GitHub Copilot CLI | `~/.copilot/mcp-config.json` | `"mcpServers": { "graphify": { "command": "/home/<USER>/.local/bin/graphify-mcp", "args": [], "type": "stdio" } }` |

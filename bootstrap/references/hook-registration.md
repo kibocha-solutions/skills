@@ -66,16 +66,24 @@ Merge the following into `hooks`:
     ],
     "UserPromptSubmit": [
       {
-        "type": "command",
-        "command": "bash \"$HOME/.claude/skills/bootstrap/scripts/enforce-claude-rules.sh\"",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/skills/bootstrap/scripts/enforce-claude-rules.sh\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
       {
-        "type": "command",
-        "command": "bash \"$HOME/.claude/skills/bootstrap/scripts/ensure-claude-link.sh\"",
-        "timeout": 10
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/skills/bootstrap/scripts/ensure-claude-link.sh\"",
+            "timeout": 10
+          }
+        ]
       },
       {
         "matcher": "compact",
@@ -175,7 +183,9 @@ args = []
 
 ## 4. Gemini Antigravity and Gemini CLI (`~/.gemini/`)
 
-### Gemini Antigravity Turn Hook (`~/.gemini/config/hooks.json`)
+### Gemini Antigravity Hooks (`~/.gemini/config/hooks.json`)
+
+List handlers directly under `SessionStart`, `PreInvocation`, `PostInvocation`, and `Stop`. Wrap handlers in a `matcher` and `hooks` group only under `PreToolUse` and `PostToolUse`. One wrongly shaped entry makes Antigravity reject the whole file. Every hook that prints output must print JSON.
 
 ```json
 {
@@ -186,11 +196,48 @@ args = []
         "command": "bash ~/.gemini/skills/bootstrap/scripts/enforce-gemini-rules.sh"
       }
     ]
+  },
+  "steward-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/.gemini/skills/steward/scripts/steward.py\" pre",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 \"$HOME/.gemini/skills/steward/scripts/steward.py\" stop",
+        "timeout": 60
+      }
+    ],
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bash \"$HOME/.gemini/skills/bootstrap/scripts/ensure-gemini-link.sh\" >/dev/null 2>&1; echo '{}'",
+        "timeout": 10
+      },
+      {
+        "type": "command",
+        "command": "bash \"$HOME/.gemini/skills/steward/scripts/system-profile.sh\"",
+        "timeout": 15
+      }
+    ]
   }
 }
 ```
 
-### Gemini Antigravity MCP Server (`~/.gemini/antigravity/mcp_config.json`)
+After editing, start Antigravity (or run one `agy -p` prompt with `--log-file`) and confirm the log reports the named hooks as loaded with no `Failed to parse hooks file` entry.
+
+### Gemini Antigravity MCP Server (`~/.gemini/config/mcp_config.json`)
+
+Register with `agy mcp add graphify <absolute path to graphify-mcp>` when `agy` is installed, then confirm with `agy mcp list`. Otherwise merge:
 
 ```json
 {
@@ -336,7 +383,7 @@ Claude Code entries to merge into `hooks`:
 }
 ```
 
-For other hosts, replace `$HOME/.claude/skills` with the host's skills directory and use the host's hook schema from Sections 3 to 5.
+For other hosts, replace `$HOME/.claude/skills` with the host's skills directory and use the host's hook schema from Sections 3 to 5. Use the Antigravity example in Section 4 as written; the Claude Code shape does not parse there.
 
 Remove a project-level guard that duplicates these hooks after the user-level hooks are verified.
 

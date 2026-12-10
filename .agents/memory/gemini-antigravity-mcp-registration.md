@@ -4,11 +4,13 @@ description: Verified working MCP server registration path and command shape for
 type: project
 ---
 
-Google Antigravity (`~/.gemini/antigravity/`) reads its MCP server config
-from `~/.gemini/antigravity/mcp_config.json` (a top-level file sibling to
-`builtin/`, not inside it, and not at `~/.gemini/antigravity-cli/mcp_config.json`).
-`~/.gemini/antigravity/builtin/` holds built-in skills; `~/.gemini/config/mcp_config.json`
-is a superseded location alongside `.migrated` (kept mirrored only as legacy fallback).
+Google Antigravity reads global MCP servers from
+`~/.gemini/config/mcp_config.json`, as stated in its bundled
+`agy-customizations` guide. Verified 2026-12-10: with an entry only in
+`~/.gemini/antigravity/mcp_config.json`, `agy mcp list` reported no servers;
+`agy mcp add` wrote to `~/.gemini/config/mcp_config.json` and the server
+loaded. Antigravity hooks live in `~/.gemini/config/hooks.json`, where
+`SessionStart` and `Stop` take flat handler lists.
 
 The active codebase knowledge graph MCP server on this workstation is `graphify`
 from `graphifyy[mcp]` installed with `uv tool install --python 3.14 "graphifyy[mcp,watch,leiden,pdf,office,svg]"`:

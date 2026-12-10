@@ -27,7 +27,7 @@ license: Complete terms in LICENSE.txt
 3. Inspect the active agent host configuration file for registered MCP servers:
    - Claude Code: `~/.claude/settings.json`
    - Codex CLI: `~/.codex/config.toml`
-   - Gemini Antigravity: `~/.gemini/antigravity/mcp_config.json`
+   - Gemini Antigravity: `~/.gemini/config/mcp_config.json`
    - Gemini CLI: `~/.gemini/settings.json`
    - GitHub Copilot: VS Code User settings or `~/.copilot/` config
 4. Check for the `figma` MCP server when Figma links or assets are supplied:

@@ -15,5 +15,5 @@ Compact Tier-2 routing index (<= 150 lines). Read full Tier-3 files only when th
 | Topic | Trigger / When to Read | Verified | File |
 | :--- | :--- | :--- | :--- |
 | Deployment workflow | Publishing repo changes, sparse checkouts across `~/.<tool>/skills`, or `bootstrap` alignment | 2026-11-18 | [skills-repo-deployment-workflow](memory/skills-repo-deployment-workflow.md) |
-| Antigravity MCP setup | Inspecting or updating `graphify-mcp` paths across workstation hosts | 2026-11-18 | [gemini-antigravity-mcp-registration](memory/gemini-antigravity-mcp-registration.md) |
+| Antigravity MCP setup | Inspecting or updating `graphify-mcp` paths or Antigravity hooks | 2026-12-10 | [gemini-antigravity-mcp-registration](memory/gemini-antigravity-mcp-registration.md) |
 | Interface design ecosystem | Working on `interface-design`, `web-design`, `mobile-app-design`, or MCP onboarding | 2026-11-18 | [interface-design-ecosystem](memory/interface-design-ecosystem.md) |

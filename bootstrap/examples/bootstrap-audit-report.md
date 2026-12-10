@@ -18,7 +18,7 @@ Defects:
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | Claude Code | `~/.claude/CLAUDE.md` (shared rules + `graphify` block) | `~/.claude/skills` (`18a30ed`) | `26/26` | `UserPromptSubmit`, `SessionStart`, `PreToolUse`, `Stop` verified; `enforce-claude-rules.sh` exit `0` | `graphify` in `~/.claude.json` (valid JSON) |
 | Codex | `~/.codex/AGENTS.md` (shared rules + `graphify` block) | `~/.codex/skills` (`18a30ed`) | `26/26` | `SessionStart`, `PreToolUse`, `PostToolUse`, `Stop` verified; `enforce-codex-rules.sh` exit `0` | `graphify` in `~/.codex/config.toml` (valid TOML) |
-| Gemini Antigravity | `~/.gemini/GEMINI.md` (shared rules + `graphify` block) | `~/.gemini/skills` (`18a30ed`) | `26/26` | `PreInvocation`, `SessionStart`, `PreToolUse`, `Stop` verified; `enforce-gemini-rules.sh` exit `0` | `graphify` in `~/.gemini/antigravity/mcp_config.json` (valid JSON) |
+| Gemini Antigravity | `~/.gemini/GEMINI.md` (shared rules + `graphify` block) | `~/.gemini/skills` (`18a30ed`) | `26/26` | `PreInvocation`, `SessionStart`, `PreToolUse`, `Stop` verified; `enforce-gemini-rules.sh` exit `0` | `graphify` in `~/.gemini/config/mcp_config.json` (valid JSON) |
 | GitHub Copilot | `~/.copilot/copilot-instructions.md` (shared rules + `graphify` block) | `~/.copilot/skills` (`18a30ed`) | `26/26` | `sessionStart`, `preToolUse`, `agentStop` verified; `enforce-copilot-rules.sh` exit `0` | `graphify` in `~/.copilot/mcp-config.json` (valid JSON) |
 
 Checks:

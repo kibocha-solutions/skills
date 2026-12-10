@@ -60,7 +60,7 @@ uv tool install --from /path/to/skills/coordinator/assets/usage-mcp usage-mcp
 
 Register the `stdio` server in the host configuration without embedding secrets in shared config files (pass API keys via the host environment or a secret manager wrapper):
 
-- **Google Antigravity** (`~/.gemini/antigravity/mcp_config.json`):
+- **Google Antigravity** (`~/.gemini/config/mcp_config.json`):
 
 ```json
 {

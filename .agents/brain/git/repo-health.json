@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-11-18T09:16:00+03:00",
+  "captured_at": "2026-12-10T11:05:10+03:00",
   "branch": "main",
   "identity": {
     "user_name": "JohnKibocha",
@@ -11,10 +11,10 @@
     "full_log_command": "git log --show-signature -2 --date=iso-strict --format=fuller",
     "entries": [
       {
-        "raw": "commit a75c3e1e5d007ec2956e11494e6893979288992d\nGood \"git\" signature for johnkibocha@outlook.com with ED25519 key SHA256:1vwcBCjQF9NBNTnfck6OgeRwjyIdjTlGIjLjmDUDNUc\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-11-15T22:24:01+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-11-15T22:24:01+03:00\n\n    feat(interface-design): route web work through current standards and one design foundation\n    \n    Web and interface work now classifies the product, applies a cited standards floor, keeps one design foundation per surface, queries Modern Web Guidance against the Baseline target, and gates markup with a deterministic anti-slop detector. Steward keeps a device record and installs shared tools at their latest release, Writerside follows the newest builder, and Maestro parks deferred work as dormant sessions woken only with approval."
+        "raw": "commit 88546e747eb8548c48664f0c76ffcc823af55505\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-12-07T21:49:51+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-12-07T21:49:51+03:00\n\n    feat(human-writer): enforce deliverable restraint, tense discipline, and hurricane ideation\n    \n    Add the bracket-necessity test, five-question section precision gate, default-recoil information sharing, four-step violation cleaving, full-legal-name defaults, deliverable tense and modal enforcement, integrated legal chapeaux, and the new three-stage brainstorming and primary-source web-research workflow."
       },
       {
-        "raw": "commit 6f8c537bf4977f60ec2cb6ac5a70a2cebec9c190\nGood \"git\" signature for johnkibocha@outlook.com with ED25519 key SHA256:1vwcBCjQF9NBNTnfck6OgeRwjyIdjTlGIjLjmDUDNUc\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-11-15T19:49:57+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-11-15T19:49:57+03:00\n\n    feat(steward): enforce the guard in Codex, Antigravity, and Copilot\n    \n    The guard now recognises each agent host from its hook input and answers in that host's format, so Antigravity and Copilot refuse throwaway containers and in-repository backup copies and continue a turn while leftovers remain, with loop protection on every host."
+        "raw": "commit 68fd5c3ded8f9007a057205d0c1c716277f6ad81\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-12-07T16:28:12+01:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-12-07T16:28:12+01:00\n\n    feat(maestro): add settled-child gate and mid-execution change pause\n    \n    Require marking confirmed child workstreams settled before requesting permission to begin batch implementation, and require pausing execution to plan and confirm any mid-execution user change request in a new child workstream before resuming."
       }
     ],
     "inferred_convention": "conventional-commits"
@@ -29,25 +29,26 @@
     "auth_handshake_ok": true
   },
   "ssh_signing_path": {
-    "path": "bitwarden-linux",
+    "path": "unknown",
     "evidence": [
-      "gpg.ssh.program uses /home/vaelric/.ssh/ssh-keygen-bitwarden.sh",
-      "SSH signing key matches /home/vaelric/.ssh/ssh-signing-key-universal.pub"
+      "SSH_AUTH_SOCK points to the Bitwarden desktop agent",
+      "agent lists the ED25519 key ssh-signing-key-universal",
+      "gpg.ssh.program is unset"
     ],
     "requires_user_action": false
   },
   "provider_cli": {
     "provider": "github",
     "cli": "gh",
-    "installed": true,
-    "authenticated": true,
-    "auth_checked_at": "2026-11-18T09:15:38+03:00",
-    "preferred_for_remote_operations": true
+    "installed": false,
+    "authenticated": false,
+    "auth_checked_at": "2026-12-10T11:05:10+03:00",
+    "preferred_for_remote_operations": false
   },
   "signing": {
     "gpg_format": "ssh",
-    "signing_key": "/home/vaelric/.ssh/ssh-signing-key-universal.pub",
-    "allowed_signers_file": "/home/vaelric/.ssh/allowed_signers",
+    "signing_key": "/home/vaelric/.ssh/universal_signing.pub",
+    "allowed_signers_file": null,
     "signing_expected": true,
     "signing_intentionally_disabled": false
   },

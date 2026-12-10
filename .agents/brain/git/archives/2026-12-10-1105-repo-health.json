@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-11-18T09:16:00+03:00",
+  "branch": "main",
+  "identity": {
+    "user_name": "JohnKibocha",
+    "user_email": "johnkibocha@outlook.com"
+  },
+  "commit_pattern": {
+    "minimum_full_commits": 2,
+    "full_log_command": "git log --show-signature -2 --date=iso-strict --format=fuller",
+    "entries": [
+      {
+        "raw": "commit a75c3e1e5d007ec2956e11494e6893979288992d\nGood \"git\" signature for johnkibocha@outlook.com with ED25519 key SHA256:1vwcBCjQF9NBNTnfck6OgeRwjyIdjTlGIjLjmDUDNUc\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-11-15T22:24:01+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-11-15T22:24:01+03:00\n\n    feat(interface-design): route web work through current standards and one design foundation\n    \n    Web and interface work now classifies the product, applies a cited standards floor, keeps one design foundation per surface, queries Modern Web Guidance against the Baseline target, and gates markup with a deterministic anti-slop detector. Steward keeps a device record and installs shared tools at their latest release, Writerside follows the newest builder, and Maestro parks deferred work as dormant sessions woken only with approval."
+      },
+      {
+        "raw": "commit 6f8c537bf4977f60ec2cb6ac5a70a2cebec9c190\nGood \"git\" signature for johnkibocha@outlook.com with ED25519 key SHA256:1vwcBCjQF9NBNTnfck6OgeRwjyIdjTlGIjLjmDUDNUc\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-11-15T19:49:57+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-11-15T19:49:57+03:00\n\n    feat(steward): enforce the guard in Codex, Antigravity, and Copilot\n    \n    The guard now recognises each agent host from its hook input and answers in that host's format, so Antigravity and Copilot refuse throwaway containers and in-repository backup copies and continue a turn while leftovers remain, with loop protection on every host."
+      }
+    ],
+    "inferred_convention": "conventional-commits"
+  },
+  "remote": {
+    "configured": true,
+    "name": "origin",
+    "url": "git@github.com:kibocha-solutions/skills.git",
+    "ssh_host": "github.com",
+    "ssh_host_alias": null,
+    "uses_default_identity": false,
+    "auth_handshake_ok": true
+  },
+  "ssh_signing_path": {
+    "path": "bitwarden-linux",
+    "evidence": [
+      "gpg.ssh.program uses /home/vaelric/.ssh/ssh-keygen-bitwarden.sh",
+      "SSH signing key matches /home/vaelric/.ssh/ssh-signing-key-universal.pub"
+    ],
+    "requires_user_action": false
+  },
+  "provider_cli": {
+    "provider": "github",
+    "cli": "gh",
+    "installed": true,
+    "authenticated": true,
+    "auth_checked_at": "2026-11-18T09:15:38+03:00",
+    "preferred_for_remote_operations": true
+  },
+  "signing": {
+    "gpg_format": "ssh",
+    "signing_key": "/home/vaelric/.ssh/ssh-signing-key-universal.pub",
+    "allowed_signers_file": "/home/vaelric/.ssh/allowed_signers",
+    "signing_expected": true,
+    "signing_intentionally_disabled": false
+  },
+  "branch_ancestry": {
+    "current": "main",
+    "trunk": "main",
+    "chain": [
+      "main"
+    ],
+    "chain_source": "upstream-tracking"
+  },
+  "stale": true
+}

@@ -17,7 +17,7 @@ Inspect the environment to determine the active agent host and target configurat
 |---|---|---|---|
 | **Claude Code** | Environment contains `CLAUDE_CODE` or directory `~/.claude/` exists | `~/.claude/settings.json` | JSON |
 | **OpenAI Codex CLI** | Directory `~/.codex/` exists or command `codex` active | `~/.codex/config.toml` | TOML |
-| **Google Gemini Antigravity** | Workspace contains `.gemini/` or directory `~/.gemini/antigravity/` exists | `~/.gemini/antigravity/mcp_config.json` | JSON |
+| **Google Gemini Antigravity** | Workspace contains `.gemini/` or directory `~/.gemini/antigravity/` exists | `~/.gemini/config/mcp_config.json` | JSON |
 | **Google Gemini CLI** | Directory `~/.gemini/` exists without Antigravity IDE | `~/.gemini/settings.json` | JSON |
 | **GitHub Copilot** | Directory `~/.copilot/` exists or running in VS Code workspace | `.vscode/mcp.json` or `~/.copilot/config.json` | JSON |
 
