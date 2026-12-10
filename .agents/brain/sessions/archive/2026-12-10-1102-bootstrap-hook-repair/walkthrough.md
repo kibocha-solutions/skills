@@ -1,6 +1,6 @@
 # Walkthrough
 
-Antigravity hooks and graphify MCP were repaired and verified on 2026-12-10; Codex hook trust and the source documentation fix remain open.
+Bootstrap now takes effect on Claude Code, Antigravity, and Codex: Antigravity hooks and graphify MCP were repaired, the setup references were corrected and pushed, and all seven Codex hooks are trusted.
 
 ## Record
 
@@ -22,3 +22,7 @@ Antigravity hooks and graphify MCP were repaired and verified on 2026-12-10; Cod
 ## Source correction
 
 The user approved with "Yes, fix and push". `bootstrap/references/hook-registration.md` now shows the full Antigravity hooks file and the nested Claude Code shape. The Antigravity MCP path was corrected there and in the bootstrap audit example, the coordinator usage guide, the graphify environment setup, both interface-design files, and project memory. All JSON blocks in the reference parse, the Antigravity block equals the live configuration, and `tools/validate-all.sh` passed for 27 skills.
+
+## Codex trust
+
+The bundled CLI at `/usr/lib/chatgpt/resources/codex` needs `--no-daemon` to start its interactive screen. The user approved the hooks there, and the app-server `hooks/list` method then reported all seven as `trusted` and enabled with no warnings or errors.

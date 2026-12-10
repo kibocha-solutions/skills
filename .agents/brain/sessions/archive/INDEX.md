@@ -2,6 +2,7 @@
 
 | Session | State | Last change | Outcome |
 | :--- | :--- | :--- | :--- |
+| 2026-12-10-1102-bootstrap-hook-repair | DONE | 2026-12-10 | Bootstrap now takes effect on Claude Code, Antigravity, and Codex: Antigravity hooks and graphify MCP were repaired, the |
 | 2026-12-07-1946-deliverable-restraint-and-refinements | DONE | 2026-12-07 | Implemented all six settled child workstreams in batch across `human-writer`, `documentation`, `doc-coauthoring`, `legal |
 | 2026-12-06-1109-illustrated-reporting-and-batch-execution | DONE | 2026-12-06 | Updated `AGENTS.md`, `maestro` (`SKILL.md`, `goal-protocol.md`, `session-lifecycle.md`, `examples/illustrated-reporting- |
 | 2026-12-04-1938-legalese-agents-deliverable-rules | DONE | 2026-12-04 | Created active Maestro session `2026-12-04-1938-legalese-agents-deliverable-rules` following user approval of the implem |
