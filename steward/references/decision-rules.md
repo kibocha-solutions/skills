@@ -71,10 +71,19 @@ The agent store is `~/.agents/` on the user's home drive. It holds everything ag
 
 `steward.py check` also audits `<repo>/.agents/` for:
 
-1. Binary/media/log evidence stored inside `.agents/` outside active and dormant Maestro sessions (`.agents/brain/sessions/active/` and `.agents/brain/sessions/dormant/`). Active and dormant Maestro session screenshots are intentionally kept inside `<session>/evidence/` in Git and are never deleted or relocated by Steward.
+1. Binary/media/log evidence stored inside `.agents/` outside protected Maestro sessions (`.agents/brain/sessions/active/`, `dormant/`, and `archive/`) and outside static project resources in `.agents/resources/`. Active and dormant Maestro session screenshots are kept inside `<session>/evidence/` in Git and are never deleted or relocated by Steward. Long-lasting static reference documents, specifications, archives, and media assets in `.agents/resources/` are preserved in-repo, whereas transient `.log`, `.har`, and `.trace` files (even inside `.agents/resources/`) and non-session evidence elsewhere in `.agents/` are flagged for relocation to `~/.agents/evidence/`.
 2. `<repo>/.agents/MEMORY.md` exceeding 150 lines.
 3. Orphan handoffs in `<repo>/.agents/brain/handoffs/` whose matching session is already in `sessions/archive/`.
-4. Untracked top-level entries inside `<repo>/.agents/` outside `MEMORY.md`, `rulings`, `memory`, `rules`, and `brain`.
+4. Untracked top-level entries inside `<repo>/.agents/` outside `MEMORY.md`, `rulings`, `memory`, `rules`, `resources`, and `brain`. Existing `.agents/` layouts without `resources/` remain valid without restructuring.
+
+| `.agents/` Entry | Role |
+| :--- | :--- |
+| `MEMORY.md` | Compact Tier-2 routing index (<= 150 lines) |
+| `rules/` | Static repository guardrails |
+| `rulings/` | Authoritative user rulings |
+| `memory/` | Compact, atomic durable project facts |
+| `resources/` | Long-lasting reference documents, archives, specifications, and static assets outliving individual Maestro sessions |
+| `brain/` | Maestro sessions, handoffs, approvals, and worker state |
 
 | Toolchain | Placement |
 | :--- | :--- |

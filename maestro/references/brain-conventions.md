@@ -4,11 +4,12 @@
 
 ```text
 <project-root>/.agents/
-├── MEMORY.md
-├── rulings/
-├── memory/
-├── rules/
-└── brain/
+├── MEMORY.md               # Compact Tier-2 routing index (<= 150 lines)
+├── rules/                  # Static repository guardrails
+├── rulings/                # Authoritative user rulings
+├── memory/                 # Compact, atomic durable project facts
+├── resources/              # Optional: long-lasting reference docs, archives, specs, and static assets
+└── brain/                  # Maestro sessions, handoffs, approvals, and worker state
     ├── approvals.json
     ├── workers.json
     ├── handoffs/
@@ -17,6 +18,8 @@
         ├── dormant/
         └── archive/
 ```
+
+Existing `.agents/` layouts without `resources/` remain valid; do not restructure existing repositories unless explicitly requested.
 
 ## Session name
 
@@ -81,7 +84,7 @@ Use `YYYY-MM-DD-HHMM-<slug>`.
 
 ## Version control
 
-1. Keep `.agents/brain/` and `.agents/memory/` in version control unless the project policy says otherwise.
+1. Keep `.agents/brain/`, `.agents/memory/`, `.agents/rulings/`, `.agents/rules/`, and `.agents/resources/` in version control unless the project policy says otherwise (for large reference archives, use `.gitignore` or Git LFS per project policy rather than moving them into session folders).
 2. Ignore only reproducible generated artifacts within session `meta/` folders.
 3. Use `.gitattributes` `export-ignore` for distributions that must omit agent files.
 4. Do not remove project continuity files merely to prepare a client export.

@@ -17,7 +17,7 @@ Before forming or resuming any Maestro session, acquaint yourself thoroughly wit
 2. Read the host's global rules and every repository instruction and `.agents/rules/*.md` file in full.
 3. Map the project: if `graphify-out/graph.json` or `graphify-out/GRAPH_REPORT.md` exists (or when `graphify` applies to the repository), activate `graphify/SKILL.md` and query `graph_stats`, `god_nodes`, and `GRAPH_REPORT.md`; where `graphify` does not apply, read the repository's documentation and configuration files in full.
 4. Inspect the skill catalogue against the project map and task, identify every skill applicable to the project, and read each applicable `SKILL.md` (with its routed `references/` and `examples/`) in full from disk.
-5. Read `.agents/MEMORY.md` in full when it exists, every topic file linked from relevant memory entries, and relevant files in `.agents/brain/handoffs/`.
+5. Read `.agents/MEMORY.md` in full when it exists, every topic file or `.agents/resources/` entry linked for the active scope, and relevant files in `.agents/brain/handoffs/`.
 6. Read the repository's persistent approval mode with `python3 scripts/sessions.py approval` (`ask`, `true`, `false`); record any new user approval directive immediately with `python3 scripts/sessions.py approval set <ask|true|false> "<note>"`.
 7. Run `python3 scripts/sessions.py status` to list every active and dormant Maestro session and the active `approval_mode`.
 8. Close finished and stale Maestro sessions with `python3 scripts/sessions.py stale --apply`, and report the closures to the user in one line.
@@ -39,7 +39,7 @@ Read session and context files in this strict priority order:
 2. `tasks.md`.
 3. `implementation_plan.md`.
 4. `walkthrough.md`.
-5. `.agents/MEMORY.md` (index only; load only the specific linked `.agents/rulings/*.md` or `.agents/memory/*.md` files whose scope matches the active task).
+5. `.agents/MEMORY.md` (index only; load only the specific linked `.agents/rulings/*.md`, `.agents/memory/*.md`, or `.agents/resources/*` files whose scope matches the active task).
 6. Continue the current `[/]` task or the first `[ ]` task without re-planning completed work.
 7. **Mandatory evidence reliance:** Parent and child agents must actively inspect, view, and rely on every embedded image, annotated expected-result illustration, code snippet, and excerpt in `goal.md`, `implementation_plan.md`, and `evidence/`; never ignore or skim them.
 
@@ -115,12 +115,13 @@ Read [session lifecycle](references/session-lifecycle.md).
 
 Read [memory conventions](references/memory-conventions.md).
 
-1. Identify user rulings and durable facts that future work cannot recover cheaply from current artifacts.
+1. Identify user rulings, durable facts, and long-lasting reference assets that future work cannot recover cheaply from current artifacts.
 2. Route user rulings to `.agents/rulings/R-NNN-<slug>.md`: when a ruling changes, rewrite the active ruling file in place with the new authoritative ruling and append one concise summarized row to its `## Change Log` table (delete completely retired ruling files) so agents never waste tokens reading superseded files.
 3. Route durable non-policy project facts to `.agents/memory/<topic>.md`, updating an existing topic before creating a new one.
-4. Keep `.agents/MEMORY.md` as a compact routing index (<= 150 lines) with `## Active Rulings` and `## Project Memory` tables.
-5. Keep universal rules in `AGENTS.md`, task procedures in skills, and session state in the session folder.
-6. Keep secrets, private strategy, and client-confidential content out of memory and rulings.
+4. Route long-lasting reference documents, archives, specifications, and static non-session assets to `.agents/resources/` without duplicating their contents in `.agents/memory/` or `MEMORY.md`.
+5. Keep `.agents/MEMORY.md` as a compact routing index (<= 150 lines) with `## Active Rulings`, `## Project Memory`, and an optional `## Project Resources` table when `.agents/resources/` is used.
+6. Keep universal rules in `AGENTS.md`, static repository guardrails in `.agents/rules/`, task procedures in skills, and Maestro sessions, handoffs, approvals, and worker state in `.agents/brain/`.
+7. Keep secrets, private strategy, and client-confidential content out of memory, rulings, and resources.
 
 ## 9. Close and archive
 

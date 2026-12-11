@@ -65,12 +65,12 @@ Use the first mechanism that applies:
 Read [the agent store](references/decision-rules.md#agent-store) before creating evidence, an environment, cache, or scratch files.
 
 1. Keep screenshots, page renders, and verification evidence for active and dormant Maestro sessions inside the session folder itself (`<repo>/.agents/brain/sessions/active/<session>/evidence/` or `dormant/<session>/evidence/`) so they are carried into Git; never delete or relocate screenshots from active or dormant Maestro sessions.
-2. Save non-session screenshots, renders, logs, traces, and exports under `python3 scripts/steward.py store path evidence <project>/<task>`. Never place stray non-session evidence binaries in the project or `.agents/`.
-3. Cite session evidence by its session-relative path (`evidence/<file>`) and non-session evidence by its `~/.agents/evidence/...` path.
-3. Create Python environments and other toolchain environments under `python3 scripts/steward.py store path env <project>-<purpose>`, unless the project's recipe requires an in-project environment.
-4. Reuse an existing store environment or cache (`steward.py store path cache <tool>`) before creating another.
-5. Put scratch files under `python3 scripts/steward.py store path scratch <task>`, and delete them when the task ends.
-6. Keep `<repo>/.agents/` strictly within the standard layout (`MEMORY.md` <= 150 lines, `rulings/`, `memory/`, `rules/`, `brain/`), with no orphan handoffs for archived sessions and no untracked non-standard directories.
+2. Save transient non-session screenshots, renders, logs, traces, and exports under `python3 scripts/steward.py store path evidence <project>/<task>`. Store long-lasting project documents, reference corpora, specifications, archives, and static assets that outlive individual Maestro sessions under `<repo>/.agents/resources/` instead. Never place stray transient evidence or logs in the project or `.agents/`.
+3. Cite session evidence by its session-relative path (`evidence/<file>`), static project resources by their `.agents/resources/<file>` path, and transient non-session evidence by its `~/.agents/evidence/...` path.
+4. Create Python environments and other toolchain environments under `python3 scripts/steward.py store path env <project>-<purpose>`, unless the project's recipe requires an in-project environment.
+5. Reuse an existing store environment or cache (`steward.py store path cache <tool>`) before creating another.
+6. Put scratch files under `python3 scripts/steward.py store path scratch <task>`, and delete them when the task ends.
+7. Keep `<repo>/.agents/` within the standard layout (`MEMORY.md` <= 150 lines, `rulings/`, `memory/`, `rules/`, `resources/`, `brain/`), with no orphan handoffs for archived sessions and no untracked non-standard directories. Accept existing `.agents/` layouts without `resources/` as valid without forcing a restructure unless the user asks for one.
 
 ## 7. Obey the guard hooks
 

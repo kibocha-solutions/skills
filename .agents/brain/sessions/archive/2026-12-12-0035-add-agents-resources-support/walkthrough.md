@@ -1,0 +1,9 @@
+# Walkthrough: Support `.agents/resources/` Across `steward` and `maestro`
+
+Added backward-compatible support for `.agents/resources/` across `steward` and `maestro` documentation, conventions, and validation scripts, verified all checks, updated `graphify`, and ran `bootstrap` alignment.
+
+- 2026-12-12 00:35: Created Maestro session `2026-12-12-0035-add-agents-resources-support` and staged pre-revision snapshots of `steward/` and `maestro/` in `~/.agents/scratch/add-agents-resources/skill-snapshot/`.
+- 2026-12-12 00:35: Updated `steward/scripts/steward.py` (`ALLOWED_DOT_AGENTS`, `TRANSIENT_LOG_EXT`, `_is_protected_dot_agents_asset`), `steward/SKILL.md`, and `steward/references/decision-rules.md`.
+- 2026-12-12 00:35: Updated `maestro/SKILL.md`, `maestro/references/brain-conventions.md`, and `maestro/references/memory-conventions.md` with role separation across `rules/`, `rulings/`, `memory/`, `resources/`, and `brain/`, optional `## Project Resources` routing in `MEMORY.md`, and backward-compatibility guarantees.
+- 2026-12-12 00:36: Re-read all 5 modified Markdown files in full. Ran `bash tools/validate-all.sh` (PASS: 27 skills, shell syntax, git whitespace), `python3 steward/scripts/steward.py check` (clean), `python3 maestro/scripts/sessions.py status` and `wake-check` (clean), and 4 temporary-repo test cases verifying legacy layout compatibility, `.agents/resources/` static assets (`.pdf`, `.png`, `.zip`), transient `.log` flagging inside `.agents/resources/`, and non-standard directory flagging.
+- 2026-12-12 00:36: Removed scratch snapshot `~/.agents/scratch/add-agents-resources`, ran `graphify update .` (1015 nodes, 2458 edges, 69 communities), and ran `bootstrap` alignment (`ensure-claude-link.sh`, `ensure-codex-link.sh`, `ensure-gemini-link.sh`) and rule-enforcement checks. Note: `bootstrap` syncs `~/.<tool>/skills/` from `origin/main`, so local changes will propagate to installed tool mirrors after commit and push.

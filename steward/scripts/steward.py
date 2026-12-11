@@ -44,10 +44,11 @@ APPROVAL_MODES = ("ask", "true", "false")
 APPROVAL_FIELDS = ("updated", "root", "mode", "note")
 STORE_KINDS = {"evidence": 90, "env": 30, "scratch": 2, "cache": 30}  # retention in days since last use
 STORE_DIRS = {"evidence": "evidence", "env": "envs", "scratch": "scratch", "cache": "cache"}
-ALLOWED_DOT_AGENTS = {"MEMORY.md", "rulings", "memory", "rules", "brain"}
+ALLOWED_DOT_AGENTS = {"MEMORY.md", "rulings", "memory", "rules", "resources", "brain"}
 EVIDENCE_EXT = re.compile(
     r"\.(png|jpe?g|webp|gif|bmp|mp4|webm|mov|pdf|zip|tar|gz|zst|xz|7z|har|trace|log)$", re.I
 )
+TRANSIENT_LOG_EXT = re.compile(r"\.(har|trace|log)$", re.I)
 LEDGER_FIELDS = ("created", "root", "kind", "target", "condition", "status", "note")
 BACKUP_NAME = re.compile(
     r"(\.(bak|backup|old|orig|save)|~|[-_ ]copy|[-_ .](19|20)\d{6}([-_T]?\d{4,6})?)$", re.I
@@ -432,6 +433,13 @@ def _is_protected_session_evidence(rel: str) -> bool:
     )
 
 
+def _is_protected_dot_agents_asset(rel: str) -> bool:
+    """Return True for Maestro session evidence or static reference assets in .agents/resources/."""
+    if _is_protected_session_evidence(rel):
+        return True
+    return rel.startswith(".agents/resources/") and not TRANSIENT_LOG_EXT.search(rel)
+
+
 def auto_clean(cwd: str, mode: str, fix_all: bool = False) -> list[str]:
     """Auto-clean safe leftovers permitted by the project's approval mode or --fix."""
     if mode == "false" and not fix_all:
@@ -458,7 +466,7 @@ def auto_clean(cwd: str, mode: str, fix_all: bool = False) -> list[str]:
             for rel in untracked:
                 if is_backup_name(rel) and remove_target(Path(root) / rel):
                     cleaned.append(f"removed backup copy {rel}")
-                elif rel.startswith(".agents/") and EVIDENCE_EXT.search(rel) and not _is_protected_session_evidence(rel):
+                elif rel.startswith(".agents/") and EVIDENCE_EXT.search(rel) and not _is_protected_dot_agents_asset(rel):
                     dest_root = store_root("evidence") / Path(root).name / "steward-auto"
                     dest = dest_root / Path(rel).relative_to(".agents")
                     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -524,7 +532,7 @@ def findings(cwd: str) -> list[str]:
         if backups:
             found.append(f"{len(backups)} untracked backup copies in the worktree: {', '.join(backups[:10])}")
         evidence = [p for p in lines(untracked)
-                    if p.startswith(".agents/") and EVIDENCE_EXT.search(p) and not _is_protected_session_evidence(p)]
+                    if p.startswith(".agents/") and EVIDENCE_EXT.search(p) and not _is_protected_dot_agents_asset(p)]
         if evidence:
             found.append(f"{len(evidence)} evidence files inside .agents/; move them to "
                          f"'steward.py store path evidence <project>/<session>': {', '.join(evidence[:10])}")
