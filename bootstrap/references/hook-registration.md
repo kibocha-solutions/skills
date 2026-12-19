@@ -21,10 +21,10 @@ Each agent host has a dedicated enforcement script in `bootstrap/scripts/` that 
 | Claude Code | `~/.claude/CLAUDE.md` + repo `CLAUDE.md`/`AGENTS.md` | `enforce-claude-rules.sh` | `UserPromptSubmit` | Plain text directive injected into prompt context |
 | Gemini Antigravity | `~/.gemini/GEMINI.md` + repo `GEMINI.md`/`AGENTS.md` | `enforce-gemini-rules.sh` | `PreInvocation` | `{"injectSteps":[{"systemMessage":{"systemMessage":"..."}}]}` |
 | Gemini CLI | `~/.gemini/GEMINI.md` + repo `GEMINI.md`/`AGENTS.md` | `enforce-gemini-cli-rules.sh` | `SessionStart` | `{"systemMessage":"...","suppressOutput":false}` |
-| Codex CLI / Desktop | `~/.codex/AGENTS.md` + repo `AGENTS.md` | `enforce-codex-rules.sh` | `SessionStart` (`startup\|resume`) | `{"systemMessage":"...","suppressOutput":false}` |
+| Codex CLI / Desktop | `~/.codex/AGENTS.md` + repo `AGENTS.md` | `enforce-codex-rules.sh` | `SessionStart` (`startup\|resume`) | `{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"..."}}` |
 | GitHub Copilot CLI | `~/.copilot/copilot-instructions.md` + repo `AGENTS.md` | `enforce-copilot-rules.sh` | `sessionStart` | `{"systemMessage":"...","suppressOutput":false}` |
 
-Every enforcement script prints the single directive defined in `bootstrap/scripts/directive.sh`, wrapped in its host's output format. The Antigravity script injects it only when `invocationNum` is `0` or absent and prints `{}` for later model calls in the same turn. Edit the directive there only. It commands the agent to:
+Every enforcement script except Codex prints the single directive defined in `bootstrap/scripts/directive.sh`, wrapped in its host's output format. Codex (`enforce-codex-rules.sh`) emits a one-line `SessionStart` `additionalContext` reminder because every rule in `directive.sh` is already present in `AGENTS.md` and the `graphify` block. The Antigravity script injects it only when `invocationNum` is `0` or absent and prints `{}` for later model calls in the same turn. Edit the shared directive in `directive.sh` only. It commands the agent to:
 1. **Treat compliance as the task**: obey the governing instruction file and every skill in full; output that breaks a rule is a failed task.
 2. **Treat no rule as optional**: `must`, `must not`, `always`, and `never` rules admit no exception; condition-bound rules bind equally and permit departure only when their own condition holds.
 3. **Consult the user on alternatives**: stop and obtain explicit approval before deviating.
@@ -173,6 +173,12 @@ args = []
             "command": "bash \"$HOME/.codex/skills/bootstrap/scripts/enforce-codex-rules.sh\"",
             "timeout": 10,
             "statusMessage": "Loading AGENTS.md compliance directive"
+          },
+          {
+            "type": "command",
+            "command": "STEWARD_QUIET=1 bash \"$HOME/.codex/skills/steward/scripts/system-profile.sh\"",
+            "timeout": 15,
+            "statusMessage": "Refreshing system profile"
           }
         ]
       }
@@ -383,7 +389,7 @@ Claude Code entries to merge into `hooks`:
 }
 ```
 
-For other hosts, replace `$HOME/.claude/skills` with the host's skills directory and use the host's hook schema from Sections 3 to 5. Use the Antigravity example in Section 4 as written; the Claude Code shape does not parse there.
+For other hosts, replace `$HOME/.claude/skills` with the host's skills directory and use the host's hook schema from Sections 3 to 5. Codex registers `system-profile.sh` with `STEWARD_QUIET=1` (see Section 3) so it refreshes `~/.agents/system-profile.md` silently on success while keeping write failures visible on stderr. Use the Antigravity example in Section 4 as written; the Claude Code shape does not parse there.
 
 Remove a project-level guard that duplicates these hooks after the user-level hooks are verified.
 

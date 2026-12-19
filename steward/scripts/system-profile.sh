@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Writes the machine capacity profile to ~/.agents/system-profile.md and prints a summary.
-# Usage: system-profile.sh          write the profile and print the summary block
-#        system-profile.sh --brief  print one summary line without writing the profile
+# Usage: system-profile.sh                  write the profile and print the summary block
+#        system-profile.sh --brief          print one summary line without writing the profile
+#        STEWARD_QUIET=1 system-profile.sh  write the profile and exit 0 without printing a summary
 # Records no hostname, user name, or home path. Works on Linux, macOS, and WSL.
 set -uo pipefail
 hook_input=""
@@ -56,7 +57,7 @@ if [ "${1:-}" = "--brief" ]; then
   exit 0
 fi
 
-mkdir -p "$(dirname "$OUT")"
+mkdir -p "$(dirname "$OUT")" || exit $?
 {
   echo "# System profile"
   echo
@@ -77,7 +78,11 @@ mkdir -p "$(dirname "$OUT")"
   echo "| Mount | Free | Size | Used |"
   echo "| :--- | :--- | :--- | :--- |"
   echo "$disks"
-} > "$OUT"
+} > "$OUT" || exit $?
+
+if [ "${STEWARD_QUIET:-0}" = "1" ]; then
+  exit 0
+fi
 
 if [ -n "$hook_input" ] && command -v python3 >/dev/null 2>&1; then
   if python3 - "$hook_input" "${summary} Profile: ~/.agents/system-profile.md." <<'PY'
