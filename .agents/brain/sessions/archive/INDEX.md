@@ -2,6 +2,7 @@
 
 | Session | State | Last change | Outcome |
 | :--- | :--- | :--- | :--- |
+| 2026-12-22-1320-browser-blocker-notices | DONE | 2026-12-22 | Verified Chrome attachment, conditional form navigation, PDF and PNG uploads and the immediate permission notice. |
 | 2026-12-22-1303-browser-access | DONE | 2026-12-22 | Verified browser selection, existing profile safeguards and scoped grants across three routing cases. |
 | 2026-12-12-0035-add-agents-resources-support | DONE | 2026-12-12 | Added backward-compatible support for `.agents/resources/` across `steward` and `maestro` documentation, conventions, an |
 | 2026-12-10-1127-antigravity-directive-once | DONE | 2026-12-10 | The Antigravity compliance directive is now injected on the first model call of a turn only. |

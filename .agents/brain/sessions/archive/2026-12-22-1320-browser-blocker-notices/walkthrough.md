@@ -1,0 +1,7 @@
+Verified Chrome attachment, conditional form navigation, PDF and PNG uploads and the immediate permission notice.
+
+The initial in-app inspection reached the data collection consent page without entering data. The user specified desktop Chrome. The in-app tab was closed. The runtime exposed no desktop Chrome integration. The approved alternative is an existing Chrome connection via Playwright or DevTools. No connection file was present in the default Flatpak location. Requested user action immediately. No account or consent action taken yet.
+
+After explicit permission, Playwright attached to the running Chrome with existing defaults preserved. The single tracked test tab followed the editorial volunteer route. The visible page numbers went from 8 to 17 after the work example, then 18 for supporting documents. Both synthetic filenames appeared, and Continue reached the declaration on page 19. The final check found no checked certification boxes and a visible submission button. Disconnected without submitting. Leave the tab for review.
+
+The original and revised download simulation both produced a prompt as the first intervention. The revised text makes this mandatory even with prior authorization. A live multiple-download prompt was not triggered. Timing metrics were unavailable. Repository validation passed all 28 skills and three grant regression tests passed. The packaged browser files matched their source. The approved release targets main and the three previously aligned hosts.

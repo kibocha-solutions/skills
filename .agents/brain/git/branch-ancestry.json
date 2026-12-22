@@ -30,6 +30,12 @@
       "parent": "main",
       "recorded_at": "2026-12-22T13:04:11+03:00",
       "source": "agent-created"
+    },
+    {
+      "branch": "codex/checkpoint/browser-blocker-notices",
+      "parent": "main",
+      "recorded_at": "2026-12-22T13:20:57.840507+03:00",
+      "source": "agent-created"
     }
   ]
 }
