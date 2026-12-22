@@ -1,6 +1,6 @@
 ---
 name: browser
-description: Choose and control a browser for navigation, signed-in sites, browser testing, interactive research, downloads, screenshots, tab groups, profile selection, browser permissions, immediate blocker notifications and recovery from login or connection failures across Claude, Codex, Gemini Antigravity and other hosts.
+description: Choose and control a browser for navigation, signed-in sites, browser testing, interactive research, downloads, screenshots, tab groups, profile selection, browser permissions, interactive blocker questions, missing links and recovery from login or connection failures across Claude, Codex, Gemini Antigravity and other hosts.
 ---
 
 # Browser access
@@ -28,12 +28,14 @@ description: Choose and control a browser for navigation, signed-in sites, brows
 3. Reuse or create a named project and task group for task-created tabs whenever supported. Group only those tabs. Otherwise use a dedicated window in that profile if supported and useful, then individually tracked tabs. Preserve user focus, pinned tabs, existing groups and unrelated windows. Never move user tabs without permission.
 4. Verify visible results after each meaningful action. Capture only necessary non-sensitive evidence. Follow the project's viewport requirements on owned surfaces and restore any authorized temporary changes.
 
-## 4. Notify the user immediately when blocked
+## 4. Ask immediately and keep the task open
 
-1. Notify the user as soon as progress requires their action, even when the task already has a Steward grant. Do not wait for retries, a status interval or the final report. Use the host's attention channel or question card, or send a direct chat message when neither is available.
-2. Identify the browser, site or tab, blocked operation, last verified result and exact prompt or symptom. State the smallest site-specific action needed and how to signal readiness. Distinguish an observed prompt from a suspected cause. Never infer a permission refusal from a timeout alone.
-3. Preserve the tab and pause only dependent work. Use the host's manual takeover flow when required. Never dismiss the prompt, change global settings or switch browsers to bypass it. Avoid duplicate reminders while the same request is pending.
-4. After the user acts, verify the result before resuming. For multiple downloads, reconcile completed, pending and missing files against the request. Resume only missing work. Honor refusal and report any remaining gap.
+1. As soon as progress needs user input, prefer one interactive question card, even with a matching Steward grant. Ask before retries or a routine update. If cards are unavailable, ask the same question directly in chat and keep it pending. Use the host's required manual takeover flow first when applicable. Preserve the tab and resume point if takeover requires ending the turn.
+2. For a browser action, identify the browser, site or tab, blocked operation, last verified result and exact prompt or symptom. State the smallest action needed. Offer “I’ve done that, try again” and “Skip this step” or specific equivalents. Explain what skipping leaves undone. Keep authorization requests separate from readiness signals.
+3. For missing information, check the supplied context first. Ask for the exact missing value in a free-text field, including a missing form URL before navigation. If choices are useful, allow a typed alternative through the host's Other option. Never request secrets in the card.
+4. Preserve progress and continue independent work while the question is pending. When none remains, wait for the reply without ending the task. Never treat silence, elapsed time or a preselected option as an answer. Avoid repeated prompts and polling. If the host cannot wait, retain the pending question and resume point across turns.
+5. On readiness, verify the browser state. Validate a supplied value before use. Resume only the unfinished work within existing permissions. If still blocked, explain the new evidence and ask for the remaining action. On skip or refusal, omit the affected step and its dependencies, continue feasible work and report the gap. Never treat a skip as permission to change routes.
+6. Distinguish a visible prompt from a suspected cause. Never infer refusal from a timeout, dismiss the prompt, change global settings or switch browsers to bypass a restriction. For multiple downloads, reconcile completed, pending and missing files before retrying only missing files.
 
 ## 5. Recover when requirements change
 
@@ -41,7 +43,7 @@ description: Choose and control a browser for navigation, signed-in sites, brows
 2. Preserve the last verified step and unsaved work. Check whether an action succeeded before any retry. Never replay a submission blindly.
 3. Distinguish a technical limitation from a refusal. Never route around denial. For technical failure, check another supported method on the same profile, then identify another eligible existing browser or profile likely to have access or support interactive sign-in. Never probe unrelated accounts.
 4. Return to section 2 before a switch. Offer concrete candidates and request only the missing scope. If approved, open the existing profile, navigate via a safe destination, verify identity and resume the unfinished step. If declined, respect that boundary. Offer user takeover where viable.
-5. If no permitted route remains, report the last verified result, exact obstacle, attempted methods and smallest user action needed.
+5. If user input could unblock a route, follow section 4. Once no permitted route or pending question remains, report the last verified result, exact obstacle, attempted methods and smallest user action needed.
 
 ## 6. Verify and release
 

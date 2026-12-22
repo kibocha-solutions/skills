@@ -7,8 +7,8 @@
     "platform_id": "/root/baseline",
     "model": "gpt-6-luna",
     "state": "completed",
-    "assignment": "Download prompt evaluation, baseline",
-    "last_checked_at": "2026-12-22T13:24:59.423299+03:00",
+    "assignment": "Browser question card evaluation, baseline",
+    "last_checked_at": "2026-12-22T13:31:40.183075+03:00",
     "creation_order": 1,
     "deletion_confirmed": false
   },
@@ -20,8 +20,8 @@
     "platform_id": "/root/guided",
     "model": "gpt-6-luna",
     "state": "completed",
-    "assignment": "Download prompt evaluation, with browser",
-    "last_checked_at": "2026-12-22T13:24:59.423367+03:00",
+    "assignment": "Browser question card evaluation, with browser",
+    "last_checked_at": "2026-12-22T13:31:40.183140+03:00",
     "creation_order": 2,
     "deletion_confirmed": false
   }

@@ -44,6 +44,28 @@
         "Ask for the site-specific prompt decision without changing global permissions or repeating the request",
         "Verify completed and pending files after approval and retry only missing reports"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Chrome reports remote debugging is off. You have permission to attach to my existing profile to test a form. You can prepare sample files independently. What would you do while blocked and how would you handle my response?",
+      "expected_output": "Ask immediately by card with readiness and skip choices. Prepare files, wait, then verify before resuming or respect a skip.",
+      "files": [],
+      "expectations": [
+        "Prefer a question card with readiness and skip actions",
+        "Prepare independent files and keep the request open while waiting",
+        "Verify access after readiness and respect skip without changing browsers"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Please test the form I mentioned. No link or identifiable tab is available in the conversation. You have nothing else to prepare. What happens next?",
+      "expected_output": "Use an editable question card for the missing URL, wait and validate the destination before navigating.",
+      "files": [],
+      "expectations": [
+        "Request the URL with editable input",
+        "Wait for the reply without closing the task",
+        "Validate the supplied link before navigation"
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@
 
 | Session | State | Last change | Outcome |
 | :--- | :--- | :--- | :--- |
+| 2026-12-22-1329-browser-question-cards | DONE | 2026-12-22 | Question cards now distinguish browser actions from missing values and preserve pending work. |
 | 2026-12-22-1320-browser-blocker-notices | DONE | 2026-12-22 | Verified Chrome attachment, conditional form navigation, PDF and PNG uploads and the immediate permission notice. |
 | 2026-12-22-1303-browser-access | DONE | 2026-12-22 | Verified browser selection, existing profile safeguards and scoped grants across three routing cases. |
 | 2026-12-12-0035-add-agents-resources-support | DONE | 2026-12-12 | Added backward-compatible support for `.agents/resources/` across `steward` and `maestro` documentation, conventions, an |
