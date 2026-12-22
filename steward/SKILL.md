@@ -1,6 +1,6 @@
 ---
 name: steward
-description: "Govern every agent action that creates, copies, moves, backs up, or deletes files, documents, containers, volumes, images, environments, or caches, persist and enforce per-repository approval modes (ask, true, false), and keep work within the measured capacity of the machine. Use before any copy, move, rename, backup, removal, container or pod start, virtual environment or dependency install, scratch or temporary file, screenshot or verification evidence, build, commit scope decision, or cleanup; when reading or updating repository approval modes; when a task risks leaving duplicates or backups behind; at session start to read the system profile and the device record; before installing or first using a shared agent tool such as modern-web-guidance or impeccable; when recording a lasting device default; and before reporting completion to run the steward check."
+description: "Manage scoped browser permissions, reuse and revocation. Govern every agent action that creates, copies, moves, backs up, or deletes files, documents, containers, volumes, images, environments, or caches, persist and enforce per-repository approval modes (ask, true, false), and keep work within the measured capacity of the machine. Use before any copy, move, rename, backup, removal, container or pod start, virtual environment or dependency install, scratch or temporary file, screenshot or verification evidence, build, commit scope decision, or cleanup; when reading or updating repository approval modes; when a task risks leaving duplicates or backups behind; at session start to read the system profile and the device record; before installing or first using a shared agent tool such as modern-web-guidance or impeccable; when recording a lasting device default; and before reporting completion to run the steward check."
 compatibility: "Requires python3. Uses git, podman or docker, and gio or trash-put when present."
 ---
 
@@ -22,6 +22,8 @@ Run every script with the skill directory as the base path, for example `python3
    - `true`: auto-act within the repository; include all repository changes, cleanup, and leftover remediation even when not created by this agent, without asking the user.
    - `ask`: auto-act on in-scope work and agent-created throwaway resources; ask the user first before deleting, committing, or absorbing pre-existing or out-of-scope repository items.
    - `false`: request explicit user approval before every state-changing action, deletion, commit, or cleanup.
+
+10. Before browser access or permission changes, apply [browser grants](references/browser-grants.md).
 
 ## 2. Install shared tools
 

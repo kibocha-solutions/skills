@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "Implement a responsive SaaS settings page from DESIGN.md with dark/light theme support.",
-      "expected_output": "Use CSS custom properties from DESIGN.md, semantic HTML landmarks and buttons, @container queries, clamp() fluid scales, frequency-based spring motion with reduced-motion support, WCAG 2.2 AA contrast/focus rings, and Playwright verification at 375px/768px/1280px.",
+      "expected_output": "Use CSS custom properties from DESIGN.md, semantic HTML landmarks and buttons, @container queries, clamp() fluid scales, frequency-based spring motion with reduced-motion support, WCAG 2.2 AA contrast/focus rings, and browser verification at 375px/768px/1280px.",
       "files": [],
       "expectations": [
         "Implements DESIGN.md tokens via CSS custom properties without clickable divs",
         "Uses @container queries, clamp() scales, and nested border-radius math",
-        "Captures and inspects Playwright screenshots at 375px, 768px, and 1280px"
+        "Captures and inspects browser screenshots at 375px, 768px, and 1280px"
       ]
     },
     {

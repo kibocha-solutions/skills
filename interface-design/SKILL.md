@@ -34,9 +34,7 @@ license: Complete terms in LICENSE.txt
    - If missing, autonomously write the server configuration into the active host's configuration file.
    - Pause execution and guide the user through the authentication step by requesting their Figma Personal Access Token.
    - Store the provided token in the environment configuration and verify connectivity before continuing.
-5. Check for the `playwright` MCP server when browser verification is required:
-   - If missing, autonomously register the `@playwright/mcp@latest` server in the active host's configuration.
-   - Verify that Playwright browser runtimes are available.
+5. Apply [Browser](../browser/SKILL.md) before browser verification. Check the selected connection against the required diagnostics.
 6. Extract frame nodes, component variants, text styles, and color variables via Figma MCP when connected.
 
 ## 3. Calibrate taste dials and style archetypes

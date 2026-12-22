@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: Implement distinctive, production-grade websites and responsive web applications from design contracts or specifications. Replaces and extends frontend-design. Covers modern CSS architecture, semantic HTML, CSS custom properties, container queries, fluid typography, WCAG 2.2 AA accessibility, Baseline browser support, Google Modern Web Guidance, Core Web Vitals, Emil Kowalski spring motion, Rauno Freiberg craft details, anti-slop detection, and Playwright verification. Use for web design, frontend design, frontend development, responsive web apps, HTML/CSS layouts, client-side JavaScript UI, Tailwind styling, React views, UI components, web accessibility, web performance, and modernizing legacy web code.
+description: Implement distinctive, production-grade websites and responsive web applications from design contracts or specifications. Replaces and extends frontend-design. Covers modern CSS architecture, semantic HTML, CSS custom properties, container queries, fluid typography, WCAG 2.2 AA accessibility, Baseline browser support, Google Modern Web Guidance, Core Web Vitals, Emil Kowalski spring motion, Rauno Freiberg craft details, anti-slop detection, and browser verification. Use for web design, frontend design, frontend development, responsive web apps, HTML/CSS layouts, client-side JavaScript UI, Tailwind styling, React views, UI components, web accessibility, web performance, and modernizing legacy web code.
 license: Complete terms in LICENSE.txt
 ---
 
@@ -99,7 +99,7 @@ license: Complete terms in LICENSE.txt
 
 1. Inspect [good vs bad web patterns](examples/good-vs-bad-web-patterns.md) for focus rings and validation states.
 2. Run the project formatter, linter, type checker, and test suite.
-3. Resize away from any narrow or odd default viewport (e.g., `580x485`) to a standard laptop/desktop landscape viewport (`1280x720`, `1366x768`, `1440x900`, or `1920x1080`) for default screenshots and proofs, then switch viewports to capture tablet (`768px`) and mobile (`375px`) screenshots using Playwright MCP or local CLI.
+3. Resize away from any narrow or odd default viewport (e.g., `580x485`) to a standard laptop/desktop landscape viewport (`1280x720`, `1366x768`, `1440x900`, or `1920x1080`) for default screenshots and proofs, then switch viewports to capture tablet (`768px`) and mobile (`375px`) screenshots through [Browser](../browser/SKILL.md) on an authorized surface.
 4. Verify layout behavior across all supported viewports:
    - Check for unwanted text clipping, line wrapping, or dead space.
    - Inspect focus indicators in keyboard navigation.
@@ -126,6 +126,6 @@ Before delivering completed web design code, confirm evidence exists for each it
 - [ ] Active touch-down scale feedback (`active:scale-[0.98]`) implemented.
 - [ ] WCAG 2.2 AA contrast and `:focus-visible` rings verified.
 - [ ] Safe area insets handled for mobile viewports.
-- [ ] Playwright screenshots captured and inspected at 375px, 768px, and 1280px widths.
+- [ ] Browser screenshots captured and inspected at 375px, 768px, and 1280px widths.
 - [ ] Zero AI attribution in code, markup, comments, or documentation.
 - [ ] No U+2014 em dashes in normal prose.

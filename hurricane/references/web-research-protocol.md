@@ -4,7 +4,7 @@
 
 1. Treat `search_web` strictly as a **discovery** step to locate candidate sources. Never cite, anchor a pitch, or assert a factual figure from a search snippet alone.
 2. For every anchor claim, precedent, budget benchmark, or regulatory rule, perform **manual personal verification**:
-   - Navigate to the live source using the built-in browser (at a standard desktop landscape viewport per `AGENTS.md` §11.2), OR
+   - Navigate to the live source using the environment selected by [Browser](../../browser/SKILL.md) (at a standard desktop landscape viewport per `AGENTS.md` §11.2), OR
    - Download/retrieve the actual primary document (official PDF, registry entry, audited report, government/UN publication, or peer-reviewed paper) and read the relevant sections directly.
 
 ## 2. Source Authority, Freshness, and Stability

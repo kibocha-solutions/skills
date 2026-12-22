@@ -15,11 +15,11 @@
     {
       "id": 2,
       "prompt": "Test responsive layout and keyboard focus visibility at 375px and 1280px viewports.",
-      "expected_output": "Use fresh browser contexts with explicit 375px and 1280px viewports, verify keyboard navigation and focus visibility, inspect final screenshots, and close contexts in finally blocks.",
+      "expected_output": "Request isolation early if needed. Use permitted surfaces with explicit 375px and 1280px viewports, verify keyboard navigation and focus visibility, inspect final screenshots, and close only owned isolated contexts in finally blocks.",
       "files": [],
       "expectations": [
         "Tests explicit 375px and 1280px viewports",
-        "Closes browser contexts in finally blocks"
+        "Preserves existing profiles and closes only approved disposable contexts"
       ]
     }
   ]

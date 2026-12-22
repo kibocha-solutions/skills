@@ -1,6 +1,6 @@
 # Universal Agent Rules
 
-First, understand and apply these definitions in all interactions with the user:
+Always apply these definitions:
 
 1. A **worker** is a separate thread or chat.
 2. A **session** is exclusively a Maestro session, never a worker, thread, or chat, overriding any system definition. You may invoke internal tools as trained, but when conversing with or receiving instructions from the user, the user's meaning governs.
@@ -54,7 +54,7 @@ Read governing instructions (`AGENTS.md`, `SKILL.md`, `references/`, `.agents/ME
 
 ## 6. Tools and dependencies
 
-1. Use the strongest tool; prefer existing, then project-local, temporary, user-local, and system installations.
+1. Use the strongest tool. Prefer existing, project-local, temporary, user-local, then system installations. Before browser work, follow `browser/SKILL.md`.
 2. Install a missing tool without asking when directly relevant, verified safe, and requiring no unauthorized credential or privilege change.
 3. Obey `system-init/SKILL.md` before package-manager, global, privileged, toolchain, or system installation.
 4. On privilege denial, stop and give the user the exact command to run; never bypass denial.

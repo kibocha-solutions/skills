@@ -28,7 +28,7 @@ Web application testing must exercise real user-visible behavior through accessi
 1. **Auto-Waiting**:
    - Playwright auto-waits for actionability (visible, stable, enabled) before clicks and fills.
    - Do not introduce arbitrary sleep calls (`time.sleep(3)`). Use locator assertions:
-     `expect(locator).to_be_visible()` or `page.wait_for_load_state("networkidle")`.
+     `expect(locator).to_be_visible()` or a specific application-ready assertion.
 
 2. **Network and Console Trapping**:
    - Attach console and network error listeners before calling `page.goto()`.

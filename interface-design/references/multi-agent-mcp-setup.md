@@ -1,4 +1,4 @@
-# Multi-Agent MCP Setup and Autonomous Configuration
+# Multi-Agent MCP Setup
 
 This reference defines the procedure for discovering, autonomously configuring, and authenticating Figma and Playwright Model Context Protocol (MCP) servers across all supported agent hosts: **Claude Code, OpenAI Codex CLI, Google Gemini (Antigravity & CLI), and GitHub Copilot**.
 
@@ -23,42 +23,11 @@ Inspect the environment to determine the active agent host and target configurat
 
 ---
 
-## 3. Autonomous Server Pre-Configuration (Mode 1 Gate)
+## 3. Server selection
 
-When a task requires Figma or browser testing, do not ask the user to manually edit configuration files. Perform the setup autonomously:
+### Step 1: Browser verification
 
-### Step 1: Playwright MCP Setup (100% Autonomous)
-Playwright MCP requires no authentication credentials.
-
-1. Inspect the host configuration file.
-2. If `playwright` is not registered, insert the server block:
-
-**For JSON configurations (Claude, Gemini, Copilot):**
-```json
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
-    }
-  }
-}
-```
-
-**For TOML configurations (Codex):**
-```toml
-[mcp_servers.playwright]
-command = "npx"
-args = ["-y", "@playwright/mcp@latest"]
-```
-
-3. Ensure local Node/npx runtime is available:
-   ```bash
-   npx --version
-   ```
-4. Confirm server readiness. Notify the user only that Playwright MCP is configured and active.
-
----
+Apply [Browser](../../browser/SKILL.md) before selecting a control method. Use the selected native integration when capable. Follow its connection reference for approved Playwright attachment. Never register a browser server automatically.
 
 ### Step 2: Figma MCP Setup (Autonomous Config with Gated Authentication)
 Figma MCP requires a personal access token with read permissions.

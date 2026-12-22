@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-12-10T11:05:10+03:00",
+  "captured_at": "2026-12-22T13:04:11+03:00",
   "branch": "main",
   "identity": {
     "user_name": "JohnKibocha",
@@ -11,10 +11,10 @@
     "full_log_command": "git log --show-signature -2 --date=iso-strict --format=fuller",
     "entries": [
       {
-        "raw": "commit 88546e747eb8548c48664f0c76ffcc823af55505\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-12-07T21:49:51+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-12-07T21:49:51+03:00\n\n    feat(human-writer): enforce deliverable restraint, tense discipline, and hurricane ideation\n    \n    Add the bracket-necessity test, five-question section precision gate, default-recoil information sharing, four-step violation cleaving, full-legal-name defaults, deliverable tense and modal enforcement, integrated legal chapeaux, and the new three-stage brainstorming and primary-source web-research workflow."
+        "raw": "commit e37adab74d7263319bf9d25b03d28d19b8198797\nNo signature\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-12-19T13:29:01+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-12-19T13:29:01+03:00\n\n    fix(bootstrap): quiet Codex SessionStart hooks while preserving errors\n    \n    Codex compliance enforcement now emits a one-line SessionStart additionalContext reminder instead of a full top-level systemMessage directive, leaving the shared directive helper unchanged for other hosts. The system profile hook adds a quiet flag that exits cleanly after writing the profile so Codex startup stays silent while preserving stderr and non-zero exit codes on write failures. The Codex hook registration documentation now reflects both behaviors."
       },
       {
-        "raw": "commit 68fd5c3ded8f9007a057205d0c1c716277f6ad81\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-12-07T16:28:12+01:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-12-07T16:28:12+01:00\n\n    feat(maestro): add settled-child gate and mid-execution change pause\n    \n    Require marking confirmed child workstreams settled before requesting permission to begin batch implementation, and require pausing execution to plan and confirm any mid-execution user change request in a new child workstream before resuming."
+        "raw": "commit ea3821dfce9bf0c3bc98511753634241843dc992\nNo signature\nAuthor:     JohnKibocha <johnkibocha@outlook.com>\nAuthorDate: 2026-12-12T00:37:35+03:00\nCommit:     JohnKibocha <johnkibocha@outlook.com>\nCommitDate: 2026-12-12T00:37:35+03:00\n\n    feat(agents-layout): support dedicated project resources directory\n    \n    Define the five-part project directory layout separating static guardrails, user rulings, durable project facts, long-lasting reference assets, and operational state. Allow static reference documents and archives in the resources directory during hygiene checks while continuing to flag transient logs and traces. Document optional resource indexing in the memory index without duplicating asset contents, keeping existing layouts valid without restructuring."
       }
     ],
     "inferred_convention": "conventional-commits"
@@ -42,7 +42,7 @@
     "cli": "gh",
     "installed": false,
     "authenticated": false,
-    "auth_checked_at": "2026-12-10T11:05:10+03:00",
+    "auth_checked_at": "2026-12-22T13:04:11+03:00",
     "preferred_for_remote_operations": false
   },
   "signing": {

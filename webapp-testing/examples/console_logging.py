@@ -4,13 +4,15 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 
 parser = argparse.ArgumentParser()
 parser.add_argument("url")
 parser.add_argument("output", type=Path)
+parser.add_argument("--approved-isolation", required=True, action="store_true",
+                    help="Use only after explicit approval for disposable testing")
 args = parser.parse_args()
+
+from playwright.sync_api import sync_playwright
 
 messages: list[str] = []
 with sync_playwright() as playwright:

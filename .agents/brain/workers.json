@@ -1,0 +1,28 @@
+[
+  {
+    "coordination_id": "1000",
+    "role": "inspector",
+    "kind": "subagent",
+    "parent_id": "0000",
+    "platform_id": "/root/baseline",
+    "model": "gpt-6-luna",
+    "state": "completed",
+    "assignment": "baseline",
+    "last_checked_at": "2026-12-22T13:11:23.900503+03:00",
+    "creation_order": 1,
+    "deletion_confirmed": false
+  },
+  {
+    "coordination_id": "1001",
+    "role": "inspector",
+    "kind": "subagent",
+    "parent_id": "0000",
+    "platform_id": "/root/guided",
+    "model": "gpt-6-luna",
+    "state": "completed",
+    "assignment": "with browser",
+    "last_checked_at": "2026-12-22T13:11:23.900541+03:00",
+    "creation_order": 2,
+    "deletion_confirmed": false
+  }
+]
